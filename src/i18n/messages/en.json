@@ -4,5 +4,20 @@
     "tagline": "Connecting Tomorrow.",
     "toLight": "Switch to light mode",
     "toDark": "Switch to dark mode"
-  }
+  },
+  
+  "Hero": {
+  "eyebrow": "Aviation · Cargo · Logistics",
+  "title": "Connecting Tomorrow.",
+  "tagline": "Moving Your Business Forward.",
+  "description": "Integrated aviation, air freight and logistics solutions connecting Afghanistan to international markets.",
+  "services": "Our Services",
+  "aviation": "Aviation",
+  "airFreight": "Air Freight",
+  "courier": "Courier",
+  "warehousing": "Warehousing",
+  "groundLogistics": "Ground Logistics",
+  "projectHandling": "Project Handling"
 }
+}
+
