@@ -77,5 +77,16 @@
       "title": "Onward ground transport",
       "description": "Arrange storage and ground movement through logistics partners where needed."
     }
+  },
+  "Footer": {
+    "brand": "Etisal Aero",
+    "location": "Kabul, Afghanistan",
+    "navigation": "Quick links",
+    "services": "Our Services",
+    "airlineOperations": "Airline Operations",
+    "about": "About Us",
+    "network": "Our Network",
+    "contact": "Business inquiries",
+    "social": "Social media"
   }
 }
