@@ -1,35 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
-import { localeHomePath } from "@/utils/locale-home-path";
 import { getLocale, getTranslations } from "next-intl/server";
+import { HomeNavigation } from "@/components/home-navigation";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { MobileNavigation } from "@/components/mobile-navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { localeHomePath } from "@/utils/locale-home-path";
 
 export async function SiteHeader() {
-  const [locale, t] = await Promise.all([
+  const [locale, t, footer] = await Promise.all([
     getLocale(),
     getTranslations("Home"),
+    getTranslations("Footer"),
   ]);
 
   return (
-    <header className="border-b border-neutral-200 dark:border-neutral-800">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link
-          href={localeHomePath(locale)}
-          className="shrink-0 rounded-sm p-1 focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          <Image
-            src="/brand/logo.png"
-            alt={t("title")}
-            width={1398}
-            height={564}
-            className="h-auto w-28 sm:w-36"
-          />
+    <header id="top">
+      <div className="frame top">
+        <Link className="brand" href={localeHomePath(locale)}>
+          <Image src="/brand/logo.png" alt={t("title")} width={1398} height={564} sizes="112px" />
         </Link>
-
-        <div className="flex shrink-0 items-center gap-1">
+        <nav className="nav" aria-label={footer("navigation")}>
+          <HomeNavigation t={footer} />
+        </nav>
+        <div className="tools">
           <LanguageSwitcher locale={locale} />
           <ThemeToggle toLight={t("toLight")} toDark={t("toDark")} />
+          <MobileNavigation label={locale === "fa-AF" ? "منو" : "Menu"} navigationLabel={footer("navigation")}>
+            <HomeNavigation t={footer} />
+          </MobileNavigation>
         </div>
       </div>
     </header>
