@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import Link from "next/link";
+import { localeHomePath } from "@/utils/locale-home-path";
 
 const languages = [
   { locale: "en", label: "English", direction: "ltr" },
@@ -79,7 +80,7 @@ export function LanguageSwitcher({ locale }: { locale: string }) {
           return (
             <li key={value}>
               <Link
-                href={value === "fa-AF" ? "/fa" : "/"}
+                href={localeHomePath(value)}
                 hrefLang={value}
                 aria-current={active ? "page" : undefined}
                 className={`flex min-h-11 items-center justify-between gap-2 rounded-md px-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none ${

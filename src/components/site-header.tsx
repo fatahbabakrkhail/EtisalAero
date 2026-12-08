@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { localeHomePath } from "@/utils/locale-home-path";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -14,7 +15,7 @@ export async function SiteHeader() {
     <header className="border-b border-neutral-200 dark:border-neutral-800">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
-          href={locale === "fa-AF" ? "/fa" : "/"}
+          href={localeHomePath(locale)}
           className="shrink-0 rounded-sm p-1 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <Image
