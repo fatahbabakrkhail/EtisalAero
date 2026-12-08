@@ -227,6 +227,26 @@ html.dark .site-header.is-scrolled .top {
   background: var(--wash);
 }
 
+.site-header:not(.is-scrolled) .control:hover {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, white 72%, transparent);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.site-header:not(.is-scrolled) .nav a {
+  border: 1px solid transparent;
+}
+
+.site-header:not(.is-scrolled) .nav a:hover {
+  border-color: color-mix(in srgb, white 72%, transparent);
+  background: transparent;
+  color: #fff;
+}
+
 .locale-switch {
   display: inline-flex;
   align-items: center;
@@ -236,7 +256,7 @@ html.dark .site-header.is-scrolled .top {
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--canvas);
+  background: transparent;
 }
 
 .locale-switch a {
@@ -265,7 +285,19 @@ html.dark .site-header.is-scrolled .top {
 .locale-switch a[aria-current="page"] {
   background: var(--paper);
   color: var(--accent);
-  box-shadow: 0 0 0 1px var(--line), 0 1px 3px #12294218;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 3px #12294218;
+}
+
+.site-header:not(.is-scrolled) .locale-switch a {
+  color: #fff;
+}
+
+.site-header:not(.is-scrolled) .locale-switch a:hover,
+.site-header:not(.is-scrolled) .locale-switch a[aria-current="page"] {
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
 }
 
 .locale-short {
