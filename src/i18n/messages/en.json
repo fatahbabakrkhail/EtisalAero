@@ -1,0 +1,92 @@
+{
+  "Home": {
+    "title": "Etisal Aero",
+    "tagline": "Connecting Tomorrow.",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "Hero": {
+    "eyebrow": "Aviation · Cargo · Logistics",
+    "title": "Connecting Tomorrow.",
+    "tagline": "Moving Your Business Forward.",
+    "description": "Integrated aviation, air freight and logistics solutions connecting Afghanistan to international markets.",
+    "services": "Our Services",
+    "aviation": "Aviation",
+    "airFreight": "Air Freight",
+    "courier": "Courier",
+    "warehousing": "Warehousing",
+    "groundLogistics": "Ground Logistics",
+    "projectHandling": "Project Handling",
+    "serviceDescriptions": {
+      "aviation": "Charter flight coordination, airport operations, and airline cargo representation.",
+      "airFreight": "Import and export coordination, customs documentation, and cargo preparation.",
+      "courier": "Document and parcel coordination, packing, labelling, and palletization.",
+      "warehousing": "Storage coordination for general cargo and shipments with special handling requirements.",
+      "groundLogistics": "Domestic and cross-border ground transport coordination for commercial and project cargo.",
+      "projectHandling": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
+    }
+  },
+  "serviceDescriptions": {
+    "aviation": "Charter flight coordination, airport operations, and airline cargo representation.",
+    "airFreight": "Import and export coordination, customs documentation, and cargo preparation.",
+    "courier": "Document and parcel coordination, packing, labelling, and palletization.",
+    "warehousing": "Storage coordination for general cargo and shipments with special handling requirements.",
+    "groundLogistics": "Domestic and cross-border ground transport coordination for commercial and project cargo.",
+    "projectHandling": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
+  },
+  "AirlineOperations": {
+    "title": "Local support for airlines operating in Afghanistan",
+    "description": "From Kabul, Etisal Aero coordinates charter ground operations and supports airlines with local cargo sales and distribution.",
+    "charter": {
+      "title": "Charter flight coordination",
+      "description": "Support with landing permits, airport slots, and operational paperwork."
+    },
+    "ground": {
+      "title": "Airport ground operations",
+      "description": "Coordination for cargo handling, unit load devices, and customs documentation."
+    },
+    "sales": {
+      "title": "Local cargo sales representation",
+      "description": "Commercial support for airlines looking to sell and distribute cargo capacity in Afghanistan."
+    }
+  },
+
+  "About": {
+    "label": "About Etisal Aero",
+    "title": "Based in Kabul.",
+    "subtitle": "Connecting Afghan businesses to international markets.",
+    "description": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. We support Afghan exporters and organizations moving goods into Afghanistan.",
+    "operations": "Our team coordinates shipments with airlines and logistics partners, from cargo preparation and customs documentation to storage and onward transport.",
+    "officeLabel": "Head office",
+    "officeLocation": "Kabul, Afghanistan"
+  },
+
+  "Network": {
+    "label": "Our Network",
+    "title": "How cargo moves through Kabul",
+    "description": "Etisal Aero coordinates with airlines serving Afghanistan and logistics partners handling onward transport.",
+    "inbound": {
+      "title": "Inbound to Afghanistan",
+      "description": "Coordinate arrival, customs documentation, and handover for imported cargo."
+    },
+    "outbound": {
+      "title": "Outbound from Afghanistan",
+      "description": "Prepare export cargo and coordinate space with airlines serving Afghanistan."
+    },
+    "onward": {
+      "title": "Onward ground transport",
+      "description": "Arrange storage and ground movement through logistics partners where needed."
+    }
+  },
+  "Footer": {
+    "brand": "Etisal Aero",
+    "location": "Kabul, Afghanistan",
+    "navigation": "Quick links",
+    "services": "Our Services",
+    "airlineOperations": "Airline Operations",
+    "about": "About Us",
+    "network": "Our Network",
+    "contact": "Business inquiries",
+    "social": "Social media"
+  }
+}
