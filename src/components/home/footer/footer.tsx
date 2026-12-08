@@ -71,7 +71,7 @@ export function Footer({
           <span aria-hidden="true" className="footer-wordmark">{footer("brand")}</span>
           <div className="footer-statement-content">
             <p className="footer-caption">
-              {footer("brandDescription.lead")}
+              <span>{footer("brandDescription.lead")}</span>{" "}
               <span>{footer("brandDescription.detail")}</span>
             </p>
             <a className="footer-back-to-top" href="#top" aria-label={footer("backToTop")}>
