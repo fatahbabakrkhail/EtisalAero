@@ -431,9 +431,10 @@ html.dark .cta {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 14px;
-  min-height: 100px;
-  padding: clamp(12px, 1.5vw, 22px);
+  gap: 8px;
+  min-height: 80px;
+  padding: 12px clamp(12px, 1.4vw, 18px);
+  text-align: start;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--paper);
@@ -449,8 +450,8 @@ html.dark .cta {
 }
 
 .shortcuts svg {
-  width: 27px;
-  height: 27px;
+  width: 22px;
+  height: 22px;
   color: var(--accent);
   stroke-width: 1.5;
 }
@@ -804,15 +805,15 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 
 @media(max-width:640px) {
   .shortcuts a {
-    min-height: 82px;
-    gap: 8px;
+    min-height: 70px;
+    gap: 6px;
     padding: 10px;
     font-size: 12px;
     overflow-wrap: anywhere;
   }
   .shortcuts svg {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
   .frame {
     width: calc(100% - 30px);
