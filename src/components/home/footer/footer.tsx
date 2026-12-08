@@ -1,6 +1,13 @@
 import { ArrowUp } from "lucide-react";
+import { Suspense } from "react";
+import { io } from "next/cache";
 import type { getTranslations } from "next-intl/server";
 import { HomeNavigation } from "@/components/home-navigation";
+
+async function CurrentYear() {
+  await io();
+  return new Date().getFullYear();
+}
 
 const socialIcons = [
   { name: "Facebook", path: "M14 21v-8h2.7l.4-3H14V8c0-.9.3-1.5 1.6-1.5h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H8v3h2.6v8z" },
@@ -79,7 +86,9 @@ export function Footer({
             </a>
           </div>
         </div>
-        <p className="footer-copyright">© 2026 {footer("brand")}</p>
+        <p className="footer-copyright">
+          © <Suspense fallback={null}><CurrentYear /></Suspense> {footer("brand")}. {footer("rightsReserved")}
+        </p>
       </div>
     </footer>
   );
