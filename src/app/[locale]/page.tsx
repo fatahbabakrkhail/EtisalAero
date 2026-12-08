@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Hero } from "@/components/home/hero/hero";
 import { ServiceStrip } from "@/components/home/service-strip/service-strip";
+import { Hero } from "@/components/home/hero/hero";
 import { Services, services } from "@/components/home/services/services";
 import { AirlineOperations } from "@/components/home/airline-operations/airline-operations";
 import { About } from "@/components/home/about/about";
@@ -19,18 +19,15 @@ export default async function HomePage() {
   return (
     <>
       <main>
-        <div className="flex h-[calc(100svh-78px)] flex-col sm:h-[calc(100svh-91px)]">
-          <Hero t={t} />
-          <ServiceStrip t={t} services={services} />
-        </div>
-
+        <Hero t={t} location={about("officeLocation")} />
+        <ServiceStrip t={t} services={services} />
         <Services t={t} />
-        <AirlineOperations airline={airline} />
+        <AirlineOperations airline={airline} label={footer("airlineOperations")} />
         <About about={about} />
-        <Network network={network} />
+        <Network network={network} location={about("officeLocation")} />
       </main>
 
-      <Footer footer={footer} />
+      <Footer footer={footer} officeLabel={about("officeLabel")} />
     </>
   );
 }
