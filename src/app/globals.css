@@ -154,7 +154,7 @@ header {
   display: block;
   width: 99px;
   padding: 5px;
-  background: white;
+  background: transparent;
   border-radius: 10px;
 }
 
