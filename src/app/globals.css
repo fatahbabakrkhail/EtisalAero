@@ -119,15 +119,20 @@ section[id],article[id] {
 }
 
 header {
-  padding-top: 18px;
+  padding-top: 24px;
 }
 
 .top {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  min-height: 68px;
+  gap: 12px;
+  min-height: 76px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
 }
 
 .brand {
@@ -147,15 +152,11 @@ header {
   display: flex;
   gap: 1px;
   align-items: center;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  border-radius: 99px;
-  padding: 4px;
 }
 
 .nav a {
-  padding: 8px 14px;
-  border-radius: 99px;
+  padding: 10px 14px;
+  border-radius: 12px;
   font-size: 14px;
   font-weight: 750;
 }
@@ -179,9 +180,9 @@ header {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border-radius: 50px;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   padding-inline: 11px;
 }
 
@@ -197,7 +198,6 @@ header {
 
 .mobile {
   display: none;
-  position: relative;
 }
 
 .mobile summary {
@@ -211,13 +211,12 @@ header {
 .mobile nav {
   position: absolute;
   z-index: 3;
-  inset-inline-end: 0;
-  top: calc(100% + 8px);
-  width: min(248px,calc(100vw - 28px));
+  inset-inline: -1px;
+  top: 100%;
   display: grid;
-  padding: 6px;
+  padding: 8px 9px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 0 0 22px 22px;
   background: var(--paper);
   box-shadow: 0 14px 50px #11243b20;
 }
@@ -618,9 +617,13 @@ footer {
     width: calc(100% - 42px);
   }
   .top {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .top>.nav {
+  .top:has(.mobile[open]) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .top > .nav {
     display: none;
   }
   .mobile {
@@ -704,22 +707,6 @@ footer {
   html {
     scroll-behavior: auto;
   }
-}
-
-header {
-  padding-top: 24px;
-}
-
-.top {
-  min-height: 76px;
-}
-
-.nav {
-  padding: 5px;
-}
-
-.nav a {
-  padding: 10px 16px;
 }
 
 .hero {
@@ -898,6 +885,8 @@ footer {
   }
   .top {
     min-height: 63px;
+    gap: 6px;
+    padding-inline: 8px;
   }
   .hero {
     padding-block: 30px 25px;
