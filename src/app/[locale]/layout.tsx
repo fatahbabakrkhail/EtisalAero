@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { getLocale } from "next-intl/server";
-import { ThemeProvider } from "next-themes";
+import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -21,10 +21,8 @@ export default async function LocaleLayout({
       dir={locale === "fa-AF" ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-white text-slate-950 dark:bg-slate-950 dark:text-slate-100">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
-        </ThemeProvider>
+      <body className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">        <Script src="/theme.js" strategy="afterInteractive" />
+        {children}
       </body>
     </html>
   );
