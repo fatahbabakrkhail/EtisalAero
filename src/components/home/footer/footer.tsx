@@ -1,12 +1,12 @@
 import { ArrowUp } from "lucide-react";
 import { Suspense } from "react";
 import { io } from "next/cache";
-import { getLocale, type getTranslations } from "next-intl/server";
+import type { getTranslations } from "next-intl/server";
 import { HomeNavigation } from "@/components/home-navigation";
 
-async function CurrentYear({ locale }: { locale: string }) {
+async function CurrentYear() {
   await io();
-  return new Intl.NumberFormat(locale).format(new Date().getFullYear());
+  return new Date().getFullYear();
 }
 
 const socialIcons = [
@@ -14,7 +14,7 @@ const socialIcons = [
   { name: "LinkedIn", path: "M5 8.5h3.3v12H5zm1.65-5.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM11 8.5h3.1v1.6h.1c.5-.9 1.6-1.9 3.3-1.9 3.5 0 4.2 2.3 4.2 5.4v6.9h-3.3v-6.1c0-1.5 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6.2H11z" },
 ];
 
-export async function Footer({
+export function Footer({
   footer,
   officeLabel,
   headline,
@@ -23,8 +23,6 @@ export async function Footer({
   officeLabel: string;
   headline: string;
 }) {
-  const locale = await getLocale();
-
   return (
     <footer className="contact-footer">
       <div className="frame">
@@ -90,7 +88,7 @@ export async function Footer({
         </div>
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © <Suspense fallback={null}><CurrentYear locale={locale} /></Suspense> {footer("brand")}. {footer("rightsReserved")}
+            © <Suspense fallback={null}><CurrentYear /></Suspense> {footer("brand")}. {footer("rightsReserved")}
           </p>
           <p className="footer-credit">
             {footer("developedBy")} <a href="mailto:fatahbabakrkhail@gmail.com">{footer("developerName")}</a>
