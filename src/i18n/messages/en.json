@@ -49,5 +49,15 @@
       "title": "Local cargo sales representation",
       "description": "Commercial support for airlines looking to sell and distribute cargo capacity in Afghanistan."
     }
+  },
+
+  "About": {
+    "label": "About Etisal Aero",
+    "title": "Based in Kabul.",
+    "subtitle": "Connecting Afghan businesses to international markets.",
+    "description": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. We support Afghan exporters and organizations moving goods into Afghanistan.",
+    "operations": "Our team coordinates shipments with airlines and logistics partners, from cargo preparation and customs documentation to storage and onward transport.",
+    "officeLabel": "Head office",
+    "officeLocation": "Kabul, Afghanistan"
   }
 }
