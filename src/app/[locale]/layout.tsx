@@ -22,7 +22,7 @@ export default async function LocaleLayout({
       dir={locale === "fa-AF" ? "rtl" : "ltr"}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
+      <body className="min-h-svh bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
         <Script src="/theme.js" strategy="afterInteractive" />
         <div className="shrink-0">
           <SiteHeader />
