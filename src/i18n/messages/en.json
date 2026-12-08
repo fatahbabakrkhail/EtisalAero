@@ -57,7 +57,7 @@
     "subtitle": "Connecting Afghan businesses to international markets.",
     "description": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. We support Afghan exporters and organizations moving goods into Afghanistan.",
     "operations": "Our team coordinates shipments with airlines and logistics partners, from cargo preparation and customs documentation to storage and onward transport.",
-    "officeLabel": "Head office",
+    "officeLabel": "Address:",
     "officeLocation": "Kabul, Afghanistan"
   },
 
@@ -90,7 +90,8 @@
       "lead": "Aviation, cargo, and logistics",
       "detail": "Connecting Afghanistan to the world."
     },
-    "location": "Kabul, Afghanistan",
+    "locationFirst": "Shahr-e-Naw, Ansari Square, 1st Street, behind Central Hotel,",
+    "locationSecond": "House No. 42, Kabul, Afghanistan",
     "navigation": "Explore",
     "home": "Home",
     "services": "Our Services",
