@@ -12,37 +12,21 @@ export function Footer({
   footer,
   officeLabel,
   tagline,
+  headline,
 }: {
   footer: Awaited<ReturnType<typeof getTranslations<"Footer">>>;
   officeLabel: string;
   tagline: string;
+  headline: string;
 }) {
   return (
     <footer className="contact-footer">
       <div className="frame">
-        <div className="contact contact-band">
-          <div>
-            <h3>{footer("contact")}</h3>
-            <address>{officeLabel} · {footer("location")}</address>
-          </div>
-          <div className="contact-links">
-            <a href="tel:+93786122221" dir="ltr">+93 786 122 221</a>
-            <a href="mailto:sales@etisalaero.com" dir="ltr">sales@etisalaero.com</a>
-            <a href="mailto:ops@etisalaero.com" dir="ltr">ops@etisalaero.com</a>
-          </div>
-        </div>
-        <div className="foot">
-          <div>
+        <div className="footer-main">
+          <div className="footer-identity">
             <a className="brand" href="#top">
               <Image src="/brand/logo.png" alt={footer("brand")} width={1398} height={564} sizes="99px" />
             </a>
-          </div>
-          <nav aria-label={footer("navigation")}>
-            <h3>{footer("navigation")}</h3>
-            <HomeNavigation t={footer} />
-          </nav>
-          <div>
-            <h3>{footer("social")}</h3>
             <ul className="socials" aria-label={footer("social")}>
               <li>
                 <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[0].name}>
@@ -62,6 +46,22 @@ export function Footer({
                 </svg>
               </li>
             </ul>
+            <h2 className="footer-headline">{headline}</h2>
+            <address className="footer-office">
+              {officeLabel} · {footer("location")}
+            </address>
+          </div>
+          <div className="footer-columns">
+            <nav className="footer-column" aria-label={footer("navigation")}>
+              <h3>{footer("navigation")}</h3>
+              <HomeNavigation t={footer} />
+            </nav>
+            <div className="footer-column contact">
+              <h3>{footer("contact")}</h3>
+              <a href="tel:+93786122221" dir="ltr">+93 786 122 221</a>
+              <a href="mailto:sales@etisalaero.com" dir="ltr">sales@etisalaero.com</a>
+              <a href="mailto:ops@etisalaero.com" dir="ltr">ops@etisalaero.com</a>
+            </div>
           </div>
         </div>
         <div className="footer-statement">
@@ -73,7 +73,7 @@ export function Footer({
             </a>
           </div>
         </div>
-        <p className="bottom">© 2026 {footer("brand")}</p>
+        <p className="footer-copyright">© 2026 {footer("brand")}</p>
       </div>
     </footer>
   );
