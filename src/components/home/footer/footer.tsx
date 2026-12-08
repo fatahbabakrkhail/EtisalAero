@@ -56,7 +56,8 @@ export function Footer({
             </ul>
             <h2 className="footer-headline">{headline}</h2>
             <address className="footer-office">
-              {officeLabel} · {footer("location")}
+              <span>{officeLabel} {footer("locationFirst")}</span>
+              <span>{footer("locationSecond")}</span>
             </address>
           </div>
           <div className="footer-columns">
