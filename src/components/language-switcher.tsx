@@ -1,22 +1,35 @@
-import { Globe } from "lucide-react";
 import Link from "next/link";
 import { localeHomePath } from "@/utils/locale-home-path";
 
 export function LanguageSwitcher({ locale }: { locale: string }) {
   const isDari = locale === "fa-AF";
-  const target = isDari ? "en" : "fa-AF";
 
   return (
-    <Link
-      className="control"
-      href={localeHomePath(target)}
-      hrefLang={target}
-      aria-label={isDari ? "تغییر زبان به انگلیسی" : "Switch to Dari"}
+    <div
+      className="locale-switch"
+      role="group"
+      aria-label={isDari ? "زبان وب‌سایت" : "Website language"}
+      dir="ltr"
     >
-      <Globe aria-hidden="true" />
-      <span className="language-target" lang={target} dir={isDari ? "ltr" : "rtl"}>
-        {isDari ? "English" : "دری"}
-      </span>
-    </Link>
+      <Link
+        href={localeHomePath("en")}
+        hrefLang="en"
+        lang="en"
+        aria-label="English"
+        aria-current={isDari ? undefined : "page"}
+      >
+        <span className="locale-long">English</span>
+        <span className="locale-short" aria-hidden="true">EN</span>
+      </Link>
+      <Link
+        href={localeHomePath("fa-AF")}
+        hrefLang="fa-AF"
+        lang="fa-AF"
+        dir="rtl"
+        aria-current={isDari ? "page" : undefined}
+      >
+        دری
+      </Link>
+    </div>
   );
 }
