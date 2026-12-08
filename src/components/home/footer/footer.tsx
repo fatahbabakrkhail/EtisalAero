@@ -17,11 +17,9 @@ const socialIcons = [
 export function Footer({
   footer,
   officeLabel,
-  headline,
 }: {
   footer: Awaited<ReturnType<typeof getTranslations<"Footer">>>;
   officeLabel: string;
-  headline: string;
 }) {
   return (
     <footer className="contact-footer">
@@ -54,7 +52,10 @@ export function Footer({
                 </a>
               </li>
             </ul>
-            <h2 className="footer-headline">{headline}</h2>
+            <h2 className="footer-headline">
+              <span>{footer("headline.lead")}</span>
+              <span>{footer("headline.detail")}</span>
+            </h2>
             <address className="footer-office">
               <span>{officeLabel} {footer("locationFirst")}</span>
               <span>{footer("locationSecond")}</span>
