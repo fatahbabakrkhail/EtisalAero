@@ -310,15 +310,47 @@ section[id],article[id] {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: .87fr 1.13fr;
   align-items: center;
-  gap: clamp(20px,5vw,76px);
-  padding-block: clamp(36px,7vw,108px) 32px;
+  min-height: clamp(480px, 72svh, 720px);
+  margin-block: 18px 24px;
+  overflow: hidden;
+  border-radius: clamp(20px, 3vw, 34px);
+  background: #132637;
+  color: #fff;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #07172af2, #07172ab8 43%, #07172a26 100%);
+  content: "";
+}
+
+[dir="rtl"] .hero::after {
+  background: linear-gradient(270deg, #07172af2, #07172ab8 43%, #07172a26 100%);
 }
 
 .hero-copy {
-  padding-block: 10px;
+  max-width: 740px;
+  padding: clamp(34px, 6vw, 80px) clamp(24px, 5vw, 72px) 88px;
+}
+
+.hero-copy .eyebrow {
+  color: #d8e6ff;
+}
+
+.hero .cta,
+html.dark .hero .cta {
+  background: #f0f4ff;
+  color: #142e62;
+}
+
+.hero .cta:focus-visible {
+  outline-color: #fff;
 }
 
 .eyebrow {
@@ -329,7 +361,7 @@ section[id],article[id] {
 }
 
 .hero h1 {
-  font-size: clamp(57px,7.8vw,115px);
+  font-size: clamp(46px, 6.5vw, 94px);
   letter-spacing: -.075em;
   line-height: .97;
   text-wrap: balance;
@@ -337,8 +369,8 @@ section[id],article[id] {
 
 .hero p:not(.eyebrow) {
   margin-top: 22px;
-  max-width: 41ch;
-  color: var(--muted);
+  max-width: 45ch;
+  color: #f0f4fa;
   font-size: clamp(16px,1.7vw,20px);
 }
 
@@ -372,66 +404,52 @@ html.dark .cta {
   transform: scaleX(-1);
 }
 
-.hero-photo {
-  position: relative;
-  isolation: isolate;
-  padding: 13px;
-  background: var(--wash);
-  border-radius: 38px;
-  box-shadow: 0 18px 70px #273f8817;
-}
-
 .hero-slider {
-  position: relative;
-  aspect-ratio: 1.27;
-  border-radius: 29px;
-  overflow: hidden;
-  background: var(--wash);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
 .hero-slider img {
+  z-index: -2;
   object-position: 56% center;
 }
 
-.hero-slider-arrow,
-.hero-slider-dots {
-  background: #101925c9;
+.hero-slider-controls {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-end: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
   color: #fff;
 }
 
+.hero-slider-controls button {
+  pointer-events: auto;
+}
+
 .hero-slider-arrow {
-  position: absolute;
-  inset-block-start: 50%;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   border: 1px solid #ffffff40;
   border-radius: 50%;
-  transform: translateY(-50%);
+  background: #101925c9;
 }
 
 .hero-slider-arrow:hover {
   background: #101925;
 }
 
-.hero-slider-prev {
-  inset-inline-start: 12px;
-}
-
-.hero-slider-next {
-  inset-inline-end: 12px;
-}
-
 .hero-slider-dots {
-  position: absolute;
-  inset-block-end: 12px;
-  inset-inline: 0;
-  width: fit-content;
-  margin-inline: auto;
   display: flex;
   border-radius: 999px;
   padding-inline: 4px;
+  background: #101925c9;
 }
 
 .hero-slider-dots button {
@@ -844,23 +862,11 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   .frame {
     width: calc(100% - 30px);
   }
-  .hero,.ops,.about,.network {
+  .ops,.about,.network {
     grid-template-columns: 1fr;
-  }
-  .hero {
-    padding-top: 25px;
-    gap: 25px;
   }
   .hero h1 {
     max-width: 10ch;
-  }
-  .hero-photo {
-    border-radius: 25px;
-    padding: 8px;
-  }
-  .hero-slider {
-    border-radius: 19px;
-    aspect-ratio: 1.35;
   }
   .shortcuts a {
     font-size: 11px;
@@ -897,32 +903,12 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   }
 }
 
-.hero {
-  column-gap: clamp(34px,6vw,96px);
-  padding-block: clamp(58px,8vw,118px) clamp(35px,5vw,72px);
-}
-
-@media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: clamp(40px, 5vw, 64px);
-  }
-
-  .hero h1 {
-    font-size: clamp(68px, 7vw, 106px);
-  }
-}
-
 .hero-copy .eyebrow {
   margin-bottom: 18px;
 }
 
 .hero p:not(.eyebrow) {
   margin-top: 24px;
-}
-
-.hero-photo {
-  padding: 15px;
 }
 
 .shortcuts {
@@ -1067,11 +1053,18 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
     padding-inline: 8px;
   }
   .hero {
-    padding-block: 30px 25px;
-    row-gap: 28px;
+    align-items: end;
+    min-height: 450px;
+    margin-block-start: 9px;
   }
-  .hero-photo {
-    padding: 9px;
+
+  .hero::after,
+  [dir="rtl"] .hero::after {
+    background: linear-gradient(0deg, #07172af5, #07172ac7 48%, #07172a26);
+  }
+
+  .hero-copy {
+    padding: 36px 22px 82px;
   }
   .shortcuts {
     padding: 6px;
