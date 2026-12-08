@@ -62,6 +62,8 @@
   },
 
   "Network": {
+    "inboundShort": "Inbound",
+    "outboundShort": "Outbound",
     "label": "Our Network",
     "title": "How cargo moves through Kabul",
     "description": "Etisal Aero coordinates with airlines serving Afghanistan and logistics partners handling onward transport.",
