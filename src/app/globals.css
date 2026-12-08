@@ -2,6 +2,22 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Estedad;
+  src: url("/fonts/estedad.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -14,7 +30,7 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--ink);
-  font: 16px/1.6 system-ui,sans-serif;
+  font: 16px/1.6 Manrope, system-ui, sans-serif;
   --ink: #10243b;
   --muted: #435772;
   --surface: #f3f7fa;
@@ -756,4 +772,25 @@ footer {
 
 .language-target {
   white-space: nowrap;
+}
+
+html[lang="fa-AF"] body,
+[lang="fa-AF"].language-target {
+  font-family: Estedad, Tahoma, sans-serif;
+}
+
+html[lang="fa-AF"] :is([lang="en"], .contact a) {
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+html[lang="fa-AF"] :is(h1, h2, h3) {
+  line-height: 1.18;
+}
+
+h1 {
+  font-weight: 800;
+}
+
+h2 {
+  font-weight: 750;
 }
