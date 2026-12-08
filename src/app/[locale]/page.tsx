@@ -31,7 +31,7 @@ export default async function HomePage() {
         footer={footer}
         officeLabel={about("officeLabel")}
         headline={t("tagline")}
-        tagline={t("title")}
+        tagline={footer("brandDescription")}
       />
     </>
   );
