@@ -42,6 +42,7 @@ body {
   --accent: #234dd4;
   --wash: #edf1ff;
   --soft: #eef4f5;
+  --hero-background: #132637;
   background: var(--canvas);
   color: var(--ink);
 }
@@ -146,31 +147,29 @@ section[id],article[id] {
   padding: 8px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--paper);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, white 25%, transparent),
-    0 8px 24px color-mix(in srgb, #142742 9%, transparent);
+  background: transparent;
+  color: #fff;
 }
 
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .top {
-    --glass-tint: color-mix(in srgb, var(--paper) 62%, transparent);
-    --glass-highlight: color-mix(in srgb, white 42%, transparent);
-    background:
-      linear-gradient(170deg, var(--glass-highlight), transparent 54%),
-      var(--glass-tint);
-    border-color: color-mix(in srgb, var(--line) 65%, transparent);
-    box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
-      inset 0 -1px 0 color-mix(in srgb, var(--line) 48%, transparent),
-      0 8px 24px color-mix(in srgb, #142742 11%, transparent);
-    -webkit-backdrop-filter: blur(12px) saturate(165%);
-    backdrop-filter: blur(12px) saturate(165%);
-  }
+.site-header.is-scrolled .top {
+  --glass-tint: color-mix(in srgb, var(--paper) 62%, transparent);
+  --glass-highlight: color-mix(in srgb, white 42%, transparent);
+  color: var(--ink);
+  background:
+    linear-gradient(170deg, var(--glass-highlight), transparent 54%),
+    var(--glass-tint);
+  border-color: color-mix(in srgb, var(--line) 65%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 color-mix(in srgb, var(--line) 48%, transparent),
+    0 8px 24px color-mix(in srgb, #142742 11%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  backdrop-filter: blur(12px) saturate(165%);
+}
 
-  html.dark .top {
-    --glass-tint: color-mix(in srgb, var(--paper) 76%, transparent);
-    --glass-highlight: color-mix(in srgb, white 15%, transparent);
-  }
+html.dark .site-header.is-scrolled .top {
+  --glass-tint: color-mix(in srgb, var(--paper) 76%, transparent);
+  --glass-highlight: color-mix(in srgb, white 15%, transparent);
 }
 
 .brand {
@@ -318,7 +317,7 @@ section[id],article[id] {
   margin-block-start: calc(-1 * var(--header-space));
   padding-block: calc(var(--header-space) + 12px) 45px;
   overflow: hidden;
-  background: #132637;
+  background: var(--hero-background);
   color: #fff;
 }
 
