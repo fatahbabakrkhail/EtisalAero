@@ -86,9 +86,14 @@ export function Footer({
             </a>
           </div>
         </div>
-        <p className="footer-copyright">
-          © <Suspense fallback={null}><CurrentYear /></Suspense> {footer("brand")}. {footer("rightsReserved")}
-        </p>
+        <div className="footer-bottom">
+          <p className="footer-copyright">
+            © <Suspense fallback={null}><CurrentYear /></Suspense> {footer("brand")}. {footer("rightsReserved")}
+          </p>
+          <p className="footer-credit">
+            {footer("developedBy")} <a href="mailto:fatahbabakrkhail@gmail.com">Abdul Fatah Babakrkhail</a>
+          </p>
+        </div>
       </div>
     </footer>
   );
