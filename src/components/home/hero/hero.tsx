@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { getTranslations } from "next-intl/server";
 import Image from "next/image";
-import { ServiceStrip } from "../service-strip/service-strip";
 
 export function Hero({
   t,
@@ -19,7 +18,7 @@ export function Hero({
         fetchPriority="high"
         loading="eager"
       />
-      <div className="frame hero-content">
+      <div className="frame">
         <div className="hero-copy">
           <p className="eyebrow">{t("eyebrow")}</p>
           <h1 id="hero-title">{t("title")}</h1>
@@ -30,7 +29,6 @@ export function Hero({
           </a>
         </div>
       </div>
-      <ServiceStrip t={t} />
     </section>
   );
 }
