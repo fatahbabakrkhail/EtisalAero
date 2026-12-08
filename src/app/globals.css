@@ -176,6 +176,15 @@ section[id],article[id] {
 
 html.dark .site-header:not(.is-scrolled) .top {
   background: transparent;
+  border-color: #dce4eb;
+}
+
+html.dark .site-header:not(.is-scrolled) .locale-switch {
+  border-color: #dce4eb;
+}
+
+html.dark .site-header:not(.is-scrolled) .locale-switch a[aria-current="page"] {
+  border-color: #dce4eb;
 }
 
 html.dark .site-header.is-scrolled .top {
