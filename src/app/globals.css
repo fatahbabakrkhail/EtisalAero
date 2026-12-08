@@ -124,6 +124,7 @@ header {
 
 .top {
   position: relative;
+  z-index: 4;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -131,8 +132,22 @@ header {
   min-height: 76px;
   padding: 8px 16px;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 999px;
   background: var(--paper);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 25%, transparent),
+    0 8px 24px color-mix(in srgb, #142742 9%, transparent);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top {
+    background: linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--paper) 89%, transparent),
+      color-mix(in srgb, var(--paper) 68%, transparent)
+    );
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+  }
 }
 
 .brand {
