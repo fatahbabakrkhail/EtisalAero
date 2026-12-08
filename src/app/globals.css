@@ -410,7 +410,8 @@ html.dark .cta {
 
 .service-shortcuts {
   position: relative;
-  margin-block-start: -18px;
+  z-index: 1;
+  margin-block-start: -40px;
 }
 
 .shortcuts {
@@ -804,6 +805,10 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 @media(max-width:640px) {
+  .service-shortcuts {
+    margin-block-start: -28px;
+  }
+
   .shortcuts a {
     min-height: 70px;
     gap: 6px;
