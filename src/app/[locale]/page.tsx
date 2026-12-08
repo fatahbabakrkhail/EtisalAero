@@ -30,7 +30,6 @@ export default async function HomePage() {
       <Footer
         footer={footer}
         officeLabel={about("officeLabel")}
-        headline={t("tagline")}
       />
     </>
   );
