@@ -14,10 +14,10 @@ export default async function HomePage() {
   const t = await getTranslations("Hero");
 
   return (
-    <main>
+    <main className="flex min-h-0 flex-1 flex-col">
       <section
         aria-labelledby="hero-title"
-        className="relative isolate overflow-hidden border-t-[3px] border-[#D0232C] bg-[#10253B] text-white"
+        className="relative isolate flex min-h-[60svh] flex-1 flex-col justify-center overflow-hidden border-t-[3px] border-[#D0232C] bg-[#10253B] text-white"
       >
         <Image
           src="/images/etisal-cargo-hero.webp"
@@ -34,7 +34,7 @@ export default async function HomePage() {
           className="absolute inset-0 z-[-1] bg-linear-to-r from-[#07192B]/95 via-[#07192B]/75 to-[#07192B]/40 rtl:bg-linear-to-l"
         />
 
-        <div className="mx-auto flex min-h-[calc(90svh_-_78px)] max-w-7xl items-center px-4 py-16 sm:min-h-[calc(90svh_-_91px)] sm:px-6">
+        <div className="mx-auto flex w-full max-w-7xl items-center px-4 py-12 sm:px-6 sm:py-16">
           <div className="max-w-2xl">
             <p className="mb-4 text-sm font-semibold tracking-wide uppercase rtl:tracking-normal">
               {t("eyebrow")}
@@ -68,7 +68,7 @@ export default async function HomePage() {
       <section
         id="services"
         aria-label={t("services")}
-        className="scroll-mt-4 border-t-[3px] border-[#125BA1] bg-[#F0F5FA] dark:bg-neutral-800"
+        className="shrink-0 scroll-mt-4 border-t-[3px] border-[#125BA1] bg-[#F0F5FA] dark:bg-neutral-800"
       >
         <ul className="mx-auto grid max-w-7xl grid-cols-3 gap-y-2 px-4 py-3 text-center text-sm font-semibold sm:grid-cols-6 sm:px-6">
           {serviceKeys.map((key) => (
