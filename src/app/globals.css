@@ -1366,12 +1366,17 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   color: var(--muted);
   font-size: 14px;
   overflow-wrap: anywhere;
+  transition: color 300ms ease, transform 300ms ease;
 }
 
 .footer-column a:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+  transform: translateX(2px);
+}
+
+[dir="rtl"] .footer-column a:hover {
+  transform: translateX(-2px);
 }
 
 .footer-bottom {
