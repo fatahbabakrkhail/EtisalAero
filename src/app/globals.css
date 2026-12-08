@@ -635,8 +635,8 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 .socials li {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   color: var(--accent);
@@ -644,9 +644,25 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   border-radius: 50%;
 }
 
+.socials li:nth-child(1) {
+  color: #1877f2;
+}
+
+.socials li:nth-child(2) {
+  color: #e4405f;
+}
+
+.socials li:nth-child(3) {
+  color: #0a66c2;
+}
+
+.socials li:nth-child(4) {
+  color: #25d366;
+}
+
 .socials svg {
-  width: 18px;
-  height: 18px;
+  width: 21px;
+  height: 21px;
 }
 
 .footer-statement {
@@ -664,7 +680,12 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 .footer-wordmark {
+  justify-self: stretch;
+  margin-inline: 0;
+  padding-inline: 0;
+  text-align: start;
   color: color-mix(in srgb, var(--accent) 11%, transparent);
+  padding-block: clamp(8px,1.5vw,18px);
   font-size: clamp(2.4rem, 13vw, 10rem);
   font-weight: 900;
   line-height: 1;
@@ -686,7 +707,7 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
-  padding: 6px 4px;
+  padding-block: 6px;
 }
 
 .footer-statement-content p {
