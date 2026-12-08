@@ -48,14 +48,21 @@ body {
 }
 
 html.dark body {
-  --canvas: #101925;
-  --paper: #172435;
-  --ink: #eef4ff;
-  --muted: #bdcbde;
-  --line: #354459;
+  --canvas: #101010;
+  --paper: #181818;
+  --ink: #f0f0f0;
+  --muted: #969696;
+  --line: #2c2c2c;
   --accent: #b6c5ff;
-  --wash: #202d49;
-  --soft: #192c37;
+  --wash: #202020;
+  --soft: #181818;
+  --hero-background: #101010;
+  background-color: #101010;
+}
+
+html.dark {
+  background-color: #101010;
+  color-scheme: dark;
 }
 
 html[lang="fa-AF"] body,[lang="fa-AF"] {
