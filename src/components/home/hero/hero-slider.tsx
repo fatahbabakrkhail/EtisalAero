@@ -36,7 +36,7 @@ export function HeroSlider({
           src={images[active]}
           alt=""
           fill
-          sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1368px) 54vw, 696px"
+          sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1023px) 54vw, (max-width: 1368px) calc(57vw - 82px), 696px"
           fetchPriority={active === 0 ? "high" : "auto"}
           loading="eager"
         />
