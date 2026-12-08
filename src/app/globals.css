@@ -684,7 +684,7 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   margin-inline: 0;
   padding-inline: 0;
   text-align: start;
-  color: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: color-mix(in srgb, var(--accent) 14%, transparent);
   padding-block: clamp(8px,1.5vw,18px);
   font-size: clamp(2.4rem, 13vw, 10rem);
   font-weight: 900;
