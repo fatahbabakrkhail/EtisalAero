@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import Image from "next/image";
 import type { getTranslations } from "next-intl/server";
 
@@ -17,14 +16,6 @@ export function About({
           height={239}
           sizes="(max-width: 640px) 100vw, 53vw"
         />
-        <figcaption className="office">
-          <MapPin aria-hidden="true" />
-          <span>
-            <strong>{about("officeLabel")}</strong>
-            <br />
-            {about("officeLocation")}
-          </span>
-        </figcaption>
       </figure>
       <div className="about-story">
         <p className="eyebrow">{about("label")}</p>
