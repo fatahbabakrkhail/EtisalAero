@@ -389,12 +389,6 @@ html.dark .site-header.is-scrolled .top {
   color: #d8e6ff;
 }
 
-.hero .cta,
-html.dark .hero .cta {
-  background: #f0f4ff;
-  color: #142e62;
-}
-
 .hero .cta:focus-visible {
   outline-color: #fff;
 }
@@ -437,8 +431,8 @@ html.dark .hero .cta {
 }
 
 html.dark .cta {
-  background: var(--wash);
-  color: var(--ink);
+  background: var(--accent);
+  color: #101010;
 }
 
 .arrow {
