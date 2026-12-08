@@ -1,13 +1,11 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { getTranslations } from "next-intl/server";
 
 export function Hero({
   t,
-  location,
 }: {
   t: Awaited<ReturnType<typeof getTranslations<"Hero">>>;
-  location: string;
 }) {
   return (
     <section id="home" className="frame hero" aria-labelledby="hero-title">
@@ -30,10 +28,6 @@ export function Hero({
           fetchPriority="high"
           loading="eager"
         />
-        <figcaption>
-          <MapPin aria-hidden="true" />
-          {location}
-        </figcaption>
       </figure>
     </section>
   );
