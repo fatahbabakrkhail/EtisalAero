@@ -1,5 +1,4 @@
 import { ArrowUp } from "lucide-react";
-import Image from "next/image";
 import type { getTranslations } from "next-intl/server";
 import { HomeNavigation } from "@/components/home-navigation";
 
@@ -24,9 +23,6 @@ export function Footer({
       <div className="frame">
         <div className="footer-main">
           <div className="footer-identity">
-            <a className="brand" href="#top">
-              <Image src="/brand/logo.png" alt={footer("brand")} width={1398} height={564} sizes="99px" />
-            </a>
             <ul className="socials" aria-label={footer("social")}>
               <li>
                 <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[0].name}>
@@ -45,6 +41,13 @@ export function Footer({
                   <path fill="currentColor" d={socialIcons[1].path} />
                 </svg>
               </li>
+              <li>
+                <a href="https://wa.me/93786122221" aria-label="WhatsApp">
+                  <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+                    <path fill="currentColor" d="M20.5 3.5A11.9 11.9 0 0 0 12 .01 11.98 11.98 0 0 0 1.7 18.1L.1 24l6.1-1.6A11.98 11.98 0 0 0 24 12a11.9 11.9 0 0 0-3.5-8.5ZM12 21.9c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.6.9 1-3.5-.2-.4A9.9 9.9 0 1 1 12 21.9Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.5-1-2-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.7 1.1 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4Z" />
+                  </svg>
+                </a>
+              </li>
             </ul>
             <h2 className="footer-headline">{headline}</h2>
             <address className="footer-office">
@@ -59,6 +62,8 @@ export function Footer({
             <div className="footer-column contact">
               <h3>{footer("contact")}</h3>
               <a href="tel:+93786122221" dir="ltr">+93 786 122 221</a>
+              <a href="tel:+93777790098" dir="ltr">+93 777 790 098</a>
+              <a href="tel:+93781555055" dir="ltr">+93 781 555 055</a>
               <a href="mailto:sales@etisalaero.com" dir="ltr">sales@etisalaero.com</a>
               <a href="mailto:ops@etisalaero.com" dir="ltr">ops@etisalaero.com</a>
             </div>
