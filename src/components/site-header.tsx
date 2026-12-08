@@ -15,7 +15,7 @@ export async function SiteHeader() {
   ]);
 
   return (
-    <header id="top">
+    <header className="site-header">
       <div className="frame top">
         <Link className="brand" href={localeHomePath(locale)}>
           <Image src="/brand/logo.png" alt={t("title")} width={1398} height={564} sizes="112px" />

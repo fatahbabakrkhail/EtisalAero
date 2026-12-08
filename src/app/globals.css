@@ -23,11 +23,16 @@
 }
 
 html {
+  --header-inset: 24px;
+  --header-height: 76px;
+  --header-space: calc(var(--header-inset) + var(--header-height));
   scroll-behavior: smooth;
+  scroll-padding-block-start: var(--header-space);
 }
 
 body {
   margin: 0;
+  padding-block-start: var(--header-space);
   font: 16px/1.65 Manrope,system-ui,sans-serif;
   --canvas: #f7f7f3;
   --paper: #fff;
@@ -118,8 +123,12 @@ section[id],article[id] {
   scroll-margin-top: 20px;
 }
 
-header {
-  padding-top: 24px;
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  padding-block-start: var(--header-inset);
 }
 
 .top {
@@ -129,7 +138,7 @@ header {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 12px;
-  min-height: 76px;
+  min-height: var(--header-height);
   padding: 8px 16px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -268,6 +277,8 @@ header {
   inset-inline: -1px;
   top: 100%;
   display: grid;
+  max-height: calc(100dvh - var(--header-space) - 8px);
+  overflow-y: auto;
   padding: 8px 9px;
   border: 1px solid var(--line);
   border-radius: 0 0 22px 22px;
@@ -702,9 +713,6 @@ footer {
   .frame {
     width: calc(100% - 30px);
   }
-  header {
-    padding-top: 7px;
-  }
   .hero,.ops,.about,.network {
     grid-template-columns: 1fr;
   }
@@ -937,11 +945,11 @@ footer {
 }
 
 @media(max-width:640px) {
-  header {
-    padding-top: 8px;
+  html {
+    --header-inset: 8px;
+    --header-height: 63px;
   }
   .top {
-    min-height: 63px;
     gap: 6px;
     padding-inline: 8px;
   }
