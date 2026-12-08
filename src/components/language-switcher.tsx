@@ -79,7 +79,7 @@ export function LanguageSwitcher({ locale }: { locale: string }) {
           return (
             <li key={value}>
               <Link
-                href={`/${value}`}
+                href={value === "fa-AF" ? "/fa" : "/"}
                 hrefLang={value}
                 aria-current={active ? "page" : undefined}
                 className={`flex min-h-11 items-center justify-between gap-2 rounded-md px-2.5 text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 motion-reduce:transition-none ${
