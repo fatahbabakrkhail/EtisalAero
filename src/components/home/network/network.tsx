@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import type { getTranslations } from "next-intl/server";
 
 const lanes = ["inbound", "outbound", "onward"] as const;
@@ -20,7 +19,6 @@ export function Network({
         <p className="description">{network("description")}</p>
       </div>
       <div className="network-hub">
-        <MapPin aria-hidden="true" />
         <strong>{location}</strong>
       </div>
       <ul className="routes route-branches">
