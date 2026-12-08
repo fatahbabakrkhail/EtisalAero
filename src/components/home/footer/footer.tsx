@@ -10,12 +10,10 @@ const socialIcons = [
 export function Footer({
   footer,
   officeLabel,
-  tagline,
   headline,
 }: {
   footer: Awaited<ReturnType<typeof getTranslations<"Footer">>>;
   officeLabel: string;
-  tagline: string;
   headline: string;
 }) {
   return (
@@ -72,7 +70,10 @@ export function Footer({
         <div className="footer-statement">
           <span aria-hidden="true" className="footer-wordmark">{footer("brand")}</span>
           <div className="footer-statement-content">
-            <p>{tagline}</p>
+            <p className="footer-caption">
+              {footer("brandDescription.lead")}
+              <span>{footer("brandDescription.detail")}</span>
+            </p>
             <a className="footer-back-to-top" href="#top" aria-label={footer("backToTop")}>
               <ArrowUp aria-hidden="true" />
             </a>

@@ -83,7 +83,10 @@
   "Footer": {
     "backToTop": "Back to top",
     "brand": "Etisal Aero",
-    "brandDescription": "Aviation, cargo, and logistics connecting Afghanistan to the world.",
+    "brandDescription": {
+      "lead": "Aviation, cargo, and logistics",
+      "detail": "Connecting Afghanistan to the world."
+    },
     "location": "Kabul, Afghanistan",
     "navigation": "Quick links",
     "home": "Home",
