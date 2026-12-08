@@ -83,6 +83,10 @@
   "Footer": {
     "backToTop": "Back to top",
     "brand": "Etisal Aero",
+    "headline": {
+      "lead": "Your partner in aviation,",
+      "detail": "cargo, and logistics."
+    },
     "rightsReserved": "All rights reserved.",
     "developedBy": "Developed by",
     "developerName": "Abdul Fatah Babakrkhail",
