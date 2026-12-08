@@ -11,7 +11,7 @@ export function Hero({
     <section id="home" className="hero" aria-labelledby="hero-title">
       <Image
         className="hero-image"
-        src="/images/etisal-cargo-hero.webp"
+        src="/images/etisal-cargo-hero-hd.webp"
         alt=""
         fill
         sizes="100vw"
