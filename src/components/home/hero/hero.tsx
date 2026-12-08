@@ -9,6 +9,15 @@ export function Hero({
 }) {
   return (
     <section id="home" className="frame hero" aria-labelledby="hero-title">
+      <Image
+        className="hero-background"
+        src="/images/etisal-cargo-hero.webp"
+        alt=""
+        fill
+        sizes="(max-width: 640px) calc(100vw - 30px), (max-width: 900px) calc(100vw - 42px), (max-width: 1368px) calc(100vw - 96px), 1272px"
+        fetchPriority="high"
+        loading="eager"
+      />
       <div className="hero-copy">
         <p className="eyebrow">{t("eyebrow")}</p>
         <h1 id="hero-title">{t("title")}</h1>
@@ -18,17 +27,6 @@ export function Hero({
           <ArrowRight className="arrow" aria-hidden="true" />
         </a>
       </div>
-      <figure className="hero-photo">
-        <Image
-          src="/images/etisal-cargo-hero.webp"
-          alt=""
-          width={837}
-          height={573}
-          sizes="(max-width: 640px) 100vw, 56vw"
-          fetchPriority="high"
-          loading="eager"
-        />
-      </figure>
     </section>
   );
 }
