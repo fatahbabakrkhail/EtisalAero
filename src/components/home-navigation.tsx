@@ -7,6 +7,7 @@ export function HomeNavigation({
 }) {
   return (
     <>
+      <a href="#home">{t("home")}</a>
       <a href="#services">{t("services")}</a>
       <a href="#operations">{t("airlineOperations")}</a>
       <a href="#about">{t("about")}</a>

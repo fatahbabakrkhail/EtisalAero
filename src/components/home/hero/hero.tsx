@@ -10,7 +10,7 @@ export function Hero({
   location: string;
 }) {
   return (
-    <section className="frame hero" aria-labelledby="hero-title">
+    <section id="home" className="frame hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow">{t("eyebrow")}</p>
         <h1 id="hero-title">{t("title")}</h1>
