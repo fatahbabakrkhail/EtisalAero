@@ -1339,9 +1339,15 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 .footer-office {
+  display: grid;
+  gap: 3px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: clamp(10px,1.1vw,14px);
   font-style: normal;
+}
+
+.footer-office span {
+  white-space: nowrap;
 }
 
 .footer-columns {
