@@ -10,8 +10,8 @@ export function ServiceStrip({
   services: readonly HomeService[];
 }) {
   return (
-    <nav className="shell" aria-label={t("services")}>
-      <ul className="strip">
+    <nav className="frame" aria-label={t("services")}>
+      <ul className="shortcuts">
         {services.map(({ key }) => (
           <li key={key}>
             <a href={`#service-${key}`}>

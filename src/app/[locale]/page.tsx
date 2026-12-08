@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
+import { ServiceStrip } from "@/components/home/service-strip/service-strip";
 import { Hero } from "@/components/home/hero/hero";
-import { Services } from "@/components/home/services/services";
+import { Services, services } from "@/components/home/services/services";
 import { AirlineOperations } from "@/components/home/airline-operations/airline-operations";
 import { About } from "@/components/home/about/about";
 import { Network } from "@/components/home/network/network";
@@ -18,7 +19,8 @@ export default async function HomePage() {
   return (
     <>
       <main>
-        <Hero t={t} />
+        <Hero t={t} location={about("officeLocation")} />
+        <ServiceStrip t={t} services={services} />
         <Services t={t} />
         <AirlineOperations airline={airline} label={footer("airlineOperations")} />
         <About about={about} />

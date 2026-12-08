@@ -8,7 +8,7 @@ export function LanguageSwitcher({ locale }: { locale: string }) {
 
   return (
     <Link
-      className="tool"
+      className="control"
       href={localeHomePath(target)}
       hrefLang={target}
       aria-label={isDari ? "تغییر زبان به انگلیسی" : "Switch to Dari"}

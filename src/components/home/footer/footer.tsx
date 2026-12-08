@@ -15,48 +15,53 @@ export function Footer({
   officeLabel: string;
 }) {
   return (
-    <footer>
-      <div className="shell">
-        <div className="foot">
+    <footer className="contact-footer">
+      <div className="frame">
+        <div className="contact contact-band">
           <div>
-            <a className="brand" href="#top">
-              <Image src="/brand/logo.png" alt={footer("brand")} width={1398} height={564} sizes="112px" />
-            </a>
-            <address>{officeLabel}<br />{footer("location")}</address>
-          </div>
-          <nav aria-label={footer("navigation")}>
-            <h3>{footer("navigation")}</h3>
-            <HomeNavigation t={footer} />
-          </nav>
-          <div className="contact">
             <h3>{footer("contact")}</h3>
+            <address>{officeLabel} · {footer("location")}</address>
+          </div>
+          <div className="contact-links">
             <a href="tel:+93786122221" dir="ltr">+93 786 122 221</a>
             <a href="mailto:sales@etisalaero.com" dir="ltr">sales@etisalaero.com</a>
             <a href="mailto:ops@etisalaero.com" dir="ltr">ops@etisalaero.com</a>
           </div>
         </div>
-        <div className="foot-line">
-          <p>© 2026 {footer("brand")}</p>
-          <ul className="social" aria-label={footer("social")}>
-            <li>
-              <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[0].name}>
-                <path fill="currentColor" d={socialIcons[0].path} />
-              </svg>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" role="img" aria-label="Instagram">
-                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.9" />
-                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.9" />
-                <circle cx="17.5" cy="6.7" r="1.15" fill="currentColor" />
-              </svg>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[1].name}>
-                <path fill="currentColor" d={socialIcons[1].path} />
-              </svg>
-            </li>
-          </ul>
+        <div className="foot">
+          <div>
+            <a className="brand" href="#top">
+              <Image src="/brand/logo.png" alt={footer("brand")} width={1398} height={564} sizes="99px" />
+            </a>
+          </div>
+          <nav aria-label={footer("navigation")}>
+            <h3>{footer("navigation")}</h3>
+            <HomeNavigation t={footer} />
+          </nav>
+          <div>
+            <h3>{footer("social")}</h3>
+            <ul className="socials" aria-label={footer("social")}>
+              <li>
+                <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[0].name}>
+                  <path fill="currentColor" d={socialIcons[0].path} />
+                </svg>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" role="img" aria-label="Instagram">
+                  <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.9" />
+                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.9" />
+                  <circle cx="17.5" cy="6.7" r="1.15" fill="currentColor" />
+                </svg>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[1].name}>
+                  <path fill="currentColor" d={socialIcons[1].path} />
+                </svg>
+              </li>
+            </ul>
+          </div>
         </div>
+        <p className="bottom">© 2026 {footer("brand")}</p>
       </div>
     </footer>
   );

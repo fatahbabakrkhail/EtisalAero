@@ -18,7 +18,7 @@ export function MobileNavigation({
   return (
     <details
       ref={menu}
-      className="menu"
+      className="mobile"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menu.current?.open) {
           menu.current.open = false;

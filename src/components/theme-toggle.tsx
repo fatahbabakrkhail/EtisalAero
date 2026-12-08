@@ -12,7 +12,7 @@ export function ThemeToggle({ toLight, toDark }: ThemeToggleProps) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("etisal:toggle-theme"))}
-      className="tool"
+      className="control"
     >
       <span className="dark:hidden" title={toDark}>
         <Moon aria-hidden="true" className="size-5" />

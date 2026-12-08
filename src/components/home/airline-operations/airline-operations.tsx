@@ -11,22 +11,29 @@ export function AirlineOperations({
   label: string;
 }) {
   return (
-    <section id="operations" className="ops section" aria-labelledby="operations-heading">
-      <div className="shell ops-layout">
-        <div>
+    <section id="operations" className="frame ops operations-feature" aria-labelledby="operations-heading">
+      <div className="operations-cover">
+        <Image
+          src="/images/etisal-airline-operations.webp"
+          alt=""
+          fill
+          sizes="(max-width: 1368px) 100vw, 1272px"
+        />
+        <div className="operations-title">
           <p className="eyebrow">{label}</p>
           <h2 id="operations-heading">{airline("title")}</h2>
-          <p className="lead">{airline("description")}</p>
+        </div>
+      </div>
+      <div className="operations-body">
+        <p className="description">{airline("description")}</p>
+        <div className="operation-panels">
           {topics.map((topic, index) => (
-            <details key={topic} name="airline" open={index === 0}>
+            <details key={topic} open={index === 0}>
               <summary>{airline(`${topic}.title`)}</summary>
               <p>{airline(`${topic}.description`)}</p>
             </details>
           ))}
         </div>
-        <figure>
-          <Image src="/images/etisal-airline-operations.webp" alt="" fill sizes="(max-width: 900px) 100vw, 50vw" />
-        </figure>
       </div>
     </section>
   );

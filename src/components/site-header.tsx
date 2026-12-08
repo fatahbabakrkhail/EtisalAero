@@ -15,8 +15,8 @@ export async function SiteHeader() {
   ]);
 
   return (
-    <header className="header" id="top">
-      <div className="shell bar">
+    <header id="top">
+      <div className="frame top">
         <Link className="brand" href={localeHomePath(locale)}>
           <Image src="/brand/logo.png" alt={t("title")} width={1398} height={564} sizes="112px" />
         </Link>
@@ -26,10 +26,10 @@ export async function SiteHeader() {
         <div className="tools">
           <LanguageSwitcher locale={locale} />
           <ThemeToggle toLight={t("toLight")} toDark={t("toDark")} />
+          <MobileNavigation label={locale === "fa-AF" ? "منو" : "Menu"} navigationLabel={footer("navigation")}>
+            <HomeNavigation t={footer} />
+          </MobileNavigation>
         </div>
-        <MobileNavigation label={locale === "fa-AF" ? "منو" : "Menu"} navigationLabel={footer("navigation")}>
-          <HomeNavigation t={footer} />
-        </MobileNavigation>
       </div>
     </header>
   );

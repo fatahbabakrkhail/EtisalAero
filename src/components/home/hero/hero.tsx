@@ -1,25 +1,17 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import type { getTranslations } from "next-intl/server";
-import { ServiceStrip } from "../service-strip/service-strip";
-import { services } from "../services/services";
 
 export function Hero({
   t,
+  location,
 }: {
   t: Awaited<ReturnType<typeof getTranslations<"Hero">>>;
+  location: string;
 }) {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <Image
-        src="/images/etisal-cargo-hero.webp"
-        alt=""
-        fill
-        sizes="100vw"
-        fetchPriority="high"
-        loading="eager"
-      />
-      <div className="shell hero-content">
+    <section className="frame hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
         <p className="eyebrow">{t("eyebrow")}</p>
         <h1 id="hero-title">{t("title")}</h1>
         <p>{t("description")}</p>
@@ -28,7 +20,21 @@ export function Hero({
           <ArrowRight className="arrow" aria-hidden="true" />
         </a>
       </div>
-      <ServiceStrip t={t} services={services} />
+      <figure className="hero-photo">
+        <Image
+          src="/images/etisal-cargo-hero.webp"
+          alt=""
+          width={837}
+          height={573}
+          sizes="(max-width: 640px) 100vw, 56vw"
+          fetchPriority="high"
+          loading="eager"
+        />
+        <figcaption>
+          <MapPin aria-hidden="true" />
+          {location}
+        </figcaption>
+      </figure>
     </section>
   );
 }
