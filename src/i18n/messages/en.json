@@ -6,6 +6,13 @@
     "toDark": "Switch to dark mode"
   },
   "Hero": {
+    "slider": {
+      "label": "Etisal Aero images",
+      "previous": "Previous image",
+      "next": "Next image",
+      "cargo": "Air cargo",
+      "operations": "Airline operations"
+    },
     "eyebrow": "Aviation · Cargo · Logistics",
     "title": "Connecting Tomorrow.",
     "tagline": "Moving Your Business Forward.",

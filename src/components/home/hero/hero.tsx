@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import type { getTranslations } from "next-intl/server";
+import { HeroSlider } from "./hero-slider";
 
 export function Hero({
   t,
@@ -18,17 +18,12 @@ export function Hero({
           <ArrowRight className="arrow" aria-hidden="true" />
         </a>
       </div>
-      <figure className="hero-photo">
-        <Image
-          src="/images/etisal-cargo-hero.webp"
-          alt=""
-          width={837}
-          height={573}
-          sizes="(max-width: 640px) 100vw, 56vw"
-          fetchPriority="high"
-          loading="eager"
-        />
-      </figure>
+      <HeroSlider
+        label={t("slider.label")}
+        previousLabel={t("slider.previous")}
+        nextLabel={t("slider.next")}
+        slideLabels={[t("slider.cargo"), t("slider.operations"), t("airFreight")]}
+      />
     </section>
   );
 }

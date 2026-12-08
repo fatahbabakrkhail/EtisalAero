@@ -381,31 +381,83 @@ html.dark .cta {
   box-shadow: 0 18px 70px #273f8817;
 }
 
-.hero-photo img {
+.hero-slider {
+  position: relative;
   aspect-ratio: 1.27;
-  object-position: 56% center;
   border-radius: 29px;
+  overflow: hidden;
+  background: var(--wash);
 }
 
-.hero-photo figcaption {
+.hero-slider img {
+  object-position: 56% center;
+}
+
+.hero-slider-arrow,
+.hero-slider-dots {
+  background: #101925c9;
+  color: #fff;
+}
+
+.hero-slider-arrow {
   position: absolute;
-  inset-inline-start: 25px;
-  bottom: 25px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 800;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  transform: translateY(-50%);
 }
 
-.hero-photo figcaption svg {
-  width: 16px;
-  height: 16px;
-  color: var(--accent);
+.hero-slider-arrow:hover {
+  background: #101925;
+}
+
+.hero-slider-prev {
+  inset-inline-start: 12px;
+}
+
+.hero-slider-next {
+  inset-inline-end: 12px;
+}
+
+.hero-slider-dots {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
+  display: flex;
+  border-radius: 999px;
+  padding-inline: 4px;
+}
+
+.hero-slider-dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.hero-slider-dots button::after {
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.hero-slider-dots button[aria-pressed="true"]::after,
+.hero-slider-dots button:hover::after {
+  background: currentColor;
+}
+
+.hero-slider button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
 }
 
 .shortcuts {
@@ -806,13 +858,9 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
     border-radius: 25px;
     padding: 8px;
   }
-  .hero-photo img {
+  .hero-slider {
     border-radius: 19px;
     aspect-ratio: 1.35;
-  }
-  .hero-photo figcaption {
-    inset-inline-start: 16px;
-    bottom: 16px;
   }
   .shortcuts a {
     font-size: 11px;
