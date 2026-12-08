@@ -81,6 +81,7 @@
     }
   },
   "Footer": {
+    "backToTop": "Back to top",
     "brand": "Etisal Aero",
     "location": "Kabul, Afghanistan",
     "navigation": "Quick links",

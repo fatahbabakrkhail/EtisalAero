@@ -27,7 +27,7 @@ export default async function HomePage() {
         <Network network={network} location={about("officeLocation")} />
       </main>
 
-      <Footer footer={footer} officeLabel={about("officeLabel")} />
+      <Footer footer={footer} officeLabel={about("officeLabel")} tagline={t("title")} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import Image from "next/image";
 import type { getTranslations } from "next-intl/server";
 import { HomeNavigation } from "@/components/home-navigation";
@@ -10,9 +11,11 @@ const socialIcons = [
 export function Footer({
   footer,
   officeLabel,
+  tagline,
 }: {
   footer: Awaited<ReturnType<typeof getTranslations<"Footer">>>;
   officeLabel: string;
+  tagline: string;
 }) {
   return (
     <footer className="contact-footer">
@@ -59,6 +62,15 @@ export function Footer({
                 </svg>
               </li>
             </ul>
+          </div>
+        </div>
+        <div className="footer-statement">
+          <span aria-hidden="true" className="footer-wordmark">{footer("brand")}</span>
+          <div className="footer-statement-content">
+            <p>{tagline}</p>
+            <a className="footer-back-to-top" href="#top" aria-label={footer("backToTop")}>
+              <ArrowUp aria-hidden="true" />
+            </a>
           </div>
         </div>
         <p className="bottom">© 2026 {footer("brand")}</p>
