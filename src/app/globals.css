@@ -314,7 +314,7 @@ section[id],article[id] {
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(380px, 41vw, 540px);
+  min-height: 100svh;
   margin-block: 18px 24px;
   overflow: hidden;
   border-radius: clamp(20px, 3vw, 34px);
@@ -984,7 +984,6 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
     padding-inline: 8px;
   }
   .hero {
-    min-height: 420px;
     margin-block-start: 9px;
     align-items: end;
   }
