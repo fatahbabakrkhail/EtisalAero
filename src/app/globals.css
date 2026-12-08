@@ -414,36 +414,45 @@ html.dark .cta {
 }
 
 .shortcuts {
-  list-style: none;
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
-  margin: 0;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 19px;
-  background: var(--paper);
-  gap: 4px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+.shortcuts li {
+  display: flex;
+  min-width: 0;
 }
 
 .shortcuts a {
   display: flex;
-  align-items: center;
+  flex: 1;
+  flex-direction: column;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 6px 10px;
-  gap: 5px;
-  border-radius: 13px;
-  font-size: 13px;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 100px;
+  padding: clamp(12px, 1.5vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 5px 12px #101a3010;
+  font-size: 14px;
   font-weight: 750;
+  line-height: 1.35;
 }
 
 .shortcuts a:hover {
-  background: var(--wash);
+  border-color: var(--accent);
   color: var(--accent);
 }
 
 .shortcuts svg {
-  width: 13px;
+  width: 27px;
+  height: 27px;
+  color: var(--accent);
+  stroke-width: 1.5;
 }
 
 .section {
@@ -780,11 +789,11 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 @media(max-width:900px) {
+  .shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .frame {
     width: calc(100% - 42px);
-  }
-  .shortcuts {
-    grid-template-columns: repeat(3,minmax(0,1fr));
   }
   .service {
     grid-template-columns: 84px minmax(0,1fr);
@@ -794,6 +803,17 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 @media(max-width:640px) {
+  .shortcuts a {
+    min-height: 82px;
+    gap: 8px;
+    padding: 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .shortcuts svg {
+    width: 22px;
+    height: 22px;
+  }
   .frame {
     width: calc(100% - 30px);
   }
@@ -802,13 +822,6 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   }
   .hero h1 {
     max-width: 10ch;
-  }
-  .shortcuts a {
-    font-size: 11px;
-    padding-inline: 5px;
-  }
-  .shortcuts svg {
-    width: 10px;
   }
   .service-grid {
     grid-template-columns: 1fr;
@@ -846,15 +859,7 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   margin-top: 24px;
 }
 
-.shortcuts {
-  padding: 11px;
-  gap: 6px;
-}
 
-.shortcuts a {
-  min-height: 55px;
-  padding-inline: 13px;
-}
 
 .section {
   padding-block: clamp(80px,10vw,140px);
@@ -973,9 +978,6 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
     grid-template-columns: 95px minmax(0,1fr);
     gap: 13px;
   }
-  .shortcuts a {
-    padding-inline: 9px;
-  }
 }
 
 @media(max-width:640px) {
@@ -997,14 +999,6 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
     background: linear-gradient(0deg, #07172af5, #07172ac7 48%, #07172a26);
   }
 
-  .shortcuts {
-    padding: 6px;
-    gap: 4px;
-  }
-  .shortcuts a {
-    padding-inline: 6px;
-    min-height: 48px;
-  }
   .section {
     padding-block: 65px;
   }
