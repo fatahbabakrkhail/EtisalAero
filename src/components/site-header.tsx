@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HomeNavigation } from "@/components/home-navigation";
+import { HeaderScrollState } from "@/components/header-scroll-state";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileNavigation } from "@/components/mobile-navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -15,7 +16,8 @@ export async function SiteHeader() {
   ]);
 
   return (
-    <header id="top">
+    <header className="site-header">
+      <HeaderScrollState />
       <div className="frame top">
         <Link className="brand" href={localeHomePath(locale)}>
           <Image src="/brand/logo.png" alt={t("title")} width={1398} height={564} sizes="112px" />
