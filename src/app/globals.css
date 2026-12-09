@@ -501,8 +501,8 @@ html.dark .cta {
 .service-shortcuts {
   position: relative;
   z-index: 1;
-  width: min(800px, calc(100% - 30px));
-  margin-block-start: -18px;
+  width: min(600px, calc(100% - 30px));
+  margin-block-start: -26px;
   margin-inline: auto;
   padding-block-end: 34px;
 }
@@ -511,7 +511,7 @@ html.dark .cta {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   justify-items: center;
-  gap: 38px 10px;
+  gap: 38px 0;
   list-style: none;
 }
 
