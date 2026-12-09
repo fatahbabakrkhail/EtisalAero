@@ -20,6 +20,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "fa-AF" ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body id="top">
