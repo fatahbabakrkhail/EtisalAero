@@ -27,7 +27,7 @@ export function HeaderScrollState() {
     if (!header) return;
 
     const update = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 50);
+      header.classList.toggle("is-scrolled", window.scrollY > 1);
     };
 
     update();
