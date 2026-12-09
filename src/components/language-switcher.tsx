@@ -13,6 +13,7 @@ export function LanguageSwitcher({ locale }: { locale: string }) {
     >
       <Link
         href={localeHomePath("en")}
+        scroll={false}
         hrefLang="en"
         lang="en"
         aria-label="English"
@@ -23,6 +24,7 @@ export function LanguageSwitcher({ locale }: { locale: string }) {
       </Link>
       <Link
         href={localeHomePath("fa-AF")}
+        scroll={false}
         hrefLang="fa-AF"
         lang="fa-AF"
         dir="rtl"
