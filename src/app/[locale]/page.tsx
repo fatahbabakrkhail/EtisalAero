@@ -19,9 +19,9 @@ export default async function HomePage() {
     <>
       <main>
         <Hero t={t} />
+        <WhyEtisalAero t={why} />
         <Services t={t} />
         <AirlineOperations airline={airline} label={footer("airlineOperations")} />
-        <WhyEtisalAero t={why} />
         <About about={about} />
       </main>
 
