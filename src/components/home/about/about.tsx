@@ -21,8 +21,10 @@ export function About({
         <p className="eyebrow">{about("label")}</p>
         <h2 id="about-heading">{about("title")}</h2>
         <h3>{about("subtitle")}</h3>
-        <p>{about("description")}</p>
-        <p>{about("operations")}</p>
+        <p className="about-description">{about("description")}</p>
+        <div className="about-operations">
+          <p>{about("operations")}</p>
+        </div>
       </div>
     </section>
   );
