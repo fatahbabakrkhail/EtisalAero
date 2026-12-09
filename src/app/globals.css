@@ -981,6 +981,116 @@ html[lang="fa-AF"] .footer-wordmark {
   padding-block: clamp(80px,10vw,140px);
 }
 
+.why-etisal-aero > .why-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(260px, .7fr);
+  align-items: end;
+  gap: clamp(24px, 6vw, 84px);
+}
+
+#why-etisal-aero h2 {
+  color: var(--accent);
+}
+
+.why-intro > p {
+  max-width: 52ch;
+  margin: 0 0 5px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.7;
+}
+
+.why-strengths {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: clamp(28px, 4vw, 48px);
+}
+
+.why-strength {
+  min-width: 0;
+  min-height: 205px;
+  padding: clamp(18px, 2.1vw, 26px);
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 19px;
+  background: var(--paper);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.why-strength:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--line));
+  box-shadow: 0 12px 28px #101a300c;
+}
+
+.why-strength-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-block-end: 19px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 17%, var(--line));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--paper));
+  color: var(--accent);
+}
+
+.why-strength-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.why-strength h3 {
+  margin-block-end: 8px;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.why-strength p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+html[lang="fa-AF"] .why-strength h3 {
+  font-size: 16px;
+}
+
+@media (max-width: 1000px) {
+  .why-strengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .why-etisal-aero > .why-intro {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .why-strengths {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-block-start: 25px;
+  }
+
+  .why-strength {
+    min-height: 0;
+    padding: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-strength {
+    transition: none;
+  }
+
+  .why-strength:hover {
+    transform: none;
+  }
+}
+
 
 
 

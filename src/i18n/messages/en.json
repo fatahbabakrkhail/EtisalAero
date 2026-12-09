@@ -60,6 +60,27 @@
     "officeLocation": "Kabul, Afghanistan"
   },
 
+  "WhyEtisalAero": {
+    "title": "Why Etisal Aero",
+    "intro": "We take responsibility for every consignment, bringing together the experience, customs knowledge, and local relationships to move it with care.",
+    "ownership": {
+      "title": "End-to-end care",
+      "description": "One accountable team coordinates each consignment from booking through clearance and handover."
+    },
+    "experience": {
+      "title": "Aviation experience",
+      "description": "More than 10 years in aviation and cargo, with experience at Emirates, Emirates SkyCargo, flydubai, and dnata."
+    },
+    "customs": {
+      "title": "Customs expertise",
+      "description": "We understand clearance requirements for standard, diplomatic, and exempt shipments."
+    },
+    "localInsight": {
+      "title": "Local insight, trusted ties",
+      "description": "Strong relationships with Afghan and international organizations, backed by knowledge of Afghanistan’s import and export market."
+    }
+  },
+
   "Footer": {
     "backToTop": "Back to top",
     "brand": "Etisal Aero",
@@ -80,6 +101,7 @@
     "home": "Home",
     "services": "Our Services",
     "airlineOperations": "Airline Operations",
+    "whyEtisalAero": "Why Etisal Aero",
     "about": "About Us",
     "contact": "Get in touch",
     "social": "Social media"
