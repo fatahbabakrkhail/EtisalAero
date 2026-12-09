@@ -282,11 +282,16 @@ html.dark .locale-switch {
 }
 
 .site-header:not(.is-scrolled) .locale-switch {
-  --locale-track: #0e1b30c2;
-  --locale-thumb: #354459;
-  --locale-label: #dbe5f5;
+  --locale-track: transparent;
+  --locale-thumb: #ffffff26;
+  --locale-label: #f0f5ff;
   --locale-active-label: #fff;
-  box-shadow: inset 0 0 0 1px #ffffff24;
+  --locale-thumb-shadow: inset 0 0 0 1px #ffffff45;
+  box-shadow: inset 0 0 0 1px #ffffff60;
+}
+
+.site-header:not(.is-scrolled) .locale-switch a {
+  text-shadow: 0 1px 3px #07172abf;
 }
 
 .locale-switch::before {
@@ -297,7 +302,7 @@ html.dark .locale-switch {
   width: calc(50% - var(--locale-inset));
   border-radius: inherit;
   background: var(--locale-thumb);
-  box-shadow: 0 1px 4px #08132133;
+  box-shadow: var(--locale-thumb-shadow, 0 1px 4px #08132133);
   pointer-events: none;
   transition: transform 180ms ease;
   content: "";
