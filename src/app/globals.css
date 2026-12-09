@@ -989,8 +989,7 @@ html[lang="fa-AF"] .footer-wordmark {
 }
 
 .why-aside {
-  position: sticky;
-  inset-block-start: calc(var(--header-space) + 28px);
+  position: static;
 }
 
 .why-kicker,
@@ -1138,9 +1137,6 @@ html[lang="fa-AF"] .why-strength h3 {
     gap: 30px;
   }
 
-  .why-aside {
-    position: static;
-  }
 }
 
 @media (max-width: 760px) {
