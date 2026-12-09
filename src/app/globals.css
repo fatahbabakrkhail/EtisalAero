@@ -501,14 +501,21 @@ html.dark .cta {
 .service-shortcuts {
   position: relative;
   z-index: 1;
+  width: min(800px, 100%);
   margin-block-start: -40px;
+  margin-inline: auto;
 }
 
 .shortcuts {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
+  gap: 0;
   list-style: none;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 64%, transparent);
+  border-radius: 18px;
+  background: var(--wash);
+  box-shadow: 0 10px 26px #101a3010;
 }
 
 .shortcuts li {
@@ -516,35 +523,46 @@ html.dark .cta {
   min-width: 0;
 }
 
+.shortcuts li + li {
+  border-inline-start: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+}
+
 .shortcuts a {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  min-height: 80px;
-  padding: 12px clamp(12px, 1.4vw, 18px);
-  text-align: start;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: 0 5px 12px #101a3010;
-  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 60px;
+  padding: 9px clamp(9px, 1vw, 13px);
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
   font-weight: 750;
   line-height: 1.35;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .shortcuts a:hover {
-  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  color: var(--accent);
+}
+
+.shortcuts a:hover svg {
   color: var(--accent);
 }
 
 .shortcuts svg {
-  width: 22px;
-  height: 22px;
+  box-sizing: content-box;
+  width: 17px;
+  height: 17px;
+  padding: 0;
   color: var(--accent);
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 
 .section {
@@ -883,6 +901,9 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 @media(max-width:900px) {
   .shortcuts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shortcuts li:nth-child(3n + 1) {
+    border-inline-start: 0;
   }
   .frame {
     width: calc(100% - 42px);
