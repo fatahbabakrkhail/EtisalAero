@@ -131,10 +131,6 @@ svg {
   margin-inline: auto;
 }
 
-article[id] {
-  scroll-margin-block-start: -16px;
-}
-
 .site-header {
   position: fixed;
   inset-block-start: 0;
