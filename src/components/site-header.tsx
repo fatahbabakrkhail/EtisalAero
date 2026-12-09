@@ -8,7 +8,7 @@ import { MobileNavigation } from "@/components/mobile-navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { localeHomePath } from "@/utils/locale-home-path";
 
-export async function SiteHeader() {
+export async function SiteHeader({ initialScrolled }: { initialScrolled: boolean }) {
   const [locale, t, footer] = await Promise.all([
     getLocale(),
     getTranslations("Home"),
@@ -16,7 +16,7 @@ export async function SiteHeader() {
   ]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${initialScrolled ? " is-scrolled" : ""}`}>
       <HeaderScrollState />
       <div className="frame top">
         <Link className="brand" href={localeHomePath(locale)}>

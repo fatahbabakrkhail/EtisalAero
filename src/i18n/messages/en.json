@@ -21,7 +21,7 @@
       "aviation": "Charter flight coordination, airport operations, and airline cargo representation.",
       "airFreight": "Import and export coordination, customs documentation, and cargo preparation.",
       "courier": "Document and parcel coordination, packing, labelling, and palletization.",
-      "warehousing": "Storage coordination for general cargo and shipments with special handling requirements.",
+      "warehousing": "Coordination of standard and temperature-controlled storage for cargo.",
       "groundLogistics": "Domestic and cross-border ground transport coordination for commercial and project cargo.",
       "projectHandling": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
     }
@@ -30,7 +30,7 @@
     "aviation": "Charter flight coordination, airport operations, and airline cargo representation.",
     "airFreight": "Import and export coordination, customs documentation, and cargo preparation.",
     "courier": "Document and parcel coordination, packing, labelling, and palletization.",
-    "warehousing": "Storage coordination for general cargo and shipments with special handling requirements.",
+    "warehousing": "Coordination of standard and temperature-controlled storage for cargo.",
     "groundLogistics": "Domestic and cross-border ground transport coordination for commercial and project cargo.",
     "projectHandling": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
   },
@@ -47,39 +47,51 @@
     },
     "sales": {
       "title": "Local cargo sales representation",
-      "description": "Commercial support for airlines looking to sell and distribute cargo capacity in Afghanistan."
+      "description": "We help customers book cargo on Kam Air’s domestic and international flights."
     }
   },
 
   "About": {
-    "label": "About Etisal Aero",
+    "label": "About Us",
     "title": "Based in Kabul.",
     "subtitle": "Connecting Afghan businesses to international markets.",
-    "description": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. We support Afghan exporters and organizations moving goods into Afghanistan.",
-    "operations": "Our team coordinates shipments with airlines and logistics partners, from cargo preparation and customs documentation to storage and onward transport.",
+    "description": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. Our leadership team brings more than 10 years of aviation and cargo experience. As Kam Air’s official Cargo Sales Agent in Afghanistan, we support Afghan exporters and organizations moving goods into the country.",
     "officeLabel": "Address:",
     "officeLocation": "Kabul, Afghanistan"
   },
 
-  "Network": {
-    "inboundShort": "Inbound",
-    "outboundShort": "Outbound",
-    "label": "Our Network",
-    "title": "How cargo moves through Kabul",
-    "description": "Etisal Aero coordinates with airlines serving Afghanistan and logistics partners handling onward transport.",
-    "inbound": {
-      "title": "Inbound to Afghanistan",
-      "description": "Coordinate arrival, customs documentation, and handover for imported cargo."
+  "WhyEtisalAero": {
+    "title": "Why Us",
+    "headline": "Expertise across aviation, cargo, and logistics.",
+    "intro": "Our team combines hands-on airline experience, customs knowledge, and local market insight to manage each consignment with care.",
+    "ownership": {
+      "label": "Full consignment care",
+      "title": "One team, every step.",
+      "description": "We take responsibility from booking through clearance and handover, with clear communication and attention to deadlines."
     },
-    "outbound": {
-      "title": "Outbound from Afghanistan",
-      "description": "Prepare export cargo and coordinate space with airlines serving Afghanistan."
+    "stages": {
+      "booking": "Booking",
+      "clearance": "Customs clearance",
+      "handover": "Handover"
     },
-    "onward": {
-      "title": "Onward ground transport",
-      "description": "Arrange storage and ground movement through logistics partners where needed."
+    "experience": {
+      "title": "Hands-on airline experience",
+      "description": "Our experience includes Emirates, Emirates SkyCargo, flydubai, and dnata."
+    },
+    "coordination": {
+      "title": "Clear communication",
+      "description": "We stay composed under pressure, keep communication clear, and work to deadlines."
+    },
+    "customs": {
+      "title": "Customs knowledge",
+      "description": "We understand clearance requirements for standard, diplomatic, and exempt shipments."
+    },
+    "localInsight": {
+      "title": "Local market insight",
+      "description": "Our relationships with national and international organizations and knowledge of Afghanistan’s import and export market help us coordinate locally."
     }
   },
+
   "Footer": {
     "backToTop": "Back to top",
     "brand": "Etisal Aero",
@@ -100,9 +112,9 @@
     "home": "Home",
     "services": "Our Services",
     "airlineOperations": "Airline Operations",
+    "whyEtisalAero": "Why Us",
     "about": "About Us",
-    "network": "Our Network",
-    "contact": "Business inquiries",
+    "contact": "Get in touch",
     "social": "Social media"
   }
 }

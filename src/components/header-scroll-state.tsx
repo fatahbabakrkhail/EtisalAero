@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
 export function HeaderScrollState() {
@@ -17,17 +17,42 @@ export function HeaderScrollState() {
       // Fall back to the system preference when storage is unavailable.
     }
 
-    const theme = preference ?? (systemTheme.matches ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.style.colorScheme = theme;
+    if (!preference) {
+      const savedCookie = document.cookie.match(/(?:^|;\s*)etisal-aero-theme=(light|dark)(?:;|$)/)?.[1];
+      if (savedCookie === "light" || savedCookie === "dark") preference = savedCookie;
+    }
+
+    const applyTheme = () => {
+      const theme = preference ?? (systemTheme.matches ? "dark" : "light");
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      document.documentElement.style.colorScheme = theme;
+
+      if (preference) {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `etisal-aero-theme=${preference}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+      }
+    };
+
+    applyTheme();
+    systemTheme.addEventListener("change", applyTheme);
+
+    return () => systemTheme.removeEventListener("change", applyTheme);
   }, [pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const header = document.querySelector(".site-header");
     if (!header) return;
 
+    let previousScrolled = header.classList.contains("is-scrolled");
     const update = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 1);
+      const isScrolled = window.scrollY > 1;
+      header.classList.toggle("is-scrolled", isScrolled);
+
+      if (isScrolled !== previousScrolled) {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `etisal-header-scrolled=${isScrolled ? "1" : "0"}; Path=/; SameSite=Lax${secure}`;
+        previousScrolled = isScrolled;
+      }
     };
 
     update();
