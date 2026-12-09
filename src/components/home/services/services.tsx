@@ -33,7 +33,7 @@ export function Services({
   ));
 
   return (
-    <section id="services" className="frame section services-section" aria-labelledby="services-heading">
+    <section id="services" className="frame section -scroll-mt-31 " aria-labelledby="services-heading">
       <h2 id="services-heading">{t("services")}</h2>
       <div className="service-layout">
         <div className="service-feature">{featuredService}</div>
