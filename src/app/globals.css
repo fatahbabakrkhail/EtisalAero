@@ -495,7 +495,11 @@ html.dark .cta {
 }
 
 .section {
-  padding-block: clamp(63px,9vw,125px);
+  padding-block: clamp(80px,10vw,140px);
+}
+
+main > .section + .section {
+  padding-block-start: 0;
 }
 
 h2 {
@@ -976,10 +980,6 @@ html[lang="fa-AF"] .footer-wordmark {
 }
 
 
-
-.section {
-  padding-block: clamp(80px,10vw,140px);
-}
 
 .why-etisal-aero > .why-intro {
   display: grid;
