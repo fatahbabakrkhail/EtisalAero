@@ -514,6 +514,42 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   line-height: 1.19;
 }
 
+html[lang="fa-AF"] .hero h1 {
+  font-size: calc(clamp(54px, 8vw, 116px) * 0.85);
+}
+
+html[lang="fa-AF"] h2 {
+  font-size: calc(clamp(39px, 5.6vw, 78px) * 0.85);
+}
+
+html[lang="fa-AF"] .service h3 {
+  font-size: calc(clamp(28px, 4vw, 48px) * 0.85);
+}
+
+html[lang="fa-AF"] .ops h2 {
+  font-size: calc(clamp(33px, 4.2vw, 63px) * 0.85);
+}
+
+html[lang="fa-AF"] .about h3 {
+  font-size: calc(clamp(24px, 3.2vw, 43px) * 0.85);
+}
+
+html[lang="fa-AF"] .network h2 {
+  font-size: calc(clamp(35px, 4.7vw, 65px) * 0.85);
+}
+
+html[lang="fa-AF"] .about-feature h3 {
+  font-size: calc(clamp(24px, 2.7vw, 36px) * 0.85);
+}
+
+html[lang="fa-AF"] .about-feature h2 {
+  font-size: calc(clamp(42px, 5.6vw, 74px) * 0.85);
+}
+
+html[lang="fa-AF"] .footer-headline {
+  font-size: calc(clamp(2rem, 4.7vw, 4.4rem) * 0.85);
+}
+
 
 
 
@@ -882,6 +918,10 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
+}
+
+html[lang="fa-AF"] .footer-wordmark {
+  font-size: calc(clamp(2.4rem, 13vw, 10rem) * 0.85);
 }
 
 [dir="rtl"] .footer-wordmark {
