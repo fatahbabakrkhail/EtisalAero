@@ -1319,9 +1319,11 @@ html[lang="fa-AF"] .footer-wordmark {
   background: var(--wash);
   color: var(--accent);
   content: "+";
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
