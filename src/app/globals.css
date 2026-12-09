@@ -1295,6 +1295,15 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   content: "−";
 }
 
+.operation-panels summary:hover,
+.operation-panels summary:active,
+.operation-panels summary:focus,
+.operation-panels summary:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
 .operation-panels details p {
   padding: 0 17px 17px;
   color: var(--muted);
