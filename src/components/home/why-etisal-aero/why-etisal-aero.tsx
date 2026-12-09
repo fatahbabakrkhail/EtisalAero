@@ -16,7 +16,7 @@ export function WhyEtisalAero({
   return (
     <section
       id="why-etisal-aero"
-      className="frame section why-etisal-aero scroll-mt-31"
+      className="frame section why-etisal-aero -scroll-mt-11"
       aria-labelledby="why-etisal-aero-heading"
     >
       <div className="why-layout">
