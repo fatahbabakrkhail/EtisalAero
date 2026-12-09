@@ -782,21 +782,6 @@ html[lang="fa-AF"] #service-airFreight h3 {
   margin-top: 12px;
 }
 
-.office {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 8px 13px;
-  border-radius: 99px;
-  background: var(--soft);
-  font-size: 14px;
-}
-
-.office svg {
-  color: var(--accent);
-}
-
 .network {
   background: var(--wash);
   border-radius: 32px;
@@ -1116,11 +1101,6 @@ html[lang="fa-AF"] .footer-wordmark {
 .about p:not(.eyebrow) {
   max-width: 62ch;
   margin-top: 16px;
-}
-
-.office {
-  margin-top: 24px;
-  padding: 10px 15px;
 }
 
 .network {
@@ -1457,16 +1437,6 @@ html[lang="fa-AF"] .footer-wordmark {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
-}
-
-.about-photo .office {
-  position: absolute;
-  inset-inline-start: 14px;
-  bottom: 14px;
-  background: var(--paper);
-  border-radius: 14px;
-  margin: 0;
-  box-shadow: 0 6px 24px #11243b25;
 }
 
 .network-feature {
