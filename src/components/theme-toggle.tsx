@@ -8,10 +8,26 @@ type ThemeToggleProps = {
 };
 
 export function ThemeToggle({ toLight, toDark }: ThemeToggleProps) {
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const theme = root.classList.contains("dark") ? "light" : "dark";
+    root.classList.toggle("dark", theme === "dark");
+    root.style.colorScheme = theme;
+
+    try {
+      localStorage.setItem("etisal-aero-theme", theme);
+    } catch {
+      // Keep the selected theme active for this visit.
+    }
+
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `etisal-aero-theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  };
+
   return (
     <button
       type="button"
-      onClick={() => window.dispatchEvent(new Event("etisal:toggle-theme"))}
+      onClick={toggleTheme}
       className="control"
     >
       <span className="dark:hidden" title={toDark}>

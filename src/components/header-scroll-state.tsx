@@ -17,9 +17,26 @@ export function HeaderScrollState() {
       // Fall back to the system preference when storage is unavailable.
     }
 
-    const theme = preference ?? (systemTheme.matches ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.style.colorScheme = theme;
+    if (!preference) {
+      const savedCookie = document.cookie.match(/(?:^|;\s*)etisal-aero-theme=(light|dark)(?:;|$)/)?.[1];
+      if (savedCookie === "light" || savedCookie === "dark") preference = savedCookie;
+    }
+
+    const applyTheme = () => {
+      const theme = preference ?? (systemTheme.matches ? "dark" : "light");
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      document.documentElement.style.colorScheme = theme;
+
+      if (preference) {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `etisal-aero-theme=${preference}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+      }
+    };
+
+    applyTheme();
+    systemTheme.addEventListener("change", applyTheme);
+
+    return () => systemTheme.removeEventListener("change", applyTheme);
   }, [pathname]);
 
   useEffect(() => {
