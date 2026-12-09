@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
 export function HeaderScrollState() {
@@ -39,12 +39,20 @@ export function HeaderScrollState() {
     return () => systemTheme.removeEventListener("change", applyTheme);
   }, [pathname]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const header = document.querySelector(".site-header");
     if (!header) return;
 
+    let previousScrolled = header.classList.contains("is-scrolled");
     const update = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 1);
+      const isScrolled = window.scrollY > 1;
+      header.classList.toggle("is-scrolled", isScrolled);
+
+      if (isScrolled !== previousScrolled) {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `etisal-header-scrolled=${isScrolled ? "1" : "0"}; Path=/; SameSite=Lax${secure}`;
+        previousScrolled = isScrolled;
+      }
     };
 
     update();

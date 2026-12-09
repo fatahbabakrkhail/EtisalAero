@@ -18,6 +18,7 @@ export default async function LocaleLayout({
 }) {
   const [locale, cookieStore] = await Promise.all([getLocale(), cookies()]);
   const isDark = cookieStore.get("etisal-aero-theme")?.value === "dark";
+  const isHeaderScrolled = cookieStore.get("etisal-header-scrolled")?.value === "1";
 
   return (
     <html
@@ -28,7 +29,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body id="top">
-        <SiteHeader />
+        <SiteHeader initialScrolled={isHeaderScrolled} />
         {children}
       </body>
     </html>
