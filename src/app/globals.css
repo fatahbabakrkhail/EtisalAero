@@ -501,8 +501,8 @@ html.dark .cta {
 .service-shortcuts {
   position: relative;
   z-index: 1;
-  width: min(600px, calc(100% - 30px));
-  margin-block-start: -26px;
+  width: min(460px, calc(100% - 30px));
+  margin-block-start: -104px;
   margin-inline: auto;
   padding-block-end: 34px;
 }
@@ -522,7 +522,7 @@ html.dark .cta {
   inline-size: 64px;
   block-size: 64px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--paper) 70%, var(--wash));
   color: var(--accent);
   box-shadow: inset 0 0 0 2px var(--paper), 0 6px 14px #101a3020;
