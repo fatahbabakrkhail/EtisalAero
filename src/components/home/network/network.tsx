@@ -17,7 +17,7 @@ export function Network({
   location: string;
 }) {
   return (
-    <section id="network" className="frame network network-feature network-section" aria-labelledby="network-heading">
+    <section id="network" className="frame network network-feature scroll-mt-6" aria-labelledby="network-heading">
       <div className="network-intro">
         <div>
           <p className="eyebrow">{network("label")}</p>
