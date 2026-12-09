@@ -10,10 +10,10 @@ export function About({
     <section id="about" className="frame section about about-feature" aria-labelledby="about-heading">
       <figure className="about-photo">
         <Image
-          src="/images/services/ground-logistics.webp"
+          src="/images/etisal-aero-about.webp"
           alt=""
-          width={420}
-          height={239}
+          width={1659}
+          height={948}
           sizes="(max-width: 640px) 100vw, 53vw"
         />
       </figure>

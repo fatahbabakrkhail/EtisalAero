@@ -19,7 +19,7 @@ export function Services({
     <article id={`service-${key}`} className="service" key={key}>
       <div className="service-media">
         <Image
-          src={`/images/services/${image}.webp`}
+          src={key === "airFreight" ? "/images/etisal-aero-air-freight.webp" : `/images/services/${image}.webp`}
           alt=""
           fill
           sizes={key === "airFreight" ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 640px) 96px, 136px"}
