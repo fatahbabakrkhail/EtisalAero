@@ -1686,6 +1686,7 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 
 .footer-office {
   display: grid;
+  margin-top: 12px;
   gap: 3px;
   color: var(--muted);
   font-size: clamp(10px,1.1vw,14px);
