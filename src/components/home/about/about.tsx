@@ -22,9 +22,6 @@ export function About({
         <h2 id="about-heading">{about("title")}</h2>
         <h3>{about("subtitle")}</h3>
         <p className="about-description">{about("description")}</p>
-        <div className="about-operations">
-          <p>{about("operations")}</p>
-        </div>
       </div>
     </section>
   );
