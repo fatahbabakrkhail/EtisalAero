@@ -501,68 +501,90 @@ html.dark .cta {
 .service-shortcuts {
   position: relative;
   z-index: 1;
-  width: min(800px, 100%);
-  margin-block-start: -40px;
+  width: min(800px, calc(100% - 30px));
+  margin-block-start: -18px;
   margin-inline: auto;
+  padding-block-end: 34px;
 }
 
 .shortcuts {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0;
+  justify-items: center;
+  gap: 38px 10px;
   list-style: none;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--line) 64%, transparent);
-  border-radius: 18px;
-  background: var(--wash);
-  box-shadow: 0 10px 26px #101a3010;
-}
-
-.shortcuts li {
-  display: flex;
-  min-width: 0;
-}
-
-.shortcuts li + li {
-  border-inline-start: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
 }
 
 .shortcuts a {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 60px;
-  padding: 9px clamp(9px, 1vw, 13px);
-  text-align: center;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 750;
-  line-height: 1.35;
-  transition: background-color 180ms ease, color 180ms ease;
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--paper) 70%, var(--wash));
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--paper), 0 6px 14px #101a3020;
 }
 
-.shortcuts a:hover {
-  background: color-mix(in srgb, var(--accent) 9%, var(--paper));
-  color: var(--accent);
+.shortcuts a:is(:hover, :focus-visible) {
+  z-index: 1;
+  border-color: var(--accent);
+  background: var(--wash);
 }
 
-.shortcuts a:hover svg {
-  color: var(--accent);
+.shortcuts a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .shortcuts svg {
-  box-sizing: content-box;
-  width: 17px;
-  height: 17px;
-  padding: 0;
-  color: var(--accent);
+  width: 26px;
+  height: 26px;
   stroke-width: 1.6;
+}
+
+.shortcuts span {
+  position: absolute;
+  inset-block-start: calc(100% + 7px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 4px 12px #101a3020;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[dir="rtl"] .shortcuts span {
+  translate: 50% 0;
+}
+
+.shortcuts span::before {
+  position: absolute;
+  inset: -8px 0 auto;
+  block-size: 8px;
+  content: "";
+}
+
+.shortcuts a:focus-visible span {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .shortcuts a:hover span {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 .section {
@@ -902,9 +924,6 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   .shortcuts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .shortcuts li:nth-child(3n + 1) {
-    border-inline-start: 0;
-  }
   .frame {
     width: calc(100% - 42px);
   }
@@ -916,20 +935,14 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 @media(max-width:640px) {
-  .service-shortcuts {
-    margin-block-start: -28px;
-  }
-
   .shortcuts a {
-    min-height: 70px;
-    gap: 6px;
-    padding: 10px;
-    font-size: 12px;
-    overflow-wrap: anywhere;
+    inline-size: 56px;
+    block-size: 56px;
+    border-radius: 16px;
   }
   .shortcuts svg {
-    width: 18px;
-    height: 18px;
+    width: 23px;
+    height: 23px;
   }
   .frame {
     width: calc(100% - 30px);
