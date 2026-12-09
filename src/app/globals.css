@@ -1202,26 +1202,20 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 }
 
 .operations-cover .eyebrow {
-  display: inline-flex;
-  align-items: center;
   margin-block-end: 18px;
-  padding: 6px 11px;
-  border: 1px solid #ffffff55;
-  border-radius: 999px;
-  background: #ffffff12;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #deebff;
   font-size: 12px;
   font-weight: 750;
   letter-spacing: .05em;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .operations-title {
   position: relative;
   max-width: 800px;
-  padding-inline-start: 20px;
-  border-inline-start: 2px solid #ffffff80;
 }
 
 .operations-body {
@@ -1332,10 +1326,6 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 
   .operations-cover {
     min-height: 330px;
-  }
-
-  .operations-title {
-    padding-inline-start: 14px;
   }
 
   .operation-panels {
