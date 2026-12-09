@@ -21,7 +21,7 @@
       "aviation": "Charter flight coordination, airport operations, and airline cargo representation.",
       "airFreight": "Import and export coordination, customs documentation, and cargo preparation.",
       "courier": "Document and parcel coordination, packing, labelling, and palletization.",
-      "warehousing": "Storage coordination for general cargo and shipments with special handling requirements.",
+      "warehousing": "Coordination of standard and temperature-controlled storage for cargo.",
       "groundLogistics": "Domestic and cross-border ground transport coordination for commercial and project cargo.",
       "projectHandling": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
     }
@@ -30,7 +30,7 @@
     "aviation": "Charter flight coordination, airport operations, and airline cargo representation.",
     "airFreight": "Import and export coordination, customs documentation, and cargo preparation.",
     "courier": "Document and parcel coordination, packing, labelling, and palletization.",
-    "warehousing": "Storage coordination for general cargo and shipments with special handling requirements.",
+    "warehousing": "Coordination of standard and temperature-controlled storage for cargo.",
     "groundLogistics": "Domestic and cross-border ground transport coordination for commercial and project cargo.",
     "projectHandling": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
   },
@@ -47,7 +47,7 @@
     },
     "sales": {
       "title": "Local cargo sales representation",
-      "description": "Commercial support for airlines looking to sell and distribute cargo capacity in Afghanistan."
+      "description": "Etisal Aero is Kam Air’s official Cargo Sales Agent (CSA) in Afghanistan."
     }
   },
 
@@ -56,7 +56,7 @@
     "title": "Based in Kabul.",
     "subtitle": "Connecting Afghan businesses to international markets.",
     "description": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. We support Afghan exporters and organizations moving goods into Afghanistan.",
-    "operations": "Our team coordinates shipments with airlines and logistics partners, from cargo preparation and customs documentation to storage and onward transport.",
+    "operations": "Our leadership team has more than 10 years of aviation and cargo experience.",
     "officeLabel": "Address:",
     "officeLocation": "Kabul, Afghanistan"
   },
