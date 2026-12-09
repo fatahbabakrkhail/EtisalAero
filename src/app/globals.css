@@ -522,10 +522,6 @@ html[lang="fa-AF"] h2 {
   font-size: calc(clamp(39px, 5.6vw, 78px) * 0.85);
 }
 
-html[lang="fa-AF"] .service h3 {
-  font-size: calc(clamp(28px, 4vw, 48px) * 0.85);
-}
-
 html[lang="fa-AF"] .ops h2 {
   font-size: calc(clamp(33px, 4.2vw, 63px) * 0.85);
 }
@@ -587,6 +583,10 @@ html[lang="fa-AF"] .footer-headline {
 .service h3 {
   margin-block-end: 5px;
   font-size: clamp(18px, 2vw, 24px);
+}
+
+html[lang="fa-AF"] #service-airFreight h3 {
+  font-size: calc(clamp(18px, 2vw, 24px) * 1.20);
 }
 
 .service p {
