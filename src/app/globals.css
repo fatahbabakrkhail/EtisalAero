@@ -131,8 +131,8 @@ svg {
   margin-inline: auto;
 }
 
-section[id],article[id] {
-  scroll-margin-top: 20px;
+article[id] {
+  scroll-margin-block-start: -16px;
 }
 
 .site-header {
@@ -1023,6 +1023,18 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   padding-block: clamp(80px,10vw,140px);
 }
 
+.services-section {
+  scroll-margin-block-start: calc(64px - clamp(80px,10vw,140px));
+}
+
+.about-section {
+  scroll-margin-block-start: calc(16px - clamp(80px,10vw,140px));
+}
+
+.operations-section {
+  scroll-margin-block-start: 16px;
+}
+
 
 
 
@@ -1335,7 +1347,7 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 
 .about-feature {
   grid-template-columns: 1fr .88fr;
-  align-items: center;
+  align-items: start;
   gap: clamp(24px,6vw,83px);
 }
 
@@ -1428,6 +1440,10 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
   box-shadow: 0 18px 46px #101a3010;
+}
+
+.network-section {
+  scroll-margin-block-start: calc(26px - clamp(32px,6vw,84px));
 }
 
 .network-feature::before {
@@ -1767,5 +1783,24 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 @media (max-width: 420px) {
   .footer-columns {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-section,
+  .about-section {
+    scroll-margin-block-start: -49px;
+  }
+
+  .services-section {
+    scroll-margin-block-start: -1px;
+  }
+
+  .operations-section {
+    scroll-margin-block-start: 16px;
+  }
+
+  .network-section {
+    scroll-margin-block-start: 3px;
   }
 }
