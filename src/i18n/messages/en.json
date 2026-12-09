@@ -60,25 +60,6 @@
     "officeLocation": "Kabul, Afghanistan"
   },
 
-  "Network": {
-    "inboundShort": "Inbound",
-    "outboundShort": "Outbound",
-    "label": "Our Network",
-    "title": "How cargo moves through Kabul",
-    "description": "Etisal Aero coordinates with airlines serving Afghanistan and logistics partners handling onward transport.",
-    "inbound": {
-      "title": "Inbound to Afghanistan",
-      "description": "Coordinate arrival, customs documentation, and handover for imported cargo."
-    },
-    "outbound": {
-      "title": "Outbound from Afghanistan",
-      "description": "Prepare export cargo and coordinate space with airlines serving Afghanistan."
-    },
-    "onward": {
-      "title": "Onward ground transport",
-      "description": "Arrange storage and ground movement through logistics partners where needed."
-    }
-  },
   "Footer": {
     "backToTop": "Back to top",
     "brand": "Etisal Aero",
@@ -100,7 +81,6 @@
     "services": "Our Services",
     "airlineOperations": "Airline Operations",
     "about": "About Us",
-    "network": "Our Network",
     "contact": "Get in touch",
     "social": "Social media"
   }

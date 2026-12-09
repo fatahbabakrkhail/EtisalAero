@@ -11,7 +11,6 @@ export function HomeNavigation({
       <a href="#services">{t("services")}</a>
       <a href="#operations">{t("airlineOperations")}</a>
       <a href="#about">{t("about")}</a>
-      <a href="#network">{t("network")}</a>
     </>
   );
 }
