@@ -25,7 +25,7 @@ export function Services({
           sizes={key === "airFreight" ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 640px) 96px, 136px"}
         />
       </div>
-      <div>
+      <div className="service-copy">
         <h3>{t(key)}</h3>
         <p>{t(`serviceDescriptions.${key}`)}</p>
       </div>

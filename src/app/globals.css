@@ -542,6 +542,16 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
   object-fit: cover;
 }
 
+.service-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), transparent 58%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
 .service h3 {
   margin-block-end: 5px;
   font-size: clamp(18px, 2vw, 24px);
@@ -560,6 +570,79 @@ html[lang="fa-AF"] :is(h1,h2,h3) {
 
 .service-feature .service-media {
   border-radius: 20px;
+  box-shadow: 0 18px 38px #101a3018;
+}
+
+.service-feature .service,
+.service-rows .service {
+  transition: transform 220ms ease;
+}
+
+.service-feature .service:hover,
+.service-rows .service:hover {
+  transform: translateY(-3px);
+}
+
+.service-media img {
+  transition: transform 400ms cubic-bezier(.2,.7,.2,1);
+}
+
+.service:hover .service-media img {
+  transform: scale(1.045);
+}
+
+.service:hover .service-media::after {
+  opacity: 1;
+}
+
+.service-copy {
+  transition: transform 220ms ease;
+}
+
+.service:hover .service-copy {
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .service:hover .service-copy {
+  transform: translateX(-4px);
+}
+
+.service h3 {
+  transition: color 180ms ease;
+}
+
+.service:hover h3 {
+  color: var(--accent);
+}
+
+.service-rows .service {
+  position: relative;
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border-radius: 14px;
+  transition: background-color 180ms ease, transform 220ms ease;
+}
+
+.service-rows .service:hover {
+  background: color-mix(in srgb, var(--wash) 72%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-feature .service,
+  .service-rows .service,
+  .service-media img,
+  .service-media::after,
+  .service-copy,
+  .service h3 {
+    transition: none;
+  }
+
+  .service-feature .service:hover,
+  .service-rows .service:hover,
+  .service:hover .service-media img,
+  .service:hover .service-copy {
+    transform: none;
+  }
 }
 
 .service-feature h3 {
