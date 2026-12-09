@@ -182,13 +182,17 @@ section[id],article[id] {
   border-radius: 50%;
 }
 
+.site-header .control:focus-visible {
+  outline: none;
+}
+
 html.dark .site-header:not(.is-scrolled) .top {
   background: transparent;
-  border-color: rgb(255 255 255 / 32%);
+  border-color: rgb(255 255 255 / 20%);
 }
 
 .site-header:not(.is-scrolled) .top {
-  border-color: rgb(255 255 255 / 32%);
+  border-color: rgb(255 255 255 / 20%);
 }
 
 html.dark .site-header.is-scrolled .top {
