@@ -11,7 +11,7 @@ export function AirlineOperations({
   label: string;
 }) {
   return (
-    <section id="operations" className="frame ops operations-feature" aria-labelledby="operations-heading">
+    <section id="operations" className="frame ops operations-feature operations-section" aria-labelledby="operations-heading">
       <div className="operations-cover">
         <Image
           src="/images/etisal-airline-operations.webp"

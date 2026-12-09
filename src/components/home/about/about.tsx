@@ -7,7 +7,7 @@ export function About({
   about: Awaited<ReturnType<typeof getTranslations<"About">>>;
 }) {
   return (
-    <section id="about" className="frame section about about-feature" aria-labelledby="about-heading">
+    <section id="about" className="frame section about about-feature about-section" aria-labelledby="about-heading">
       <figure className="about-photo">
         <Image
           src="/images/etisal-aero-about.webp"
