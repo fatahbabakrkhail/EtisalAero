@@ -23,7 +23,7 @@
 }
 
 html {
-  --header-inset: 24px;
+  --header-inset: 16px;
   --header-height: 76px;
   --header-space: calc(var(--header-inset) + var(--header-height));
   scroll-behavior: smooth;
