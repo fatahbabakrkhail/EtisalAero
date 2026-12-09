@@ -270,7 +270,7 @@ html.dark .site-header.is-scrolled .top {
 }
 
 .site-header:not(.is-scrolled) .nav a:hover {
-  border-color: color-mix(in srgb, white 72%, transparent);
+  border-color: rgb(255 255 255 / 20%);
   background: transparent;
   color: #fff;
 }
