@@ -1,5 +1,5 @@
 import type { getTranslations } from "next-intl/server";
-import { Box, MapPin, Plane, Truck } from "lucide-react";
+import { Box, Plane, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 const lanes = ["inbound", "outbound", "onward"] as const;
@@ -26,9 +26,6 @@ export function Network({
         <p className="description">{network("description")}</p>
       </div>
       <div className="network-hub">
-        <span className="network-hub-mark">
-          <MapPin aria-hidden="true" />
-        </span>
         <strong>{location}</strong>
       </div>
       <ul className="routes route-branches">
