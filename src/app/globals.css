@@ -1102,6 +1102,23 @@ html[lang="fa-AF"] .footer-wordmark {
   background: color-mix(in srgb, var(--accent) 12%, var(--paper));
 }
 
+html.dark .why-strength {
+  box-shadow: 0 8px 24px #0003;
+}
+
+html.dark .why-strength:hover {
+  background: var(--wash);
+  box-shadow: 0 14px 30px #0005;
+}
+
+html.dark .why-strength-icon {
+  background: var(--canvas);
+}
+
+html.dark .why-strength:hover .why-strength-icon {
+  background: color-mix(in srgb, var(--accent) 10%, var(--wash));
+}
+
 .why-strength-icon svg {
   width: 18px;
   height: 18px;
