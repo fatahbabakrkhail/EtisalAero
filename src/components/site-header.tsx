@@ -26,10 +26,16 @@ export async function SiteHeader({ initialScrolled }: { initialScrolled: boolean
           <HomeNavigation t={footer} />
         </nav>
         <div className="tools">
-          <LanguageSwitcher locale={locale} />
-          <ThemeToggle toLight={t("toLight")} toDark={t("toDark")} />
+          <div className="header-desktop-tools">
+            <LanguageSwitcher locale={locale} />
+            <ThemeToggle toLight={t("toLight")} toDark={t("toDark")} />
+          </div>
           <MobileNavigation label={locale === "fa-AF" ? "منو" : "Menu"} navigationLabel={footer("navigation")}>
             <HomeNavigation t={footer} />
+            <div className="mobile-menu-tools">
+              <LanguageSwitcher locale={locale} />
+              <ThemeToggle toLight={t("toLight")} toDark={t("toDark")} />
+            </div>
           </MobileNavigation>
         </div>
       </div>

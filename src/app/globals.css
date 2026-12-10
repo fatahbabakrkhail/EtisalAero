@@ -235,6 +235,16 @@ html.dark .site-header .top {
   gap: 6px;
 }
 
+.header-desktop-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-menu-tools {
+  display: none;
+}
+
 .control,.mobile summary {
   display: inline-flex;
   min-width: 43px;
@@ -360,12 +370,12 @@ html.dark .locale-switch {
   box-shadow: 0 14px 50px #11243b20;
 }
 
-.mobile a {
+.mobile nav > a {
   padding: 9px 13px;
   border-radius: 9px;
 }
 
-.mobile a:hover {
+.mobile nav > a:hover {
   background: var(--wash);
 }
 
@@ -902,6 +912,20 @@ html[lang="fa-AF"] .footer-wordmark {
   }
   .mobile {
     display: block;
+  }
+
+  .header-desktop-tools {
+    display: none;
+  }
+
+  .mobile-menu-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-block-start: 8px;
+    padding: 10px 10px 4px;
+    border-block-start: 1px solid var(--line);
   }
 }
 
@@ -1855,17 +1879,27 @@ html.dark .contact-footer .footer-column a:hover {
   }
 
   .top {
+    min-height: 56px;
     gap: 5px;
-    padding-inline: 7px;
+    padding: 5px 7px;
+    border-radius: 999px;
+  }
+
+  .top:has(.mobile[open]) {
+    border-radius: 999px;
   }
 
   .brand {
+    display: flex;
     width: 84px;
+    height: 40px;
+    align-items: center;
     padding: 3px;
   }
 
   .brand img {
     height: 34px;
+    width: 100%;
   }
 
   .top .tools {
@@ -1879,10 +1913,14 @@ html.dark .contact-footer .footer-column a:hover {
     min-width: 38px;
     min-height: 38px;
     padding: 0;
+    border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paper) 18%, transparent);
   }
 
   .locale-switch {
     min-height: 40px;
+    border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
   }
 
   .locale-switch a {
@@ -1897,12 +1935,98 @@ html.dark .contact-footer .footer-column a:hover {
   }
 
   .mobile nav {
+    top: calc(100% + 8px);
+    inset-inline: 0;
     padding: 9px;
+    border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    box-shadow: 0 16px 40px color-mix(in srgb, #101a30 18%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
   }
 
-  .mobile nav a {
+  .mobile nav > a {
+    position: relative;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
     padding: 12px 14px;
+    border: 1px solid transparent;
     border-radius: 12px;
+    color: var(--ink);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .mobile nav > a::before {
+    position: absolute;
+    inset-block: 12px;
+    inset-inline-start: 6px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    content: "";
+    opacity: 0;
+    transform: scaleY(.45);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .mobile nav > a:hover,
+  .mobile nav > a:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  [dir="rtl"] .mobile nav > a:hover,
+  [dir="rtl"] .mobile nav > a:focus-visible {
+    transform: translateX(-4px);
+  }
+
+  .mobile nav > a:hover::before,
+  .mobile nav > a:focus-visible::before,
+  .mobile nav > a:active::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .mobile nav > a:active {
+    background: color-mix(in srgb, var(--accent) 20%, var(--paper));
+    transform: scale(.99);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile nav > a,
+    .mobile nav > a::before {
+      transition: none;
+    }
+  }
+
+  .mobile-menu-tools .locale-switch {
+    min-height: 44px;
+    padding: 4px;
+    border-radius: 999px;
+  }
+
+  .mobile-menu-tools .locale-switch a {
+    min-width: 58px;
+    min-height: 36px;
+    padding-inline: 9px;
+    font-size: 13px;
+    border-radius: 999px;
+  }
+
+  .mobile-menu-tools .locale-switch a[lang="fa-AF"] {
+    font-size: 14px;
+  }
+
+  .mobile-menu-tools .locale-long {
+    display: inline;
+  }
+
+  .mobile-menu-tools .locale-short {
+    display: none;
   }
 
   .hero {
