@@ -390,12 +390,16 @@ html.dark .locale-switch {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #07172af2, #07172ab8 43%, #07172a26 100%);
+  background:
+    linear-gradient(90deg, rgb(18 39 112 / 78%) 0%, rgb(27 57 145 / 61%) 38%, rgb(35 77 212 / 30%) 68%, rgb(35 77 212 / 8%) 100%),
+    radial-gradient(ellipse at 15% 84%, rgb(57 93 226 / 24%), transparent 58%);
   content: "";
 }
 
 [dir="rtl"] .hero::after {
-  background: linear-gradient(270deg, #07172af2, #07172ab8 43%, #07172a26 100%);
+  background:
+    linear-gradient(270deg, rgb(18 39 112 / 78%) 0%, rgb(27 57 145 / 61%) 38%, rgb(35 77 212 / 30%) 68%, rgb(35 77 212 / 8%) 100%),
+    radial-gradient(ellipse at 85% 84%, rgb(57 93 226 / 24%), transparent 58%);
 }
 
 .hero-copy {
@@ -1253,7 +1257,9 @@ html[lang="fa-AF"] .why-strength h3 {
 
   .hero::after,
   [dir="rtl"] .hero::after {
-    background: linear-gradient(0deg, #07172af5, #07172ac7 48%, #07172a26);
+    background:
+      linear-gradient(0deg, rgb(18 39 112 / 82%) 0%, rgb(27 57 145 / 65%) 42%, rgb(35 77 212 / 30%) 72%, rgb(35 77 212 / 8%) 100%),
+      radial-gradient(ellipse at 50% 100%, rgb(57 93 226 / 23%), transparent 62%);
   }
 
   .section {
@@ -1320,8 +1326,14 @@ html[lang="fa-AF"] .why-strength h3 {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #07172ab8 0%, #07172a4d 48%, transparent 82%),
-    linear-gradient(0deg, #07172aa6 0%, transparent 57%);
+    linear-gradient(90deg, rgb(18 39 112 / 70%) 0%, rgb(27 57 145 / 40%) 48%, rgb(35 77 212 / 8%) 82%),
+    linear-gradient(0deg, rgb(18 39 112 / 58%) 0%, rgb(27 57 145 / 24%) 43%, transparent 68%);
+}
+
+[dir="rtl"] .operations-cover:after {
+  background:
+    linear-gradient(270deg, rgb(18 39 112 / 70%) 0%, rgb(27 57 145 / 40%) 48%, rgb(35 77 212 / 8%) 82%),
+    linear-gradient(0deg, rgb(18 39 112 / 58%) 0%, rgb(27 57 145 / 24%) 43%, transparent 68%);
 }
 
 .operations-cover .eyebrow {
