@@ -39,14 +39,14 @@ body {
   --ink: #17283f;
   --muted: #50637a;
   --line: #dce4eb;
-  --accent: #234dd4;
-  --brand-blue: #234dd4;
+  --accent: #125ba1;
+  --brand-blue: #125ba1;
   --brand-panel-background:
     radial-gradient(ellipse at 88% 8%, rgb(255 255 255 / 4%), transparent 32rem),
     linear-gradient(
       118deg,
       color-mix(in srgb, var(--brand-blue) 72%, #101b38),
-      color-mix(in srgb, #1d40bd 72%, #101b38)
+      color-mix(in srgb, #0f4d88 72%, #101b38)
     );
   --wash: #edf1ff;
   --soft: #eef4f5;
@@ -391,15 +391,15 @@ html.dark .locale-switch {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgb(18 39 112 / 78%) 0%, rgb(27 57 145 / 61%) 38%, rgb(35 77 212 / 30%) 68%, rgb(35 77 212 / 8%) 100%),
-    radial-gradient(ellipse at 15% 84%, rgb(57 93 226 / 24%), transparent 58%);
+    linear-gradient(90deg, rgb(18 55 91 / 50%) 0%, rgb(18 71 116 / 36%) 40%, rgb(18 91 161 / 16%) 72%, transparent 100%),
+    radial-gradient(ellipse at 15% 84%, rgb(18 91 161 / 23%), transparent 58%);
   content: "";
 }
 
 [dir="rtl"] .hero::after {
   background:
-    linear-gradient(270deg, rgb(18 39 112 / 78%) 0%, rgb(27 57 145 / 61%) 38%, rgb(35 77 212 / 30%) 68%, rgb(35 77 212 / 8%) 100%),
-    radial-gradient(ellipse at 85% 84%, rgb(57 93 226 / 24%), transparent 58%);
+    linear-gradient(270deg, rgb(18 55 91 / 50%) 0%, rgb(18 71 116 / 36%) 40%, rgb(18 91 161 / 16%) 72%, transparent 100%),
+    radial-gradient(ellipse at 85% 84%, rgb(18 91 161 / 23%), transparent 58%);
 }
 
 .hero-copy {
@@ -1258,8 +1258,8 @@ html[lang="fa-AF"] .why-strength h3 {
   .hero::after,
   [dir="rtl"] .hero::after {
     background:
-      linear-gradient(0deg, rgb(18 39 112 / 82%) 0%, rgb(27 57 145 / 65%) 42%, rgb(35 77 212 / 30%) 72%, rgb(35 77 212 / 8%) 100%),
-      radial-gradient(ellipse at 50% 100%, rgb(57 93 226 / 23%), transparent 62%);
+      linear-gradient(0deg, rgb(18 55 91 / 54%) 0%, rgb(18 71 116 / 38%) 42%, rgb(18 91 161 / 15%) 72%, transparent 100%),
+      radial-gradient(ellipse at 50% 100%, rgb(18 91 161 / 22%), transparent 62%);
   }
 
   .section {
@@ -1325,15 +1325,11 @@ html[lang="fa-AF"] .why-strength h3 {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(18 39 112 / 70%) 0%, rgb(27 57 145 / 40%) 48%, rgb(35 77 212 / 8%) 82%),
-    linear-gradient(0deg, rgb(18 39 112 / 58%) 0%, rgb(27 57 145 / 24%) 43%, transparent 68%);
+  background: transparent;
 }
 
 [dir="rtl"] .operations-cover:after {
-  background:
-    linear-gradient(270deg, rgb(18 39 112 / 70%) 0%, rgb(27 57 145 / 40%) 48%, rgb(35 77 212 / 8%) 82%),
-    linear-gradient(0deg, rgb(18 39 112 / 58%) 0%, rgb(27 57 145 / 24%) 43%, transparent 68%);
+  background: transparent;
 }
 
 .operations-cover .eyebrow {
@@ -1638,7 +1634,7 @@ html.dark .contact-footer .footer-caption {
 .contact-footer .footer-back-to-top {
   border-color: rgb(255 255 255 / 38%);
   background: rgb(255 255 255 / 94%);
-  color: #17378e;
+  color: #125ba1;
 }
 
 html.dark .contact-footer .footer-back-to-top {
@@ -1649,7 +1645,7 @@ html.dark .contact-footer .footer-back-to-top {
 
 .contact-footer .footer-back-to-top:hover {
   background: #fff;
-  color: #10265f;
+  color: #0c4578;
 }
 
 html.dark .contact-footer .footer-back-to-top:hover {
