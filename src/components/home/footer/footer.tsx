@@ -10,8 +10,7 @@ async function CurrentYear() {
 }
 
 const socialIcons = [
-  { name: "Facebook", path: "M14 21v-8h2.7l.4-3H14V8c0-.9.3-1.5 1.6-1.5h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H8v3h2.6v8z" },
-  { name: "LinkedIn", path: "M5 8.5h3.3v12H5zm1.65-5.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM11 8.5h3.1v1.6h.1c.5-.9 1.6-1.9 3.3-1.9 3.5 0 4.2 2.3 4.2 5.4v6.9h-3.3v-6.1c0-1.5 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6.2H11z" },
+  { name: "Facebook", path: "M24 12a12 12 0 1 0-13.88 11.85v-8.39H7.08V12h3.04V9.36c0-3 1.79-4.66 4.52-4.66 1.31 0 2.68.23 2.68.23v2.95h-1.51c-1.49 0-1.95.93-1.95 1.88V12h3.32l-.53 3.46h-2.79v8.39A12 12 0 0 0 24 12Z" },
 ];
 
 export function Footer({
@@ -37,11 +36,6 @@ export function Footer({
                   <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.9" />
                   <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.9" />
                   <circle cx="17.5" cy="6.7" r="1.15" fill="currentColor" />
-                </svg>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" role="img" aria-label={socialIcons[1].name}>
-                  <path fill="currentColor" d={socialIcons[1].path} />
                 </svg>
               </li>
               <li>
