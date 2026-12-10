@@ -14,6 +14,7 @@ export function About({
           alt=""
           width={1659}
           height={948}
+          quality={90}
           sizes="(max-width: 640px) 100vw, 53vw"
         />
       </figure>

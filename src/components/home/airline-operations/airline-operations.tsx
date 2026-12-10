@@ -17,6 +17,7 @@ export function AirlineOperations({
           src="/images/etisal-airline-operations.webp"
           alt=""
           fill
+          quality={90}
           sizes="(max-width: 1368px) 100vw, 1272px"
         />
         <div className="operations-title">

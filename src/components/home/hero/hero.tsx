@@ -14,6 +14,7 @@ export function Hero({
         src="/images/etisal-cargo-hero-hd.webp"
         alt=""
         fill
+        quality={90}
         sizes="100vw"
         fetchPriority="high"
         loading="eager"

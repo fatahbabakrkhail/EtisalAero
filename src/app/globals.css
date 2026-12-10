@@ -40,6 +40,14 @@ body {
   --muted: #50637a;
   --line: #dce4eb;
   --accent: #234dd4;
+  --brand-blue: #234dd4;
+  --brand-panel-background:
+    radial-gradient(ellipse at 88% 8%, rgb(255 255 255 / 4%), transparent 32rem),
+    linear-gradient(
+      118deg,
+      color-mix(in srgb, var(--brand-blue) 72%, #101b38),
+      color-mix(in srgb, #1d40bd 72%, #101b38)
+    );
   --wash: #edf1ff;
   --soft: #eef4f5;
   --hero-background: #132637;
@@ -54,6 +62,7 @@ html.dark body {
   --muted: #969696;
   --line: #2c2c2c;
   --accent: #b6c5ff;
+  --brand-panel-background: var(--accent);
   --wash: #202020;
   --soft: #181818;
   --hero-background: #101010;
@@ -154,7 +163,7 @@ svg {
   color: #fff;
 }
 
-.site-header.is-scrolled .top {
+.site-header .top {
   --glass-tint: color-mix(in srgb, var(--paper) 62%, transparent);
   --glass-highlight: color-mix(in srgb, white 42%, transparent);
   color: var(--ink);
@@ -182,16 +191,7 @@ svg {
   outline: none;
 }
 
-html.dark .site-header:not(.is-scrolled) .top {
-  background: transparent;
-  border-color: rgb(255 255 255 / 20%);
-}
-
-.site-header:not(.is-scrolled) .top {
-  border-color: rgb(255 255 255 / 20%);
-}
-
-html.dark .site-header.is-scrolled .top {
+html.dark .site-header .top {
   --glass-tint: color-mix(in srgb, var(--paper) 76%, transparent);
   --glass-highlight: color-mix(in srgb, white 15%, transparent);
 }
@@ -251,26 +251,6 @@ html.dark .site-header.is-scrolled .top {
   background: var(--wash);
 }
 
-.site-header:not(.is-scrolled) .control:hover {
-  width: 43px;
-  height: 43px;
-  min-width: 43px;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, white 72%, transparent);
-  border-radius: 50%;
-  background: transparent;
-}
-
-.site-header:not(.is-scrolled) .nav a {
-  border: 1px solid transparent;
-}
-
-.site-header:not(.is-scrolled) .nav a:hover {
-  border-color: rgb(255 255 255 / 20%);
-  background: transparent;
-  color: #fff;
-}
-
 .locale-switch {
   --locale-inset: 4px;
   --locale-track: #e7ebf0;
@@ -294,19 +274,6 @@ html.dark .locale-switch {
   --locale-label: var(--muted);
   --locale-active-label: var(--accent);
   --locale-thumb-shadow: inset 0 0 0 1px var(--line), 0 1px 3px #00000066;
-}
-
-.site-header:not(.is-scrolled) .locale-switch {
-  --locale-track: transparent;
-  --locale-thumb: #ffffff26;
-  --locale-label: #f0f5ff;
-  --locale-active-label: #fff;
-  --locale-thumb-shadow: inset 0 0 0 1px #ffffff45;
-  box-shadow: inset 0 0 0 1px #ffffff33;
-}
-
-.site-header:not(.is-scrolled) .locale-switch a {
-  text-shadow: 0 1px 3px #07172abf;
 }
 
 .locale-switch::before {
@@ -423,12 +390,16 @@ html.dark .locale-switch {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #07172af2, #07172ab8 43%, #07172a26 100%);
+  background:
+    linear-gradient(90deg, rgb(18 39 112 / 78%) 0%, rgb(27 57 145 / 61%) 38%, rgb(35 77 212 / 30%) 68%, rgb(35 77 212 / 8%) 100%),
+    radial-gradient(ellipse at 15% 84%, rgb(57 93 226 / 24%), transparent 58%);
   content: "";
 }
 
 [dir="rtl"] .hero::after {
-  background: linear-gradient(270deg, #07172af2, #07172ab8 43%, #07172a26 100%);
+  background:
+    linear-gradient(270deg, rgb(18 39 112 / 78%) 0%, rgb(27 57 145 / 61%) 38%, rgb(35 77 212 / 30%) 68%, rgb(35 77 212 / 8%) 100%),
+    radial-gradient(ellipse at 85% 84%, rgb(57 93 226 / 24%), transparent 58%);
 }
 
 .hero-copy {
@@ -1025,21 +996,25 @@ html[lang="fa-AF"] .footer-wordmark {
   gap: clamp(20px, 3vw, 38px);
   margin-block-end: 12px;
   padding: clamp(21px, 2.8vw, 32px);
-  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 22px;
-  background: var(--wash);
+  background: var(--brand-panel-background);
+}
+
+.why-journey .why-overline {
+  color: rgb(255 255 255 / 76%);
 }
 
 .why-journey-heading h3 {
   margin-block-start: 10px;
-  color: var(--ink);
+  color: #fff;
   font-size: clamp(20px, 2vw, 25px);
   font-weight: 800;
   letter-spacing: -.025em;
 }
 
 .why-journey-copy > p {
-  color: var(--muted);
+  color: rgb(255 255 255 / 82%);
   font-size: 14px;
   line-height: 1.75;
 }
@@ -1050,7 +1025,7 @@ html[lang="fa-AF"] .footer-wordmark {
   gap: 0;
   margin-block-start: 14px;
   padding: 0;
-  color: var(--accent);
+  color: #fff;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .025em;
@@ -1059,8 +1034,29 @@ html[lang="fa-AF"] .footer-wordmark {
 
 .why-steps li + li::before {
   margin-inline: 9px;
-  color: var(--line);
+  color: rgb(255 255 255 / 50%);
   content: "·";
+}
+
+html.dark .why-journey {
+  border-color: rgb(16 16 16 / 22%);
+}
+
+html.dark .why-journey .why-overline {
+  color: rgb(16 16 16 / 72%);
+}
+
+html.dark .why-journey-heading h3,
+html.dark .why-steps {
+  color: #101010;
+}
+
+html.dark .why-journey-copy > p {
+  color: rgb(16 16 16 / 82%);
+}
+
+html.dark .why-steps li + li::before {
+  color: rgb(16 16 16 / 42%);
 }
 
 .why-strengths {
@@ -1261,7 +1257,9 @@ html[lang="fa-AF"] .why-strength h3 {
 
   .hero::after,
   [dir="rtl"] .hero::after {
-    background: linear-gradient(0deg, #07172af5, #07172ac7 48%, #07172a26);
+    background:
+      linear-gradient(0deg, rgb(18 39 112 / 82%) 0%, rgb(27 57 145 / 65%) 42%, rgb(35 77 212 / 30%) 72%, rgb(35 77 212 / 8%) 100%),
+      radial-gradient(ellipse at 50% 100%, rgb(57 93 226 / 23%), transparent 62%);
   }
 
   .section {
@@ -1328,8 +1326,14 @@ html[lang="fa-AF"] .why-strength h3 {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #07172ab8 0%, #07172a4d 48%, transparent 82%),
-    linear-gradient(0deg, #07172aa6 0%, transparent 57%);
+    linear-gradient(90deg, rgb(18 39 112 / 70%) 0%, rgb(27 57 145 / 40%) 48%, rgb(35 77 212 / 8%) 82%),
+    linear-gradient(0deg, rgb(18 39 112 / 58%) 0%, rgb(27 57 145 / 24%) 43%, transparent 68%);
+}
+
+[dir="rtl"] .operations-cover:after {
+  background:
+    linear-gradient(270deg, rgb(18 39 112 / 70%) 0%, rgb(27 57 145 / 40%) 48%, rgb(35 77 212 / 8%) 82%),
+    linear-gradient(0deg, rgb(18 39 112 / 58%) 0%, rgb(27 57 145 / 24%) 43%, transparent 68%);
 }
 
 .operations-cover .eyebrow {
@@ -1572,8 +1576,101 @@ html[lang="fa-AF"] .why-strength h3 {
 }
 
 .contact-footer {
-  border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 55%, var(--canvas));
+  --footer-muted: rgb(255 255 255 / 76%);
+  --footer-line: rgb(255 255 255 / 23%);
+  border-top: 0;
+  background: var(--brand-panel-background);
+  color: #fff;
+}
+
+html.dark .contact-footer {
+  --footer-muted: rgb(16 16 16 / 74%);
+  --footer-line: rgb(16 16 16 / 22%);
+  color: #101010;
+}
+
+.contact-footer .socials li {
+  background: rgb(255 255 255 / 15%);
+}
+
+html.dark .contact-footer .socials li {
+  background: rgb(16 16 16 / 10%);
+}
+
+.contact-footer .footer-headline span:last-child {
+  color: var(--footer-muted);
+  opacity: 1;
+}
+
+.contact-footer .footer-office,
+.contact-footer .footer-column a,
+.contact-footer .footer-copyright,
+.contact-footer .footer-credit {
+  color: var(--footer-muted);
+}
+
+.contact-footer .footer-column a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-footer .footer-wordmark {
+  color: rgb(255 255 255 / 11%);
+}
+
+html.dark .contact-footer .footer-wordmark {
+  color: rgb(16 16 16 / 10%);
+}
+
+.contact-footer .footer-caption {
+  color: #fff;
+}
+
+html.dark .contact-footer .footer-caption {
+  color: #101010;
+}
+
+.contact-footer .footer-caption span:last-child {
+  color: var(--footer-muted);
+}
+
+.contact-footer .footer-back-to-top {
+  border-color: rgb(255 255 255 / 38%);
+  background: rgb(255 255 255 / 94%);
+  color: #17378e;
+}
+
+html.dark .contact-footer .footer-back-to-top {
+  border-color: rgb(16 16 16 / 24%);
+  background: #101010;
+  color: var(--accent);
+}
+
+.contact-footer .footer-back-to-top:hover {
+  background: #fff;
+  color: #10265f;
+}
+
+html.dark .contact-footer .footer-back-to-top:hover {
+  background: #181818;
+  color: #fff;
+}
+
+.contact-footer .footer-bottom,
+.contact-footer .footer-statement {
+  border-color: var(--footer-line);
+}
+
+.contact-footer .footer-credit a,
+.contact-footer .footer-credit a:hover {
+  color: #fff;
+}
+
+html.dark .contact-footer .footer-credit a,
+html.dark .contact-footer .footer-credit a:hover,
+html.dark .contact-footer .footer-column a:hover {
+  color: #101010;
 }
 
 .footer-main {
