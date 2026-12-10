@@ -22,6 +22,7 @@ export function Services({
           src={key === "airFreight" ? "/images/etisal-aero-air-freight.webp" : `/images/services/${image}.webp`}
           alt=""
           fill
+          quality={key === "airFreight" ? 90 : 85}
           sizes={key === "airFreight" ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 640px) 96px, 136px"}
         />
       </div>
