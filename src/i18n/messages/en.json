@@ -50,7 +50,6 @@
       "description": "We help customers book cargo on Kam Air’s domestic and international flights."
     }
   },
-
   "About": {
     "label": "About Us",
     "title": "Based in Kabul.",
@@ -59,7 +58,6 @@
     "officeLabel": "Address:",
     "officeLocation": "Kabul, Afghanistan"
   },
-
   "WhyEtisalAero": {
     "title": "Why Us",
     "headline": "Expertise across aviation, cargo, and logistics.",
@@ -91,7 +89,6 @@
       "description": "Our relationships with national and international organizations and knowledge of Afghanistan’s import and export market help us coordinate locally."
     }
   },
-
   "Footer": {
     "backToTop": "Back to top",
     "brand": "Etisal Aero",
@@ -116,5 +113,11 @@
     "about": "About Us",
     "contact": "Get in touch",
     "social": "Social media"
+  },
+  "SEO": {
+    "title": "Etisal Aero | Aviation, Cargo & Logistics in Afghanistan",
+    "description": "Kabul-based aviation, air cargo and logistics services, including local cargo sales as Kam Air’s official Cargo Sales Agent in Afghanistan.",
+    "keywords": "Etisal Aero, aviation Afghanistan, air cargo Afghanistan, Kabul logistics, Kam Air cargo sales agent, airline cargo services",
+    "imageAlt": "Etisal Aero aviation and air cargo services in Afghanistan"
   }
 }
