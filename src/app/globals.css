@@ -885,13 +885,18 @@ html[lang="fa-AF"] .footer-wordmark {
 .footer-back-to-top {
   display: inline-grid;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--paper);
   color: var(--ink);
+}
+
+.footer-back-to-top svg {
+  width: 16px;
+  height: 16px;
 }
 
 .footer-back-to-top:hover {
@@ -1940,65 +1945,44 @@ html.dark .contact-footer .footer-column a:hover {
     padding: 9px;
     border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
     border-radius: 20px;
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    box-shadow: 0 16px 40px color-mix(in srgb, #101a30 18%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(145%);
-    backdrop-filter: blur(16px) saturate(145%);
+    background: var(--paper);
+    box-shadow: 0 14px 32px color-mix(in srgb, #101a30 14%, transparent);
   }
 
   .mobile nav > a {
     position: relative;
     display: flex;
-    min-height: 44px;
+    min-height: 42px;
     align-items: center;
-    padding: 12px 14px;
+    padding: 10px 14px;
     border: 1px solid transparent;
     border-radius: 12px;
     color: var(--ink);
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
-  }
-
-  .mobile nav > a::before {
-    position: absolute;
-    inset-block: 12px;
-    inset-inline-start: 6px;
-    width: 4px;
-    border-radius: 999px;
-    background: var(--accent);
-    content: "";
-    opacity: 0;
-    transform: scaleY(.45);
-    transition: opacity 180ms ease, transform 180ms ease;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
   }
 
   .mobile nav > a:hover,
   .mobile nav > a:focus-visible {
-    border-color: color-mix(in srgb, var(--accent) 24%, transparent);
-    background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+    border-color: transparent;
+    background: color-mix(in srgb, var(--accent) 8%, var(--paper));
     color: var(--accent);
-    transform: translateX(4px);
+    transform: translateX(2px);
   }
 
   [dir="rtl"] .mobile nav > a:hover,
   [dir="rtl"] .mobile nav > a:focus-visible {
-    transform: translateX(-4px);
-  }
-
-  .mobile nav > a:hover::before,
-  .mobile nav > a:focus-visible::before,
-  .mobile nav > a:active::before {
-    opacity: 1;
-    transform: scaleY(1);
+    transform: translateX(-2px);
   }
 
   .mobile nav > a:active {
-    background: color-mix(in srgb, var(--accent) 20%, var(--paper));
-    transform: scale(.99);
+    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+    transform: scale(.995);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mobile nav > a,
-    .mobile nav > a::before {
+    .mobile nav > a {
       transition: none;
     }
   }
@@ -2153,8 +2137,8 @@ html.dark .contact-footer .footer-column a:hover {
 
   .why-strength-icon {
     grid-row: 1 / span 2;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
   .why-strength h3 {
@@ -2230,6 +2214,12 @@ html.dark .contact-footer .footer-column a:hover {
     line-height: 1.16;
   }
 
+  .contact-footer .footer-caption {
+    font-size: clamp(9px, 2.8vw, 11px);
+    line-height: 1.4;
+    letter-spacing: .02em;
+  }
+
   .footer-office {
     font-size: 12px;
     line-height: 1.6;
@@ -2260,10 +2250,15 @@ html.dark .contact-footer .footer-column a:hover {
   }
 
   .footer-back-to-top {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     aspect-ratio: 1;
     border-radius: 50%;
+  }
+
+  .footer-back-to-top svg {
+    width: 14px;
+    height: 14px;
   }
 
   .footer-identity .socials li {
@@ -2334,10 +2329,15 @@ html.dark .contact-footer .footer-column a:hover {
   }
 
   .footer-back-to-top {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     aspect-ratio: 1;
     border-radius: 50%;
+  }
+
+  .footer-back-to-top svg {
+    width: 12px;
+    height: 12px;
   }
 
   .footer-identity .socials li {
