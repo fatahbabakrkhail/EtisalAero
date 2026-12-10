@@ -392,15 +392,15 @@ html.dark .locale-switch {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgb(18 55 91 / 50%) 0%, rgb(18 71 116 / 36%) 40%, rgb(18 91 161 / 16%) 72%, transparent 100%),
-    radial-gradient(ellipse at 15% 84%, rgb(18 91 161 / 23%), transparent 58%);
+    linear-gradient(90deg, rgb(18 55 91 / 40%) 0%, rgb(18 71 116 / 29%) 40%, rgb(18 91 161 / 13%) 72%, transparent 100%),
+    radial-gradient(ellipse at 15% 84%, rgb(18 91 161 / 18%), transparent 58%);
   content: "";
 }
 
 [dir="rtl"] .hero::after {
   background:
-    linear-gradient(270deg, rgb(18 55 91 / 50%) 0%, rgb(18 71 116 / 36%) 40%, rgb(18 91 161 / 16%) 72%, transparent 100%),
-    radial-gradient(ellipse at 85% 84%, rgb(18 91 161 / 23%), transparent 58%);
+    linear-gradient(270deg, rgb(18 55 91 / 40%) 0%, rgb(18 71 116 / 29%) 40%, rgb(18 91 161 / 13%) 72%, transparent 100%),
+    radial-gradient(ellipse at 85% 84%, rgb(18 91 161 / 18%), transparent 58%);
 }
 
 .hero-copy {
@@ -1259,8 +1259,8 @@ html[lang="fa-AF"] .why-strength h3 {
   .hero::after,
   [dir="rtl"] .hero::after {
     background:
-      linear-gradient(0deg, rgb(18 55 91 / 54%) 0%, rgb(18 71 116 / 38%) 42%, rgb(18 91 161 / 15%) 72%, transparent 100%),
-      radial-gradient(ellipse at 50% 100%, rgb(18 91 161 / 22%), transparent 62%);
+      linear-gradient(0deg, rgb(18 55 91 / 44%) 0%, rgb(18 71 116 / 31%) 42%, rgb(18 91 161 / 12%) 72%, transparent 100%),
+      radial-gradient(ellipse at 50% 100%, rgb(18 91 161 / 17%), transparent 62%);
   }
 
   .section {
@@ -1326,11 +1326,15 @@ html[lang="fa-AF"] .why-strength h3 {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: transparent;
+  background:
+    linear-gradient(90deg, rgb(18 55 91 / 40%) 0%, rgb(18 71 116 / 29%) 40%, rgb(18 91 161 / 13%) 72%, transparent 100%),
+    radial-gradient(ellipse at 15% 84%, rgb(18 91 161 / 18%), transparent 58%);
 }
 
 [dir="rtl"] .operations-cover:after {
-  background: transparent;
+  background:
+    linear-gradient(270deg, rgb(18 55 91 / 40%) 0%, rgb(18 71 116 / 29%) 40%, rgb(18 91 161 / 13%) 72%, transparent 100%),
+    radial-gradient(ellipse at 85% 84%, rgb(18 91 161 / 18%), transparent 58%);
 }
 
 .operations-cover .eyebrow {
@@ -1477,6 +1481,13 @@ html.dark .operations-body .description {
 
   .operations-cover {
     min-height: 330px;
+  }
+
+  .operations-cover:after,
+  [dir="rtl"] .operations-cover:after {
+    background:
+      linear-gradient(0deg, rgb(18 55 91 / 44%) 0%, rgb(18 71 116 / 31%) 42%, rgb(18 91 161 / 12%) 72%, transparent 100%),
+      radial-gradient(ellipse at 50% 100%, rgb(18 91 161 / 17%), transparent 62%);
   }
 
   .operation-panels {
