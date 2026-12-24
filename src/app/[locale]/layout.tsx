@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
-import { SiteHeader } from "@/components/site-header";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, siteUrl } from "@/utils/site-url";
 import "../globals.css";
@@ -14,7 +13,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [locale, seo] = await Promise.all([getLocale(), getTranslations("SEO")]);
+  const [locale, seo] = await Promise.all([
+    getLocale(),
+    getTranslations("SEO"),
+  ]);
   const canonicalPath = locale === "fa-AF" ? "/fa" : "/";
   const openGraphLocale = locale === "fa-AF" ? "fa_AF" : "en_US";
   const title = seo("title");
@@ -79,20 +81,16 @@ export default async function LocaleLayout({
 }) {
   const [locale, cookieStore] = await Promise.all([getLocale(), cookies()]);
   const isDark = cookieStore.get("etisal-aero-theme")?.value === "dark";
-  const isHeaderScrolled = cookieStore.get("etisal-header-scrolled")?.value === "1";
 
   return (
     <html
-      className={isDark ? "dark" : undefined}
+      data-theme={isDark ? "dark" : "light"}
       lang={locale}
       dir={locale === "fa-AF" ? "rtl" : "ltr"}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body id="top">
-        <SiteHeader initialScrolled={isHeaderScrolled} />
-        {children}
-      </body>
+      <body id="top">{children}</body>
     </html>
   );
 }
