@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { cookies } from "next/headers";
 import { getLocale, getMessages } from "next-intl/server";
 import type english from "@/i18n/messages/en.json";
 import {
@@ -172,15 +171,13 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
 }
 
 export async function Landing() {
-  const [locale, messages, jar] = await Promise.all([
+  const [locale, messages] = await Promise.all([
     getLocale(),
     getMessages(),
-    cookies(),
   ]);
   const {
     Landing: t,
     AirlineOperations,
-    Home,
     Footer,
   } = messages as typeof english;
   const ops = [
@@ -237,9 +234,7 @@ export async function Landing() {
           {navigation}
         </nav>
         <Controls
-          initialDark={jar.get("etisal-aero-theme")?.value === "dark"}
           rtl={rtl}
-          labels={Home}
           menu={a.menu}
         />
       </header>

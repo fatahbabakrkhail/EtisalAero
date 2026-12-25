@@ -19,24 +19,12 @@ export function LandingEffects({
 }
 
 export function Controls({
-  initialDark,
   rtl,
-  labels,
   menu,
 }: {
-  initialDark: boolean;
   rtl: boolean;
-  labels: typeof english.Home;
   menu: string;
 }) {
-  const [dark, setDark] = useState(initialDark);
-  function toggle() {
-    const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    document.cookie =
-      "etisal-aero-theme=" + theme + "; Path=/; SameSite=Lax; Max-Age=31536000";
-    setDark(!dark);
-  }
   return (
     <div className="tools">
       <a
@@ -49,14 +37,6 @@ export function Controls({
       >
         {rtl ? "EN" : "دری"}
       </a>
-      <button
-        className="control theme"
-        id="theme"
-        onClick={toggle}
-        aria-label={dark ? labels.toLight : labels.toDark}
-      >
-        {dark ? "☀" : "☾"}
-      </button>
       <button
         className="control menu"
         id="menu"

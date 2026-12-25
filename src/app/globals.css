@@ -27,16 +27,6 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-html[data-theme="dark"] {
-  --surface: #0e1925;
-  --soft: #142433;
-  --ink: #eef5fb;
-  --muted: #b8c6d2;
-  --line: #344656;
-  --nav: #101e2aee;
-  --footer: #092b4d;
-  color-scheme: dark;
-}
 html[dir="rtl"] body {
   font-family: Tahoma, Arial, sans-serif;
 }
@@ -154,11 +144,6 @@ section {
   font-size: 13px;
   font-weight: 650;
   min-height: 42px;
-}
-.theme {
-  width: 42px;
-  padding: 8px;
-  font-size: 19px;
 }
 .menu {
   display: none;
@@ -909,9 +894,6 @@ section {
   font-size: 15px;
   min-height: 46px;
 }
-.theme {
-  font-size: 21px;
-}
 .tools {
   gap: 3px;
 }
@@ -1286,9 +1268,6 @@ html[dir="rtl"]
 }
 html[dir="rtl"] .hero h1 {
   font-size: clamp(40px, 4.6vw, 82px);
-}
-html[data-theme="dark"] :is(.board button, .heading em, summary:after) {
-  color: #82c4ff;
 }
 @media (max-width: 1000px) {
   .navlinks {
@@ -2380,7 +2359,7 @@ html[dir="rtl"]
   color: var(--blue);
   direction: ltr;
 }
-:where(.process2, [data-theme="dark"]) .kicker .index {
+:where(.process2) .kicker .index {
   color: #8ac6ff;
 }
 .heading,
@@ -2411,9 +2390,6 @@ html[dir="rtl"]
 .map svg {
   color: #a6aaad;
   mask-image: linear-gradient(#000 47%, transparent 98%);
-}
-[data-theme="dark"] .map svg {
-  color: #4e6072;
 }
 .mapnote {
   border: 1px solid var(--line);
@@ -2995,13 +2971,6 @@ html {
 }
 #whylist button:hover:not([aria-pressed="true"]) {
   border-color: var(--line);
-}
-[data-theme="dark"] .arcs {
-  stroke: #68afeb;
-}
-[data-theme="dark"] .story-n,
-[data-theme="dark"] .nav.solid .control {
-  color: #8dc9ff;
 }
 .nav.solid .navlinks,
 .nav.solid .tools .control {

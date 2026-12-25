@@ -1,9 +1,7 @@
 {
   "Home": {
     "title": "Etisal Aero",
-    "tagline": "Connecting Tomorrow.",
-    "toLight": "Switch to light mode",
-    "toDark": "Switch to dark mode"
+    "tagline": "Connecting Tomorrow."
   },
   "Hero": {
     "eyebrow": "Aviation · Cargo · Logistics",

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, siteUrl } from "@/utils/site-url";
@@ -79,12 +78,10 @@ export default async function LocaleLayout({
 }: {
   children: ReactNode;
 }) {
-  const [locale, cookieStore] = await Promise.all([getLocale(), cookies()]);
-  const isDark = cookieStore.get("etisal-aero-theme")?.value === "dark";
+  const locale = await getLocale();
 
   return (
     <html
-      data-theme={isDark ? "dark" : "light"}
       lang={locale}
       dir={locale === "fa-AF" ? "rtl" : "ltr"}
       data-scroll-behavior="smooth"
