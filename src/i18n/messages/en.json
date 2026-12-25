@@ -140,8 +140,7 @@
     "back": "Back to top ↑",
     "quickLinks": [
       "Airline Operations",
-      "Air Freight",
-      "Shipment Planning"
+      "Air Freight"
     ],
     "badge": "Kam Air’s official Cargo Sales Agent in Afghanistan",
     "cargo": "Cargo",
@@ -234,18 +233,6 @@
         "description": "Coordinate the handover location and the person receiving the cargo."
       }
     ],
-    "planner": "Shipment planner",
-    "plannerTitle": "Ready for booking?",
-    "plannerCopy": "Use this personal checklist to prepare your shipment details. Your selections stay on this device.",
-    "shipment": "Shipment file",
-    "checklist": [
-      "Origin and destination",
-      "Cargo description and quantity",
-      "Weight and dimensions",
-      "Customs paperwork",
-      "Handover details"
-    ],
-    "reset": "Reset checklist",
     "customers": "Our customers",
     "customerTitle": "Who We Support",
     "groups": [
@@ -318,13 +305,9 @@
         "description": "Yes. We coordinate domestic and cross-border ground transport for commercial and project cargo."
       }
     ],
-    "nextStep": "Next step",
-    "prepare": "Prepare your shipment.",
-    "open": "Open checklist",
     "index": [
       "Network",
       "How we work",
-      "Shipment planner",
       "Customers",
       "Cargo guides",
       "FAQ"

@@ -1985,9 +1985,6 @@ html[dir="rtl"] .hero h1 {
 .faq h2 {
   margin-bottom: 35px;
 }
-.last {
-  padding-block: 130px;
-}
 .foot-index {
   display: flex;
   gap: 1.7em;
@@ -2685,9 +2682,6 @@ html[dir="rtl"]
   }
   .footer {
     padding-block: 98px 42px;
-  }
-  .last {
-    padding-block: 158px;
   }
 }
 @media (max-width: 1000px) {
@@ -3475,7 +3469,6 @@ details[open] summary:after {
 #guides .three.guide img {
   height: clamp(290px, 33vw, 520px);
 }
-.last .heading,
 .footer h2 {
   font-size: clamp(40px, 4.5vw, 64px);
   line-height: 1.16;
@@ -3598,7 +3591,6 @@ details[open] summary:after {
   .ops .heading,
   .about .heading,
   #faq .heading,
-  .last .heading,
   .footer h2 {
     font-size: clamp(29px, 7.25vw, 44px);
   }

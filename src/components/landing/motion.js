@@ -416,13 +416,13 @@ export function setupMotion(rtl, labels) {
         const badge = section.querySelector(".kicker"),
           title = section.querySelector(".heading");
         if (!title) continue;
-        const compact = section.matches("#why,#prepare,#operations,#faq");
+        const compact = section.matches("#why,#operations,#faq");
         if (badge) enter(badge, compact ? 42 : 70, 0, 0, badge, 94);
         if (section.id === "faq") enter(title, 60, 0.09);
         else
           enter(
             title.querySelectorAll(".piece"),
-            section.matches(".last") ? 70 : 80,
+            80,
             0.08,
             0.047,
             title,
@@ -472,8 +472,6 @@ export function setupMotion(rtl, labels) {
           e.style.setProperty("--pct", "1");
           enter(e, 94, 0, 0, e, 93);
         });
-      enter(".terminal", 100, 0.1);
-      enter(".board label", 28, 0.23, 0.055, q(".board"));
       enter("#clients .spot", 100, 0, 0, q(".spot"), 94);
       enter(".ops-photo", 80);
       enter("#opslist details", 55, 0.1, 0.075, q("#opslist"));
@@ -505,7 +503,6 @@ export function setupMotion(rtl, labels) {
       all("#faq details").forEach((e, i) =>
         enter(e, 100, 0.045 * i, 0, e, 93, 0.82),
       );
-      enter(".last .btn", 100, 0.22);
       enter(".footer-top", 100, 0.03, 0, q(".footer"));
       enter(".foot-index", 100, 0.16, 0, q(".footer"), 82);
       enter(".foot-end", 66, 0.25, 0, q(".footer"), 82);

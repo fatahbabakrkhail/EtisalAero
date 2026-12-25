@@ -5,7 +5,6 @@ import type english from "@/i18n/messages/en.json";
 import {
   Controls,
   Picker,
-  Checklist,
   Customers,
   LandingEffects,
 } from "./interactive";
@@ -17,7 +16,6 @@ const links = ["home", "services", "why", "operations", "about"] as const;
 const quickPaths = [
   "M2 10l20-7-7 19-4-8-9-4z M11 14L22 3",
   "M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5M12 12v10M7 5l10 5",
-  "M2 5h13v12H7M3 17H2V5M15 9h4l3 4v4h-2M15 17h1M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
 ];
 const notes = [
   ["63.4%", "48.24%"],
@@ -219,7 +217,7 @@ export async function Landing() {
   return (
     <>
       <div className="topline">
-        {["operations", "services", "prepare"].map((key, i) => (
+        {["operations", "services"].map((key, i) => (
           <a key={key} href={"#" + key}>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d={quickPaths[i]} />
@@ -395,23 +393,6 @@ export async function Landing() {
             </div>
           </div>
         </section>
-        <section className="block toolscreen" id="prepare">
-          <div className="shell reveal">
-            <div className="feature">
-              <div>
-                {badge(6, t.planner)}
-                <Title text={t.plannerTitle} />
-                <p>{t.plannerCopy}</p>
-              </div>
-              <Checklist
-                title={t.shipment}
-                items={t.checklist}
-                reset={t.reset}
-                rtl={rtl}
-              />
-            </div>
-          </div>
-        </section>
         <section className="block soft clients" id="clients">
           <div className="center reveal">
             {badge(7, t.customers)}
@@ -528,19 +509,6 @@ export async function Landing() {
             </div>
           </div>
         </section>
-        <section className="block last">
-          <div className="shell reveal">
-            <div className="center">
-              {badge(12, t.nextStep)}
-              <Title text={t.prepare} />
-              <p>
-                <a className="btn" href="#prepare">
-                  <span>{t.open}</span>
-                </a>
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
       <footer className="footer">
         <div className="footer-top">
@@ -555,7 +523,7 @@ export async function Landing() {
           </nav>
         </div>
         <div className="foot-index">
-          {["intro", "process", "prepare", "clients", "guides", "faq"].map(
+          {["intro", "process", "clients", "guides", "faq"].map(
             (key, i) => (
               <a key={key} href={"#" + key}>
                 {t.index[i]}
