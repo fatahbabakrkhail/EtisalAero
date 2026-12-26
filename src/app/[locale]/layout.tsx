@@ -5,8 +5,6 @@ import { routing } from "@/i18n/routing";
 import { absoluteUrl, siteUrl } from "@/utils/site-url";
 import "../globals.css";
 
-export const instant = false;
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
