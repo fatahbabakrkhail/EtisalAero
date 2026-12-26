@@ -3820,3 +3820,20 @@ details[open] summary:after {
   #intro .mapnote { white-space: normal; width: max-content; max-width: 24%; padding: 4px 5px; font-size: 8px; }
   #intro .mapnote b { font-size: 10px; }
 }
+
+/* Dissolve the artwork into the section surface, leaving callouts crisp. */
+#intro .map > .network-globe {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 53%, rgba(0,0,0,.78) 65%, rgba(0,0,0,.35) 80%, rgba(0,0,0,.08) 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 53%, rgba(0,0,0,.78) 65%, rgba(0,0,0,.35) 80%, rgba(0,0,0,.08) 94%, transparent 100%);
+}
+#intro .mapkey {
+  margin-top: clamp(-48px, -2.7vw, -24px);
+  padding-inline: clamp(24px, 2.2vw, 48px);
+  padding-bottom: clamp(48px, 4.5vw, 82px);
+  max-width: none;
+  color: var(--muted);
+  z-index: 1;
+}
+@media (max-width: 820px) {
+  #intro .mapkey { margin-top: 0; padding-bottom: 36px; gap: 12px; }
+}
