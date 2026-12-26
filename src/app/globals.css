@@ -3819,3 +3819,12 @@ details[open] summary:after {
 #intro .mapnote { border-radius: 3px; box-shadow: 0 18px 32px #00000016; }
 #intro .mapkey { margin-top: -2vw; justify-content: space-between; padding-inline: var(--pad); }
 @media (max-width: 820px) { #intro .map { width: 100%; margin-left: 0; } }
+
+/* Original transparent globe artwork: retain native projection and aspect ratio. */
+#intro .map > .network-globe {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: hue-rotate(175deg);
+}
