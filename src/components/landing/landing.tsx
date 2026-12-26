@@ -331,7 +331,7 @@ export async function Landing() {
           <div className="shell">
             <div className="section-head reveal">
               <div>
-                {badge(t.why)}
+                {badge(rtl ? "چرا ما — افغانستان / شبکه جهانی" : "WHY US — AFGHANISTAN / GLOBAL NETWORK")}
                 <Title text={t.whyTitle} />
               </div>
               <p className="section-copy">{t.whyCopy}</p>
