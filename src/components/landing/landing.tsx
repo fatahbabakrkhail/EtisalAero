@@ -97,9 +97,6 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
     <section className="intro" id="intro">
       <div className="shell network-head reveal">
         <div className="kicker">
-          <span className="index" aria-hidden="true">
-            {rtl ? "بخش / ۲" : "SEC / 02"}
-          </span>
           <span>{t.network}</span>
         </div>
         <div className="network-copy">
@@ -164,11 +161,8 @@ export async function Landing() {
     a = t.controls;
   const number = (i: number) =>
     (i + 1).toLocaleString(locale, { minimumIntegerDigits: 2 });
-  const badge = (n: number, label: string) => (
+  const badge = (label: string) => (
     <div className="kicker">
-      <span className="index" aria-hidden="true">
-        {rtl ? "بخش / " + n.toLocaleString(locale) : "SEC / " + number(n - 1)}
-      </span>
       <span>{label}</span>
     </div>
   );
@@ -291,7 +285,7 @@ export async function Landing() {
         <NetworkMap t={t} rtl={rtl} />
         <section className="services shell" id="services">
           <div className="center reveal">
-            {badge(3, t.serviceLabel)}
+            {badge(t.serviceLabel)}
             <Title text={t.serviceTitle} />
             <p>{t.serviceCopy}</p>
           </div>
@@ -333,7 +327,7 @@ export async function Landing() {
           <div className="shell">
             <div className="section-head reveal">
               <div>
-                {badge(4, t.why)}
+                {badge(t.why)}
                 <Title text={t.whyTitle} />
               </div>
               <p className="section-copy">{t.whyCopy}</p>
@@ -368,7 +362,7 @@ export async function Landing() {
         </section>
         <section className="block process2" id="process">
           <div className="shell">
-            {badge(5, t.process)}
+            {badge(t.process)}
             <Title text={t.processTitle} />
             <div className="rail" id="sequence">
               <div className="pin three">
@@ -388,7 +382,7 @@ export async function Landing() {
         </section>
         <section className="block soft clients" id="clients">
           <div className="center reveal">
-            {badge(7, t.customers)}
+            {badge(t.customers)}
             <Title text={t.customerTitle} />
           </div>
           <div className="shell">
@@ -406,7 +400,7 @@ export async function Landing() {
               <Photo name="operations" />
             </div>
             <div>
-              {badge(8, t.operations)}
+              {badge(t.operations)}
               <Title text={t.opsTitle} />
               <p className="section-copy">{t.opsCopy}</p>
               <div id="opslist" className="why-list">
@@ -425,7 +419,7 @@ export async function Landing() {
         <section className="about" id="about">
           <div className="shell about-grid reveal">
             <div>
-              {badge(9, t.about)}
+              {badge(t.about)}
               <Title text={t.aboutTitle} />
               <p>{t.aboutCopy}</p>
               <div className="about-line">{t.partnerFull}</div>
@@ -471,7 +465,7 @@ export async function Landing() {
                 <Photo name="operations" />
               </div>
               <div>
-                {badge(10, t.faq)}
+                {badge(t.faq)}
                 <Title text={t.faqTitle} />
                 {t.questions.map((entry) => (
                   <Details key={entry.title} entry={entry} />
