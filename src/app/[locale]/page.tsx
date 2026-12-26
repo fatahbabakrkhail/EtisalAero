@@ -1,10 +1,10 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import messages from "@/i18n/messages/en.json";
+import { routing } from "@/i18n/routing";
 import { Landing } from "@/components/landing/landing";
 import { absoluteUrl } from "@/utils/site-url";
 
-export default async function HomePage() {
-  const t = await getTranslations("Hero");
-  const locale = await getLocale();
+export default function HomePage() {
+  const locale = routing.defaultLocale;
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -13,7 +13,7 @@ export default async function HomePage() {
     url: absoluteUrl("/"),
     logo: absoluteUrl("/brand/logo.png"),
     image: absoluteUrl("/images/etisal-cargo-hero-hd.webp"),
-    description: t("description"),
+    description: messages.Hero.description,
     inLanguage: locale,
     telephone: "+93 786 122 221",
     email: "sales@etisalaero.com",

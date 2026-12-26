@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getLocale } from "next-intl/server";
 import messages from "@/i18n/messages/en.json";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, siteUrl } from "@/utils/site-url";
 import "../globals.css";
-
-export const instant = false;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -67,12 +64,12 @@ function buildMetadata(): Metadata {
 
 export const metadata: Metadata = buildMetadata();
 
-export default async function LocaleLayout({
+export default function LocaleLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const locale = await getLocale();
+  const locale = routing.defaultLocale;
 
   return (
     <html

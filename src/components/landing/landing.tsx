@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { getLocale, getMessages } from "next-intl/server";
-import type english from "@/i18n/messages/en.json";
+import english from "@/i18n/messages/en.json";
+import { routing } from "@/i18n/routing";
 import {
   Controls,
   Picker,
@@ -141,11 +141,9 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
   );
 }
 
-export async function Landing() {
-  const [locale, messages] = await Promise.all([
-    getLocale(),
-    getMessages(),
-  ]);
+export function Landing() {
+  const locale: string = routing.defaultLocale;
+  const messages = english;
   const {
     Landing: t,
     AirlineOperations,
