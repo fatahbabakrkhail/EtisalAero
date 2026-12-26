@@ -4022,3 +4022,14 @@ details[open] summary:after {
 
 #clients .customer-portrait h3 { margin: 12px 0 0; }
 #clients .customer-portrait .customer-portrait-copy { margin: 8px 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* Customer panel: reference editorial composition without CTA. */
+#clients .clientBox { gap: clamp(24px,4.55vw,80px); align-items: end; }
+#clients .customer-portrait { padding: 16px; min-height: 0; }
+#clients .customer-portrait img { height: auto; aspect-ratio: 486 / 489; object-fit: cover; }
+#clients .customer-portrait h3 { font-size: 20px; margin-top: 20px; }
+#clients .customer-portrait .customer-portrait-copy { font-size: 12px; margin: 6px 0 0; }
+#clients .customer-description { align-self: start; padding: 84px 0 0; max-width: 880px; }
+#clients .customer-description-label { display: block; font-size: 20px; color: #e0e5eb; margin-bottom: 12px; }
+#clients .customer-description p { margin: 0; font-size: clamp(26px,2.55vw,46px); line-height: 1.16; letter-spacing: -.035em; }
+@media (max-width: 767px) { #clients .customer-description { padding: 0; } #clients .customer-portrait img { height: 192px; aspect-ratio: auto; } #clients .customer-description-label { font-size: 16px; } }
