@@ -395,7 +395,6 @@ export async function Landing() {
           <div className="shell">
             <Customers
               entries={t.groups}
-              services={t.services}
               labels={[a.backClient, a.nextClient]}
               rtl={rtl}
             />
