@@ -18,25 +18,9 @@ export function LandingEffects({
   return null;
 }
 
-export function Controls({
-  rtl,
-  menu,
-}: {
-  rtl: boolean;
-  menu: string;
-}) {
+export function Controls({ menu }: { menu: string }) {
   return (
     <div className="tools">
-      <a
-        className="control"
-        id="lang"
-        href={rtl ? "/" : "/fa"}
-        lang={rtl ? "en" : "fa-AF"}
-        hrefLang={rtl ? "en" : "fa-AF"}
-        aria-label={rtl ? "English" : "دری"}
-      >
-        {rtl ? "EN" : "دری"}
-      </a>
       <button
         className="control menu"
         id="menu"
