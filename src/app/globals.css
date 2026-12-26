@@ -4149,3 +4149,12 @@ details[open] summary:after {
 .footer :is(.footer-links,.footer-contact-block) a { text-decoration:none; text-underline-offset:4px; text-decoration-thickness:1px; }
 .footer :is(.footer-links,.footer-contact-block) a:is(:hover,:focus-visible) { color:#fff; text-decoration:underline; text-decoration-thickness:1px; }
 .footer .footer-back-top:is(:hover,:focus-visible) { text-decoration:none; }
+
+/* CargoHype reference palette sampled from the supplied footer screenshot. */
+.footer { background:#111111; color:#fff; }
+.footer .footer-brand-block h2 > span,.footer .footer-tagline span { color:#bfbfbf; }
+.footer .footer-brand-block p,.footer .footer-links,.footer .footer-contact-block,.footer .foot-end { color:#bfbfbf; }
+.footer .footer-top,.footer .foot-end { border-color:#ffffff26; }
+.footer .footer-watermark { color:#ffffff12; }
+.footer .footer-back-top { color:#111; background:#fff; }
+.footer .footer-back-top:is(:hover,:focus-visible) { color:#111; background:#e5e5e5; }
