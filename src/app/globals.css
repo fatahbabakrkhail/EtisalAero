@@ -3810,3 +3810,12 @@ details[open] summary:after {
   #intro .mapnote { padding: 7px 9px; }
   #intro .mapnote b { font-size: 12px; }
 }
+
+/* Soft neutral globe ink and continuous limb fade. */
+#intro .map svg { color: #a5a7a8; }
+#intro .map svg > rect { mask: url(#world-dots); }
+#intro .map { width: 88%; max-width: none; margin-left: -2%; }
+#intro .map svg { mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
+#intro .mapnote { border-radius: 3px; box-shadow: 0 18px 32px #00000016; }
+#intro .mapkey { margin-top: -2vw; justify-content: space-between; padding-inline: var(--pad); }
+@media (max-width: 820px) { #intro .map { width: 100%; margin-left: 0; } }
