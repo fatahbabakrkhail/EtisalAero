@@ -117,38 +117,7 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
         </div>
       </div>
       <div className="map reveal">
-        <svg
-          viewBox="0 0 1440 850"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <mask id="world-dots">
-              <image href="/landing/world.svg" width="1440" height="850" />
-            </mask>
-          </defs>
-          <rect
-            width="1440"
-            height="850"
-            fill="currentColor"
-            mask="url(#world-dots)"
-          />
-          <g className="arcs" fill="none" strokeWidth="1.9" stroke="#125ba1">
-            {[
-              "M913 410 Q670 10 271 357",
-              "M913 410 Q1110 185 1280 526",
-              "M913 410 Q710 254 568 597",
-            ].map((d) => (
-              <path key={d} pathLength="1" d={d} />
-            ))}
-          </g>
-          <g fill="#D0232C">
-            <circle cx="913" cy="410" r="8" />
-            <circle cx="271" cy="357" r="6" />
-            <circle cx="568" cy="597" r="6" />
-            <circle cx="1280" cy="526" r="6" />
-          </g>
-        </svg>
+        <img className="network-globe" src="/landing/world.webp" alt="" width={1659} height={926} />
         {t.mapLabels.map(({ label, value }, i) => (
           <div
             key={label}
