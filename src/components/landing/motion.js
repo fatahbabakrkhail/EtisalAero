@@ -1,11 +1,11 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Mounted once per locale. Keep listeners and animation state local to the page.
+// Mounted once per page. Keep listeners and animation state local to the page.
 export function setupMotion(rtl, labels) {
   const controller = new AbortController();
   const listen = (target, event, fn) =>
-    target.addEventListener(event, fn, { signal: controller.signal });
+    target?.addEventListener(event, fn, { signal: controller.signal });
   const $ = (id) => document.getElementById(id);
   const nav = $("navlinks"),
     menu = $("menu"),
@@ -77,14 +77,6 @@ export function setupMotion(rtl, labels) {
       setMenu(false);
       menu.focus();
     }
-  });
-  listen($("lang"), "click", () => {
-    const at = innerHeight * 0.32;
-    const section = all("main section[id],footer").find((e) => {
-      const r = e.getBoundingClientRect();
-      return r.top <= at && r.bottom > at;
-    });
-    $("lang").hash = section?.id || "";
   });
   function updateSlider() {
     const max = cards.scrollWidth - cards.clientWidth,
