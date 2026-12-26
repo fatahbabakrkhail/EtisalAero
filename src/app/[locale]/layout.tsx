@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
+import messages from "@/i18n/messages/en.json";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, siteUrl } from "@/utils/site-url";
 import "../globals.css";
@@ -11,17 +12,17 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const seo = await getTranslations("SEO");
+function buildMetadata(): Metadata {
+  const seo = messages.SEO;
   const canonicalPath = "/";
   const openGraphLocale = "en_US";
-  const title = seo("title");
-  const description = seo("description");
+  const title = seo.title;
+  const description = seo.description;
   const image = {
     url: "/images/etisal-cargo-hero-hd.webp",
     width: 1672,
     height: 941,
-    alt: seo("imageAlt"),
+    alt: seo.imageAlt,
   };
 
   return {
@@ -31,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: "Etisal Aero",
     publisher: "Etisal Aero",
     category: "Aviation and logistics",
-    keywords: seo("keywords"),
+    keywords: seo.keywords,
     alternates: {
       canonical: canonicalPath,
     },
@@ -63,6 +64,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 }
+
+export const metadata: Metadata = buildMetadata();
 
 export default async function LocaleLayout({
   children,
