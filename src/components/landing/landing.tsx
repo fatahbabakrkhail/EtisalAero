@@ -319,10 +319,10 @@ export async function Landing() {
             </div>
             <div className="slider-actions">
               <button id="prev" className="round" aria-label={a.prev}>
-                {rtl ? "›" : "‹"}
+                {rtl ? "→" : "←"}
               </button>
               <button id="next" className="round" aria-label={a.next}>
-                {rtl ? "‹" : "›"}
+                {rtl ? "←" : "→"}
               </button>
             </div>
           </div>
