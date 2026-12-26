@@ -4040,4 +4040,4 @@ details[open] summary:after {
 
 /* Preserve brand contrast over every hero video frame. */
 .nav:not(.solid) .logo { opacity: 1; visibility: visible; mix-blend-mode: normal; }
-.nav:not(.solid) .logo img { background: #fff; padding: 5px; border-radius: 4px; opacity: 1; filter: none; mix-blend-mode: normal; }
+.nav:not(.solid) .logo img { background: transparent; padding: 0; border-radius: 0; opacity: 1; filter: brightness(0) invert(1) drop-shadow(0 1px 3px #0005); mix-blend-mode: normal; }
