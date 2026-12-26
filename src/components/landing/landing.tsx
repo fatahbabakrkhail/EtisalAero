@@ -112,7 +112,6 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
           </span>
         </h2>
         <p>{t.introCopy}</p>
-        <a className="network-action" href="#services">{t.services}</a>
         </div>
       </div>
       <div className="map reveal">
