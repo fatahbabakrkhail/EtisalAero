@@ -206,13 +206,13 @@ export async function Landing() {
         </defs>
       </svg>
       <div className="topline">
-        {["operations", "services"].map((key, i) => (
-          <a key={key} href={"#" + key}>
+        {[...t.quickLinks.slice(0, 2), rtl ? "لوژستیک زمینی" : "Ground Logistics"].map((label, i) => (
+          <div className="topline-item" key={i}>
             <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d={quickPaths[i]} />
+              <path d={i === 2 ? "M2 5h13v12H2z M15 9h4l3 4v4h-7 M5 17a2 2 0 1 0 4 0 M16 17a2 2 0 1 0 4 0" : quickPaths[i]} />
             </svg>
-            <span>{t.quickLinks[i]}</span>
-          </a>
+            <span>{label}</span>
+          </div>
         ))}
       </div>
       <header className="nav">
