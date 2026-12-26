@@ -303,7 +303,7 @@ export async function Landing() {
                   <Photo name={"m" + i} className="color" />
                   <div className="service-hover-blur" aria-hidden="true" />
                   <span className="service-hover-label" aria-hidden="true">
-                    <span>{title}</span><span className="service-hover-arrow">↗</span>
+                    <span>{rtl ? "مشاهده جزئیات" : "VIEW DETAILS"}</span><span className="service-hover-arrow">↗</span>
                   </span>
                 </div>
                 <div className="card-body">
