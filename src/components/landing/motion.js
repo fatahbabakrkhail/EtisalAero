@@ -153,57 +153,72 @@ export function setupMotion(rtl, labels) {
     heroIn = true,
     raf = 0,
     lastHeader = -1;
-  // The outgoing hero navigation is a visual-only layer. The real header
-  // retains all controls, IDs, focus handling and mobile menu state.
+  // Reference: two complete layers, one scroll-driven timeline.
+  const utility = q(".topline");
+  const page = q("main").parentElement;
   const heroBar = bar.cloneNode(true);
   heroBar.classList.remove("solid");
   heroBar.classList.add("nav-outgoing");
-  heroBar.setAttribute("aria-hidden", "true");
-  heroBar.inert = true;
   heroBar.removeAttribute("id");
-  heroBar.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-  // Only the menu is duplicated visually, never the logo or controls.
-  [...heroBar.children].forEach((el) => { if (!el.matches(".navlinks")) el.remove(); });
-  Object.assign(heroBar.style, {
-    position: "fixed", top: "0", left: "0", right: "0",
-    width: "100%", margin: "0", pointerEvents: "none",
-    zIndex: "19", visibility: "hidden", transition: "none", display: "none"
-  });
+  heroBar.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
   bar.after(heroBar);
   const headerState = { progress: 0 };
+  const originalStyles = [bar, utility].map(el => el.getAttribute("style"));
+  const utilityHeight = () => parseFloat(getComputedStyle(utility).minHeight) || 42;
+  Object.assign(heroBar.style, {position:"fixed", inset:"0 0 auto", width:"100%", margin:"0", zIndex:"20", transition:"none"});
+  Object.assign(bar.style, {position:"fixed", inset:"0 0 auto", width:"100%", margin:"0", transition:"none"});
+  // Keep the original utility element in flow, clipping it without shifting page height.
   function paintHeader() {
     const p = headerState.progress;
-    const height = bar.offsetHeight;
-    const moving = p > 0.001 && p < 0.999;
-    heroBar.style.display = moving ? "" : "none";
-    heroBar.style.visibility = moving ? "visible" : "hidden";
-    heroBar.style.opacity = String(1 - p);
-    heroBar.style.transform = "translate3d(0," + (-height * p) + "px,0)";
-    bar.classList.toggle("solid", p > 0.001);
-    bar.style.transition = "none";
-    bar.style.opacity = moving ? String(p) : "1";
-    bar.style.transform = moving ? "translate3d(0," + (-height * (1 - p)) + "px,0)" : "";
+    const h = utilityHeight();
+    const remaining = h * (1-p);
+    const fixed = p >= .5;
+    const mobile = isNarrow.matches;
+    const useReal = true;
+    utility.style.clipPath = "inset(0 0 " + (p*100) + "% 0)";
+    utility.style.transform = "translateY(" + scrollY + "px)";
+    utility.style.position = "relative";
+    utility.style.zIndex = "21";
+    utility.style.pointerEvents = "none";
+    heroBar.style.top = remaining + "px";
+    heroBar.style.transform = "translateY(" + (-p*100) + "%)";
+    heroBar.style.opacity = String(1-p);
+    heroBar.style.visibility = mobile || p >= .999 || p <= .001 ? "hidden" : "visible";
+    heroBar.inert = useReal;
+    heroBar.setAttribute("aria-hidden", String(useReal));
+    bar.classList.toggle("solid", !mobile || fixed);
+    bar.style.top = (mobile && !fixed ? remaining : 0) + "px";
+    bar.style.transform = mobile ? "" : "translateY(" + (-(1-p)*100) + "%)";
+    bar.style.opacity = mobile ? "1" : String(p);
+    bar.style.visibility = mobile || p > .001 ? "visible" : "hidden";
+    bar.inert = !useReal;
+    // At the top, use the real interactive transparent header.
+    if (!mobile && (p <= .001)) {
+      bar.classList.remove("solid");
+      bar.style.top = remaining + "px";
+      bar.style.transform = "translateY(" + (-p*100) + "%)";
+      bar.style.opacity = String(1-p);
+      bar.style.visibility = "visible";
+      bar.inert = false;
+      heroBar.style.visibility = "hidden";
+      heroBar.inert = true;
+    }
   }
+  // Clone links can navigate; all other controls stay on the real header.
+  heroBar.addEventListener("click", e => {
+    const link = e.target.closest("a");
+    if (!link) e.preventDefault();
+  }, {signal: controller.signal});
+  const headerTween = gsap.to(headerState, {
+    progress: 1, ease: "none", duration: 1, onUpdate: paintHeader,
+    scrollTrigger: {trigger: page, start: "clamp(top bottom)", end: "clamp(1.5% top)", scrub: .8}
+  });
   function header() {
-    const y = Math.max(0, scrollY);
-    if (lastHeader === y) return;
-    const initial = lastHeader < 0;
-    lastHeader = y;
-    const utilityHeight = q(".topline")?.offsetHeight || 42;
-    const target = y >= utilityHeight + 24 ? 1 : 0;
-    const immediate = initial || !mayMove() || isNarrow.matches ||
-      nav.classList.contains("open") || bar.contains(document.activeElement);
-    if (!immediate && headerState.target === target) return;
-    headerState.target = target;
-    gsap.killTweensOf(headerState);
-    if (immediate) {
-      headerState.progress = target >= 0.5 ? 1 : 0;
+    if (!mayMove()) {
+      headerState.progress = scrollY > utilityHeight() ? 1 : 0;
       paintHeader();
-    } else {
-      gsap.to(headerState, {
-        progress: target, duration: 0.35, ease: "power2.out",
-        overwrite: true, onUpdate: paintHeader
-      });
+    } else if (isNarrow.matches || scrollY === 0) {
+      paintHeader();
     }
   }
   function renderGallery(progress) {
@@ -646,11 +661,11 @@ export function setupMotion(rtl, labels) {
   sync();
   return () => {
     controller.abort();
-    gsap.killTweensOf(headerState);
+    headerTween.scrollTrigger?.kill();
+    headerTween.kill();
     heroBar.remove();
-    bar.style.removeProperty('opacity');
-    bar.style.removeProperty('transform');
-    bar.style.removeProperty('transition');
+    bar.inert = false;
+    [bar, utility].forEach((el,i) => originalStyles[i] === null ? el.removeAttribute('style') : el.setAttribute('style', originalStyles[i]));
     active.disconnect();
     terminateMotion();
     cancelAnimationFrame(raf);
