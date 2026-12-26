@@ -4085,3 +4085,9 @@ details[open] summary:after {
 .reference-nav-stack > .nav { position: absolute; inset: 0 0 auto; width: 100%; margin: 0; transition: none; }
 .reference-nav-stack > .nav-outgoing { pointer-events: none; }
 .reference-nav-wrapper + main { padding-top: var(--utility-height); }
+
+/* Keep each utility icon and its label together, including in RTL. */
+.topline .topline-item { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; }
+.topline .topline-item svg { flex: 0 0 auto; margin: 0; }
+.topline .topline-item span { flex: 0 0 auto; margin: 0; padding: 0; white-space: nowrap; }
+@media (max-width: 820px) { .topline .topline-item { gap: 4px; } }
