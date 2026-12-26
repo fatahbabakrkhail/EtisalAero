@@ -301,6 +301,10 @@ export async function Landing() {
                   <small>{number(i)}</small>
                   <Photo name={"m" + i} />
                   <Photo name={"m" + i} className="color" />
+                  <div className="service-hover-blur" aria-hidden="true" />
+                  <span className="service-hover-label" aria-hidden="true">
+                    <span>{title}</span><span className="service-hover-arrow">↗</span>
+                  </span>
                 </div>
                 <div className="card-body">
                   <h3>{title}</h3>
