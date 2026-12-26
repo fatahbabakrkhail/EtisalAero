@@ -230,13 +230,13 @@ export async function Landing() {
         <defs>
           <filter id="flydubai-knockout" colorInterpolationFilters="sRGB">
             <feColorMatrix type="matrix" values="0 0 0 0 .42  0 0 0 0 .43  0 0 0 0 .44  .2126 .7152 .0722 0 0"/>
-            <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-2.65"/></feComponentTransfer>
+            <feComponentTransfer><feFuncA type="linear" slope="10" intercept="-4.5"/></feComponentTransfer>
             
           </filter>
           <filter id="dnata-knockout" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 .42  0 0 0 0 .43  0 0 0 0 .44  -.2126 -.7152 -.0722 0 1"/>
-            <feComponentTransfer><feFuncA type="linear" slope="2.5" intercept="-.08"/></feComponentTransfer>
-          </filter>
+<feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  -.2126 -.7152 -.0722 1 0"/>
+<feComponentTransfer><feFuncA type="linear" slope="3" intercept="-.12"/></feComponentTransfer>
+</filter>
         </defs>
       </svg>
       <div className="topline">
