@@ -385,9 +385,12 @@ export async function Landing() {
           </div>
         </section>
         <section className="block soft clients" id="clients">
-          <div className="center reveal">
-            {badge(t.customers)}
-            <Title text={t.customerTitle} />
+          <div className="shell customer-head reveal">
+            <div>
+              {badge(t.customers)}
+              <Title text={t.customerTitle} />
+            </div>
+            <p>{rtl ? "ما از کسب‌وکارها در بخش‌های مختلف با هماهنگی خدمات باربری و لوژستیکی پشتیبانی می‌کنیم." : "We support businesses across industries with coordinated cargo and logistics services."}</p>
           </div>
           <div className="shell">
             <Customers
