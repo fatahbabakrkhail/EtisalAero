@@ -2630,17 +2630,6 @@ html[dir="rtl"]
 .guide article {
   min-width: 0;
 }
-.faq .feature {
-  counter-reset: question;
-}
-.faq details {
-  counter-increment: question;
-}
-.faq summary:before {
-  content: counter(question, decimal-leading-zero);
-  font: 15px P;
-  color: var(--muted);
-}
 .faq summary > span {
   flex: 1;
 }
@@ -3422,13 +3411,6 @@ html[dir="rtl"] .hero .hero-content h1 {
 #faq details {
   padding: 22px 0;
 }
-#faq summary:before {
-  content: "Q—" counter(question, decimal-leading-zero);
-  color: var(--muted);
-}
-[dir="rtl"] #faq summary:before {
-  content: counter(question, persian);
-}
 details .answer {
   display: flow-root;
   overflow: hidden;
@@ -3837,3 +3819,6 @@ details[open] summary:after {
 @media (max-width: 820px) {
   #intro .mapkey { margin-top: 0; padding-bottom: 36px; gap: 12px; }
 }
+
+/* FAQ questions are unnumbered in both locales. */
+#faq summary::before { content: none; display: none; }
