@@ -3907,7 +3907,7 @@ details[open] summary:after {
 
 /* Service hover: luminous tonal artwork, matching the reference treatment. */
 #services .card-media img.color {
-  filter: grayscale(1) invert(1) contrast(1.65) brightness(1.8) blur(8px);
+  filter: grayscale(1) invert(1) contrast(1.35) brightness(1.4) blur(5px);
   mix-blend-mode: screen;
   opacity: 0;
   transition: opacity var(--service-hover-duration) var(--service-hover-ease);
