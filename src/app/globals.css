@@ -3805,3 +3805,12 @@ details[open] summary:after {
   filter: grayscale(1) contrast(2.5) !important;
 }
 .strip .ticker:hover > div { animation-play-state: running; }
+
+/* Blend against the section itself, not the transparent logo wrapper. */
+.strip .ticker { isolation: isolate; background: var(--soft); }
+.strip .ticker .experience-brand { mix-blend-mode: multiply; }
+.strip .experience-brand img[alt="flydubai"] { filter: grayscale(1) invert(1) brightness(2) contrast(3) !important; }
+.strip .experience-brand img[alt="dnata"] { filter: grayscale(1) contrast(1.5) !important; }
+.dark .strip .ticker .experience-brand { mix-blend-mode: screen; }
+.dark .strip .experience-brand img[alt="flydubai"] { filter: grayscale(1) brightness(.5) contrast(3) !important; }
+.dark .strip .experience-brand img[alt="dnata"] { filter: grayscale(1) invert(1) contrast(1.5) !important; }
