@@ -93,13 +93,14 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
     : ["Based in", "Kabul. Connected", "to the", "world."];
   return (
     <section className="intro" id="intro">
-      <div className="shell center reveal">
+      <div className="shell network-head reveal">
         <div className="kicker">
           <span className="index" aria-hidden="true">
             {rtl ? "بخش / ۲" : "SEC / 02"}
           </span>
           <span>{t.network}</span>
         </div>
+        <div className="network-copy">
         <h2 className="heading">
           <span>
             <Words text={words[0]} />{" "}
@@ -112,6 +113,8 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
           </span>
         </h2>
         <p>{t.introCopy}</p>
+        <a className="network-action" href="#services">{t.services}</a>
+        </div>
       </div>
       <div className="map reveal">
         <svg
