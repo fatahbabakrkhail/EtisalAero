@@ -3784,9 +3784,7 @@ details[open] summary:after {
   .strip .ticker > div + div { display: none; }
 }
 
-/* Keep experience logos unboxed on the page surface. */
-.strip { background: transparent; }
-.strip .micro { background: transparent; }
+/* Keep experience logos unboxed while retaining the section surface. */
 .strip .experience-brand { background: transparent; border: 0; box-shadow: none; }
 .strip .experience-brand img { background: transparent; transition: filter 250ms ease; }
 .strip .experience-brand:hover img { filter: grayscale(0) !important; }
