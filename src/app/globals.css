@@ -4041,3 +4041,20 @@ details[open] summary:after {
 /* Preserve brand contrast over every hero video frame. */
 .nav:not(.solid) .logo { opacity: 1; visibility: visible; mix-blend-mode: normal; }
 .nav:not(.solid) .logo img { background: transparent; padding: 0; border-radius: 0; opacity: 1; filter: brightness(0) invert(1) drop-shadow(0 1px 3px #0005); mix-blend-mode: normal; }
+
+/* Reference header: compact utility strip, centered floating navigation, solid sticky state. */
+.topline { background: #121212; min-height: 42px; padding: 0 16px; align-items: center; justify-content: center; letter-spacing: 0; }
+.topline a { font: 400 12px/1.5 P, monospace; padding-inline: 32px; gap: 10px; }
+.topline svg { width: 17px; height: 17px; stroke: #70b9ff; }
+.nav:not(.solid) .navlinks:not(.open) { background: rgba(75,75,75,.58); border-radius: 2px; }
+.nav.solid { background: var(--surface); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.nav.solid .logo img { background: transparent; padding: 0; filter: none; }
+@media (min-width: 1200px) {
+  .nav { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; height: var(--head); min-height: var(--head); margin-bottom: calc(-1 * var(--head)); }
+  .nav .logo { justify-self: start; }
+  .nav .tools { justify-self: end; }
+  .navlinks { justify-self: center; gap: 24px; padding: 0 20px; }
+  .navlinks a { padding-block: 10px; }
+  .nav.solid .navlinks { background: transparent; }
+}
+@media (max-width: 767px) { .topline { min-height: 36px; } .topline a { padding-inline: 12px; font-size: 11px; } }
