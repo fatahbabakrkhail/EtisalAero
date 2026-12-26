@@ -1,9 +1,7 @@
 {
   "Home": {
     "title": "Etisal Aero",
-    "tagline": "Connecting Tomorrow.",
-    "toLight": "Switch to light mode",
-    "toDark": "Switch to dark mode"
+    "tagline": "Connecting Tomorrow."
   },
   "Hero": {
     "eyebrow": "Aviation · Cargo · Logistics",
@@ -119,5 +117,217 @@
     "description": "Kabul-based aviation, air cargo and logistics services, including local cargo sales as Kam Air’s official Cargo Sales Agent in Afghanistan.",
     "keywords": "Etisal Aero, aviation Afghanistan, air cargo Afghanistan, Kabul logistics, Kam Air cargo sales agent, airline cargo services",
     "imageAlt": "Etisal Aero aviation and air cargo services in Afghanistan"
+  },
+  "Landing": {
+    "home": "Home",
+    "services": "Our Services",
+    "why": "Why Us",
+    "operations": "Airline Operations",
+    "about": "About Us",
+    "hero": "Connecting Afghanistan\nTo Global Markets.",
+    "heroCopy": "Etisal Aero coordinates air freight, customs clearance and ground transport for Afghan businesses and organizations.",
+    "explore": "Explore Etisal Aero",
+    "introCopy": "Etisal Aero brings aviation, air cargo and logistics together to support Afghan businesses and organizations moving goods into the country.",
+    "whyTitle": "Expertise across aviation,\ncargo, and logistics.",
+    "whyCopy": "Our team combines hands-on airline experience, customs knowledge, and local market insight to handle every shipment with care.",
+    "opsTitle": "Local support for airlines operating in Afghanistan.",
+    "opsCopy": "From Kabul, Etisal Aero coordinates charter ground operations and supports airlines with local cargo sales and distribution.",
+    "aboutTitle": "Connecting Afghan businesses to international markets.",
+    "aboutCopy": "Etisal Aero is an aviation, air cargo, and logistics company established in Kabul. Our leadership team brings more than 10 years of aviation and cargo experience.",
+    "partnerFull": "As Kam Air’s official Cargo Sales Agent in Afghanistan, we support Afghan exporters and organizations moving goods into the country.",
+    "footerTitle": "Your partner in aviation, cargo, and logistics.",
+    "copyright": "© 2026 Etisal Aero. All rights reserved.",
+    "back": "Back to top ↑",
+    "quickLinks": [
+      "Airline Operations",
+      "Air Freight"
+    ],
+    "badge": "Kam Air’s official Cargo Sales Agent in Afghanistan",
+    "cargo": "Cargo",
+    "airlines": "Airlines",
+    "exploreService": "Explore service",
+    "experience": "Our team’s industry experience",
+    "network": "Our network",
+    "mapLabels": [
+      {
+        "label": "HEAD OFFICE",
+        "value": "Kabul, Afghanistan"
+      },
+      {
+        "label": "AIR FREIGHT",
+        "value": "Import & export"
+      },
+      {
+        "label": "LOGISTICS",
+        "value": "Ground transport"
+      },
+      {
+        "label": "WAREHOUSING",
+        "value": "Cold storage"
+      }
+    ],
+    "mapLegend": [
+      "Air freight",
+      "Airline representation",
+      "Ground logistics"
+    ],
+    "serviceLabel": "Our services",
+    "serviceTitle": "From Air Freight\nTo Ground Logistics.",
+    "serviceCopy": "Explore six services for cargo moving into, out of and across Afghanistan.",
+    "serviceList": [
+      {
+        "title": "Air Freight",
+        "description": "Import and export coordination, customs documentation, and cargo preparation."
+      },
+      {
+        "title": "Aviation",
+        "description": "Charter flight coordination, airport operations, and airline cargo representation."
+      },
+      {
+        "title": "Ground Logistics",
+        "description": "Domestic and cross-border ground transport coordination for commercial and project cargo."
+      },
+      {
+        "title": "Warehousing",
+        "description": "Coordination of standard and temperature-controlled storage for cargo."
+      },
+      {
+        "title": "Courier",
+        "description": "Document and parcel coordination, packing, labelling, and palletization."
+      },
+      {
+        "title": "Project Handling",
+        "description": "Sourcing, cargo movement, and distribution coordination for operational and humanitarian projects."
+      }
+    ],
+    "reasons": [
+      {
+        "title": "Hands-on airline experience",
+        "description": "Our experience includes Emirates, Emirates SkyCargo, flydubai, and dnata."
+      },
+      {
+        "title": "Customs knowledge",
+        "description": "We understand clearance requirements for standard, diplomatic, and exempt shipments."
+      },
+      {
+        "title": "Local market insight",
+        "description": "Our team in Kabul coordinates with local organizations and keeps you informed throughout the shipment."
+      }
+    ],
+    "process": "How we work",
+    "processTitle": "One Team, From Booking\nTo Handover.",
+    "steps": [
+      {
+        "label": "Step 01",
+        "title": "Booking",
+        "description": "Confirm the cargo type, origin and destination before booking."
+      },
+      {
+        "label": "Step 02",
+        "title": "Customs clearance",
+        "description": "Prepare the documents needed for your shipment and its customs category."
+      },
+      {
+        "label": "Step 03",
+        "title": "Handover",
+        "description": "Coordinate the handover location and the person receiving the cargo."
+      }
+    ],
+    "customers": "Our customers",
+    "customerTitle": "Who We Support",
+    "groups": [
+      {
+        "title": "Exporters",
+        "description": "For goods leaving Afghanistan, we coordinate cargo preparation, export paperwork and air freight."
+      },
+      {
+        "title": "Airlines",
+        "description": "We coordinate charter ground operations and represent airline cargo sales locally."
+      },
+      {
+        "title": "Project teams",
+        "description": "We coordinate sourcing, transport and distribution for commercial and humanitarian projects."
+      }
+    ],
+    "facts": [
+      {
+        "value": "10+",
+        "label": "Years of leadership experience"
+      },
+      {
+        "value": "6",
+        "label": "Service areas"
+      },
+      {
+        "value": "Kabul",
+        "label": "Company base"
+      }
+    ],
+    "filmLabel": "On the ground",
+    "filmCaption": "From booking to handover, one team coordinates your cargo.",
+    "guides": "Cargo guides",
+    "guidesTitle": "Planning Your Shipment.",
+    "articles": [
+      {
+        "title": "Preparing air freight",
+        "description": "Start with a packing list. Record the number of pieces, dimensions and weight of each package. Identify the origin, destination and any special handling needs before discussing a booking."
+      },
+      {
+        "title": "Choosing storage",
+        "description": "Check the product’s required storage temperature. For sensitive goods, confirm the temperature range, expected storage period and handover arrangements before dispatch."
+      },
+      {
+        "title": "Planning a charter",
+        "description": "Prepare the airports, preferred dates and cargo details. Landing permits, available slots and ground operations need to be coordinated for each flight."
+      }
+    ],
+    "faq": "FAQ",
+    "faqTitle": "Before You Ship.",
+    "questions": [
+      {
+        "title": "What details should I prepare for booking?",
+        "description": "List the cargo type, origin, destination, number of packages, weight and dimensions of each piece, and any special handling needs."
+      },
+      {
+        "title": "Where is Etisal Aero based?",
+        "description": "Our team is based in Kabul, Afghanistan."
+      },
+      {
+        "title": "Which airline does Etisal Aero represent?",
+        "description": "Etisal Aero is Kam Air’s official Cargo Sales Agent in Afghanistan."
+      },
+      {
+        "title": "Can you arrange temperature-controlled storage?",
+        "description": "We coordinate standard and temperature-controlled storage."
+      },
+      {
+        "title": "Do you coordinate cross-border transport?",
+        "description": "Yes. We coordinate domestic and cross-border ground transport for commercial and project cargo."
+      }
+    ],
+    "index": [
+      "Network",
+      "How we work",
+      "Customers",
+      "Cargo guides",
+      "FAQ"
+    ],
+    "controls": {
+      "navigation": "Main navigation",
+      "menu": "Toggle menu",
+      "replay": "Replay introduction",
+      "pause": "Pause motion",
+      "play": "Play motion",
+      "pauseFilm": "Pause video",
+      "playFilm": "Play video",
+      "backClient": "Previous customer",
+      "nextClient": "Next customer",
+      "backGuide": "Previous guide",
+      "nextGuide": "Next guide",
+      "prev": "Previous service",
+      "next": "Next service",
+      "select": "Find a cargo service",
+      "airlineOps": "Airline operations"
+    }
   }
 }
