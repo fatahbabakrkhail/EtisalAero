@@ -153,24 +153,51 @@ export function setupMotion(rtl, labels) {
     heroIn = true,
     raf = 0,
     lastHeader = -1;
+  // Fixed wrapper, collapsing utility row, and two stacked navigation layers.
+  const utility = q(".topline");
+  const page = q("main").parentElement;
+  const marker = document.createComment("header-origin");
+  utility.before(marker);
+  const wrapper = document.createElement("div");
+  wrapper.className = "reference-nav-wrapper";
+  const utilityWrap = document.createElement("div");
+  utilityWrap.className = "reference-utility-wrap";
+  const stack = document.createElement("div");
+  stack.className = "reference-nav-stack";
+  const heroBar = bar.cloneNode(true);
+  heroBar.classList.remove("solid");
+  heroBar.classList.add("nav-outgoing");
+  heroBar.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+  heroBar.inert = true;
+  heroBar.setAttribute("aria-hidden", "true");
+  marker.after(wrapper);
+  wrapper.append(utilityWrap, stack);
+  utilityWrap.append(utility);
+  stack.append(heroBar, bar);
+  const headerState = { progress: 0 };
+  const originalStyles = [bar, utility].map(el => el.getAttribute("style"));
+  const utilityHeight = () => utility.offsetHeight || 42;
+  function paintHeader() {
+    const p = headerState.progress;
+    utilityWrap.style.height = (utilityHeight() * (1-p)) + "px";
+    const mobile = isNarrow.matches;
+    const top = p < .001;
+    heroBar.style.transform = "translateY(" + (-100*p) + "%)";
+    heroBar.style.opacity = String(1-p);
+    heroBar.style.visibility = top || mobile || p >= .999 ? "hidden" : "visible";
+    bar.classList.toggle("solid", !top && (!mobile || p >= .5));
+    bar.style.transform = top || mobile ? "none" : "translateY(" + (-100*(1-p)) + "%)";
+    bar.style.opacity = top || mobile ? "1" : String(p);
+  }
+  const headerTween = gsap.to(headerState, {
+    progress: 1, ease: "none", duration: 1, onUpdate: paintHeader,
+    scrollTrigger: {trigger: page, start: "clamp(top bottom)", end: "clamp(1.5% top)", scrub: .8}
+  });
   function header() {
-    const y = Math.max(0, scrollY),
-      solid = y >= 96;
-    if (lastHeader === y) return;
-    const changed = bar.classList.contains("solid") !== solid,
-      initial = lastHeader < 0;
-    lastHeader = y;
-    bar.classList.toggle("solid", solid);
-    if (changed && !initial && mayMove() && !nav.classList.contains("open")) {
-      bar.getAnimations().forEach((a) => a.cancel());
-      bar.animate(
-        [
-          { transform: "translateY(-100%)", opacity: 0.5 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 440, easing: "cubic-bezier(.22,.68,.25,1)" },
-      );
+    if (!mayMove()) {
+      headerState.progress = scrollY > utilityHeight() ? 1 : 0;
     }
+    paintHeader();
   }
   function renderGallery(progress) {
     const n = strip.children.length - 1,
@@ -480,15 +507,15 @@ export function setupMotion(rtl, labels) {
       enter(".faq-photo", 0, 0, 0, q(".faq-photo"), 96, 0.95);
       gsap.fromTo(
         ".faq-photo img",
-        { yPercent: -5.6 },
+        { yPercent: -7 },
         {
-          yPercent: 5.6,
+          yPercent: 7,
           ease: "none",
           scrollTrigger: {
             trigger: ".faq-photo",
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.42,
+            scrub: 1.5,
           },
         },
       );
@@ -612,6 +639,13 @@ export function setupMotion(rtl, labels) {
   sync();
   return () => {
     controller.abort();
+    headerTween.scrollTrigger?.kill();
+    headerTween.kill();
+    marker.after(utility, bar);
+    wrapper.remove();
+    marker.remove();
+    bar.inert = false;
+    [bar, utility].forEach((el,i) => originalStyles[i] === null ? el.removeAttribute('style') : el.setAttribute('style', originalStyles[i]));
     active.disconnect();
     terminateMotion();
     cancelAnimationFrame(raf);

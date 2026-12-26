@@ -112,7 +112,6 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
           </span>
         </h2>
         <p>{t.introCopy}</p>
-        <a className="network-action" href="#services">{t.services}</a>
         </div>
       </div>
       <div className="map reveal">
@@ -207,13 +206,13 @@ export async function Landing() {
         </defs>
       </svg>
       <div className="topline">
-        {["operations", "services"].map((key, i) => (
-          <a key={key} href={"#" + key}>
+        {[...t.quickLinks.slice(0, 2), rtl ? "لوژستیک زمینی" : "Ground Logistics"].map((label, i) => (
+          <div className="topline-item" key={i}>
             <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d={quickPaths[i]} />
+              <path d={i === 2 ? "M2 5h13v12H2z M15 9h4l3 4v4h-7 M5 17a2 2 0 1 0 4 0 M16 17a2 2 0 1 0 4 0" : quickPaths[i]} />
             </svg>
-            <span>{t.quickLinks[i]}</span>
-          </a>
+            <span>{label}</span>
+          </div>
         ))}
       </div>
       <header className="nav">
@@ -261,13 +260,6 @@ export async function Landing() {
             />
           </div>
           <div className="hero-end">
-            <a href="#intro">
-              <span className="scroll-icon" />
-              <span>{t.explore}</span>
-            </a>
-            <button id="replay" aria-label={a.replay}>
-              ↻
-            </button>
             <button id="pause" aria-label={a.pause}>
               Ⅱ
             </button>
@@ -301,6 +293,10 @@ export async function Landing() {
                   <small>{number(i)}</small>
                   <Photo name={"m" + i} />
                   <Photo name={"m" + i} className="color" />
+                  <div className="service-hover-blur" aria-hidden="true" />
+                  <span className="service-hover-label" aria-hidden="true">
+                    <span>{rtl ? "مشاهده جزئیات" : "VIEW DETAILS"}</span><span className="service-hover-arrow">↗</span>
+                  </span>
                 </div>
                 <div className="card-body">
                   <h3>{title}</h3>
@@ -315,10 +311,10 @@ export async function Landing() {
             </div>
             <div className="slider-actions">
               <button id="prev" className="round" aria-label={a.prev}>
-                {rtl ? "›" : "‹"}
+                {rtl ? "→" : "←"}
               </button>
               <button id="next" className="round" aria-label={a.next}>
-                {rtl ? "‹" : "›"}
+                {rtl ? "←" : "→"}
               </button>
             </div>
           </div>
@@ -327,7 +323,7 @@ export async function Landing() {
           <div className="shell">
             <div className="section-head reveal">
               <div>
-                {badge(t.why)}
+                {badge(rtl ? "چرا ما — افغانستان / شبکه جهانی" : "WHY US — AFGHANISTAN / GLOBAL NETWORK")}
                 <Title text={t.whyTitle} />
               </div>
               <p className="section-copy">{t.whyCopy}</p>
@@ -381,14 +377,16 @@ export async function Landing() {
           </div>
         </section>
         <section className="block soft clients" id="clients">
-          <div className="center reveal">
-            {badge(t.customers)}
-            <Title text={t.customerTitle} />
+          <div className="shell customer-head reveal">
+            <div>
+              {badge(t.customers)}
+              <Title text={t.customerTitle} />
+            </div>
+            <p>{rtl ? "ما از کسب‌وکارها در بخش‌های مختلف با هماهنگی خدمات باربری و لوژستیکی پشتیبانی می‌کنیم." : "We support businesses across industries with coordinated cargo and logistics services."}</p>
           </div>
           <div className="shell">
             <Customers
               entries={t.groups}
-              services={t.services}
               labels={[a.backClient, a.nextClient]}
               rtl={rtl}
             />
@@ -477,28 +475,33 @@ export async function Landing() {
       </main>
       <footer className="footer">
         <div className="footer-top">
-          <div>
-            {logo}
-            <h2>
-              <Words text={t.footerTitle} />
-            </h2>
+          <div className="footer-brand-block">
+            <div className="footer-socials" aria-label={rtl ? "شبکه‌های اجتماعی" : "Social media"} style={{display:"flex",gap:8,marginBottom:26}}>
+              <span role="img" aria-label="Facebook" title="Facebook" style={{width:44,height:44,borderRadius:"50%",background:"#fff",display:"grid",placeItems:"center",flexShrink:0}}><svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true" style={{display:"block"}}><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.414c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.972H15.83c-1.49 0-1.955.931-1.955 1.887v2.261h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></span>
+              <span role="img" aria-label="Instagram" title="Instagram" style={{width:44,height:44,borderRadius:"50%",background:"#fff",display:"grid",placeItems:"center",flexShrink:0}}><svg width="24" height="24" viewBox="0 0 24 24" fill="#E4405F" aria-hidden="true" style={{display:"block"}}><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98C23.986 15.668 24 15.259 24 12s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.98-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></span>
+              <span role="img" aria-label="WhatsApp" title="WhatsApp" style={{width:44,height:44,borderRadius:"50%",background:"#fff",display:"grid",placeItems:"center",flexShrink:0}}><svg width="24" height="24" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true" style={{display:"block"}}><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.372-.025-.521-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479s1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.377l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.256c.002-5.45 4.437-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.877-9.885 9.877M20.465 3.48A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.478-8.42z"/></svg></span>
+            </div>
+            
+            <h2>{rtl ? <Words text={t.footerTitle} /> : <>Your partner in aviation,<span>cargo, and logistics.</span></>}</h2>
+            <p>{rtl ? "شهر نو، چهارراهی انصاری، سرک اول، عقب هوتل مرکزی، خانه ۴۲، کابل، افغانستان" : "Shahr-e-Naw, Ansari Square, 1st Street, behind Central Hotel, House No. 42, Kabul, Afghanistan"}</p>
           </div>
           <nav className="footer-links" aria-label={Footer.navigation}>
+            <div className="footer-label">{rtl ? "بیشتر بدانید" : "Explore"}</div>
             {navigation}
           </nav>
+          <div className="footer-contact-block">
+            <div className="footer-label">{rtl ? "تماس با ما" : "Get in touch"}</div>
+            {["+93 786 122 221","+93 777 790 098","+93 781 555 055"].map(phone => <a key={phone} href={"tel:"+phone.replaceAll(" ","")} dir="ltr">{phone}</a>)}
+            {["sales@etisalaero.com","ops@etisalaero.com"].map(email => <a key={email} href={"mailto:"+email}>{email}</a>)}
+          </div>
         </div>
-        <div className="foot-index">
-          {["intro", "process", "clients", "faq"].map(
-            (key, i) => (
-              <a key={key} href={"#" + key}>
-                {t.index[i === 3 ? 4 : i]}
-              </a>
-            ),
-          )}
+        <div className="foot-index footer-middle">
+          <div className="footer-watermark" aria-hidden="true">Etisal Aero</div><div className="footer-tagline">{rtl ? "هوانوردی، کارگو و لوژستیک" : "AVIATION, CARGO, AND LOGISTICS"}<span>{rtl ? "اتصال افغانستان به جهان" : "CONNECTING AFGHANISTAN TO THE WORLD."}</span></div><a className="footer-back-top" href="#home" aria-label={t.back}><svg className="footer-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+          
         </div>
         <div className="foot-end">
           <span>{t.copyright}</span>
-          <a href="#home">{t.back}</a>
+          <span>{rtl ? "توسعه‌دهنده:" : "Developed by"} <b>Abdul Fatah Babakrkhail</b></span>
         </div>
       </footer>
       <LandingEffects labels={a} rtl={rtl} />

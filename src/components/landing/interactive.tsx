@@ -109,12 +109,10 @@ export function Picker({
 const customerImages = ["air", "operations", "warehouse"];
 export function Customers({
   entries,
-  services,
   labels,
   rtl,
 }: {
   entries: Entry[];
-  services: string;
   labels: string[];
   rtl: boolean;
 }) {
@@ -143,13 +141,10 @@ export function Customers({
             aria-hidden={index !== i}
           >
             <div className="client-number">
-              {number(i + 1)} / {number(entries.length)}
+              {number(i + 1)}
             </div>
-            <h3>{entry.title}</h3>
-            <p>{entry.description}</p>
-            <a href="#services" className="btn">
-              {services}
-            </a>
+            <div className="customer-portrait"><Image unoptimized src={"/landing/" + customerImages[i] + ".webp"} alt="" width={800} height={800} /><h3>{entry.title}</h3><p className="customer-portrait-copy">{(rtl ? ["پیوند محصولات افغانستان با بازارهای جهانی.", "پشتیبانی از عملیات باربری شرکت‌های هوایی.", "هماهنگی لوژستیک برای پروژه‌های تجارتی و بشردوستانه."] : ["Connecting Afghan products to international markets.", "Supporting airline cargo operations.", "Coordinating logistics for commercial and humanitarian projects."])[i]}</p></div>
+            <div className="customer-description"><span className="customer-description-label">{(rtl ? ["تجارت بین‌المللی", "همکاری‌های هوانوردی", "لوژستیک پروژه‌ها"] : ["International Trade", "Aviation Partnerships", "Project Logistics"])[i]}</span><p>{entry.description}</p></div>
           </div>
         ))}
       </div>
@@ -164,7 +159,7 @@ export function Customers({
               )
             }
           >
-            {i ? "›" : "‹"}
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={i ? "M5 12H19 M13 6L19 12L13 18" : "M19 12H5 M11 6L5 12L11 18"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         ))}
       </div>
