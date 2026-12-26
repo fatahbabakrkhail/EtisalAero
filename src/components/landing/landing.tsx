@@ -476,10 +476,14 @@ export async function Landing() {
       <footer className="footer">
         <div className="footer-top">
           <div className="footer-brand-block">
-            {logo}
-            <h2><Words text={t.footerTitle} /></h2>
+            
+            <h2>{rtl ? <Words text={t.footerTitle} /> : <>Your partner in aviation,<span>cargo, and logistics.</span></>}</h2>
             <p>{rtl ? "شهر نو، چهارراهی انصاری، سرک اول، عقب هوتل مرکزی، خانه ۴۲، کابل، افغانستان" : "Shahr-e-Naw, Ansari Square, 1st Street, behind Central Hotel, House No. 42, Kabul, Afghanistan"}</p>
           </div>
+          <nav className="footer-links" aria-label={Footer.navigation}>
+            <div className="footer-label">{rtl ? "بیشتر بدانید" : "Explore"}</div>
+            {navigation}
+          </nav>
           <div className="footer-contact-block">
             <div className="footer-label">{rtl ? "تماس با ما" : "Get in touch"}</div>
             {["+93 786 122 221","+93 777 790 098","+93 781 555 055"].map(phone => <a key={phone} href={"tel:"+phone.replaceAll(" ","")} dir="ltr">{phone}</a>)}
@@ -487,11 +491,8 @@ export async function Landing() {
           </div>
         </div>
         <div className="foot-index footer-middle">
-          <a className="footer-back-top" href="#home"><span className="footer-arrow" aria-hidden="true"><span>↑</span><span>↑</span></span>{t.back}</a>
-          <nav className="footer-links" aria-label={Footer.navigation}>
-            <div className="footer-label">{rtl ? "بیشتر بدانید" : "Explore"}</div>
-            {navigation}
-          </nav>
+          <div className="footer-watermark" aria-hidden="true">Etisal Aero</div><div className="footer-tagline">{rtl ? "هوانوردی، کارگو و لوژستیک" : "AVIATION, CARGO, AND LOGISTICS"}<span>{rtl ? "اتصال افغانستان به جهان" : "CONNECTING AFGHANISTAN TO THE WORLD."}</span></div><a className="footer-back-top" href="#home" aria-label={t.back}><span className="footer-arrow" aria-hidden="true"><span>↑</span><span>↑</span></span></a>
+          
         </div>
         <div className="foot-end">
           <span>{t.copyright}</span>
