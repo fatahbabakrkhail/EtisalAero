@@ -3786,5 +3786,5 @@ details[open] summary:after {
 /* Original logo artwork with background-to-alpha conversion. */
 .strip .experience-brand { background: transparent; border: 0; box-shadow: none; }
 .strip .experience-brand img { background: transparent; filter: grayscale(1); }
-.strip .experience-brand img[alt="flydubai"] { filter: url(#flydubai-knockout); }
+.strip .experience-brand img[alt="flydubai"] { filter: url(#flydubai-knockout); transform: scale(2.1); transform-origin: center; }
 .strip .experience-brand img[alt="dnata"] { filter: url(#dnata-knockout); }
