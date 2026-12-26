@@ -3964,3 +3964,20 @@ details[open] summary:after {
   #process #sequence img { height: 320px; }
   #process #sequence .step { padding: 16px 0; }
 }
+
+/* Customer carousel: reference foreground photo and editorial text composition. */
+#clients .spot { height: 762px; padding: 32px; border-radius: 4px; }
+#clients .spot:before { background: #0006; }
+#clients .customer-cards { width: 100%; align-self: stretch; align-items: stretch; }
+#clients .clientBox { position: relative; display: grid; grid-template-columns: minmax(0,518px) minmax(0,1fr); align-items: end; gap: clamp(24px,5vw,80px); padding: 40px 0 0; background: transparent; color: white; }
+#clients .client-number { position: absolute; top: 0; inset-inline-start: 0; color: white; }
+#clients .customer-portrait { background: var(--surface); color: var(--ink); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; min-height: 586px; }
+#clients .customer-portrait img { width: 100%; height: 480px; object-fit: cover; border-radius: 2px; }
+#clients .customer-portrait h3 { font-size: 24px; margin: 12px 0; }
+#clients .customer-description { padding-bottom: 84px; }
+#clients .customer-description p { font-size: clamp(24px,3vw,48px); line-height: 1.15; color: white; }
+#clients .arrows { position: absolute; inset-inline-end: 32px; bottom: 32px; }
+#clients .arrows button { width: 56px; height: 56px; display: grid; place-items: center; background: #f0f0f0; color: #20252a; border: 0; transition: background .5s,color .5s; }
+#clients .arrows button:hover { background: var(--blue); color: white; }
+@media (max-width: 991px) { #clients .spot { height: 650px; } #clients .customer-portrait { min-height: 384px; } #clients .customer-portrait img { height: 320px; } }
+@media (max-width: 767px) { #clients .spot { height: auto; min-height: 620px; padding: 20px 16px 84px; } #clients .clientBox { grid-template-columns: 1fr; gap: 20px; } #clients .customer-portrait { min-height: 0; } #clients .customer-portrait img { height: 192px; } #clients .customer-description { padding-bottom: 0; } #clients .arrows { bottom: 16px; inset-inline-end: 16px; } #clients .arrows button { width: 48px; height: 48px; } }
