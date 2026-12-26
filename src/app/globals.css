@@ -3928,3 +3928,15 @@ details[open] summary:after {
   #services .card:hover .card-media small:before { background: #fff; }
   #services .card:hover .card-media img.color { opacity: 1; }
 }
+
+/* Why Us: editorial heading and reference desktop sticky geometry. */
+#why .section-head { align-items: end; }
+#why .section-head > div { max-width: 512px; }
+#why .section-head > .section-copy { max-width: 563.2px; }
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  #why .section-head { grid-template-columns: minmax(0,512px) minmax(0,563.2px); justify-content: space-between; gap: 48px; }
+  #story { height: 250svh; }
+  #story .pin { top: 16px; grid-template-columns: minmax(0,1fr) minmax(0,587px) minmax(0,524px); gap: clamp(20px,3vw,64px); }
+  #story .frames { width: 100%; }
+}
+@media (max-width: 820px) { #why .section-head { grid-template-columns: 1fr; gap: 20px; } }
