@@ -264,9 +264,6 @@ export async function Landing() {
               <span className="scroll-icon" />
               <span>{t.explore}</span>
             </a>
-            <button id="replay" aria-label={a.replay}>
-              ↻
-            </button>
             <button id="pause" aria-label={a.pause}>
               Ⅱ
             </button>
