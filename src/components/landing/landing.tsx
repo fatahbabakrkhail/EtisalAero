@@ -218,7 +218,7 @@ export async function Landing() {
     ["dnata", "Dnata_2Colour.jpg"],
   ].map(([brand, file]) => (
     <span key={brand} className="experience-brand">
-      <Image unoptimized src={"https://commons.wikimedia.org/wiki/Special:FilePath/" + file}
+      <Image unoptimized src={brand === "flydubai" ? "https://logo-index.com/wp-content/uploads/2026/05/flydubai.svg" : "https://commons.wikimedia.org/wiki/Special:FilePath/" + file}
         alt={brand} width={180} height={72}
         style={{ width: "clamp(110px, 13vw, 180px)", height: "64px", objectFit: "contain" }}
       />
@@ -228,13 +228,7 @@ export async function Landing() {
     <>
       <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
         <defs>
-          <filter id="flydubai-knockout" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  .5 .5 -1 0 0" result="warm"/>
-            <feComponentTransfer in="warm" result="warmInk"><feFuncA type="linear" slope="8" intercept="0"/></feComponentTransfer>
-            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  .2126 .7152 .0722 0 0" result="light"/>
-            <feComponentTransfer in="light" result="lightInk"><feFuncA type="linear" slope="8" intercept="-4"/></feComponentTransfer>
-            <feComposite in="warmInk" in2="lightInk" operator="over"/>
-          </filter>
+          <filter id="flydubai-knockout" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  0 0 0 1 0"/></filter>
           <filter id="dnata-knockout" colorInterpolationFilters="sRGB">
 <feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  -.2126 -.7152 -.0722 1 0"/>
 <feComponentTransfer><feFuncA type="linear" slope="3" intercept="-.12"/></feComponentTransfer>
