@@ -162,10 +162,12 @@ export function setupMotion(rtl, labels) {
   heroBar.inert = true;
   heroBar.removeAttribute("id");
   heroBar.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  // Only the menu is duplicated visually, never the logo or controls.
+  [...heroBar.children].forEach((el) => { if (!el.matches(".navlinks")) el.remove(); });
   Object.assign(heroBar.style, {
     position: "fixed", top: "0", left: "0", right: "0",
     width: "100%", margin: "0", pointerEvents: "none",
-    zIndex: "19", visibility: "hidden", transition: "none"
+    zIndex: "19", visibility: "hidden", transition: "none", display: "none"
   });
   bar.after(heroBar);
   const headerState = { progress: 0 };
@@ -173,6 +175,7 @@ export function setupMotion(rtl, labels) {
     const p = headerState.progress;
     const height = bar.offsetHeight;
     const moving = p > 0.001 && p < 0.999;
+    heroBar.style.display = moving ? "" : "none";
     heroBar.style.visibility = moving ? "visible" : "hidden";
     heroBar.style.opacity = String(1 - p);
     heroBar.style.transform = "translate3d(0," + (-height * p) + "px,0)";
@@ -187,16 +190,18 @@ export function setupMotion(rtl, labels) {
     const initial = lastHeader < 0;
     lastHeader = y;
     const utilityHeight = q(".topline")?.offsetHeight || 42;
-    const target = clamp((y - utilityHeight) / 96);
+    const target = y >= utilityHeight + 24 ? 1 : 0;
     const immediate = initial || !mayMove() || isNarrow.matches ||
       nav.classList.contains("open") || bar.contains(document.activeElement);
+    if (!immediate && headerState.target === target) return;
+    headerState.target = target;
     gsap.killTweensOf(headerState);
     if (immediate) {
       headerState.progress = target >= 0.5 ? 1 : 0;
       paintHeader();
     } else {
       gsap.to(headerState, {
-        progress: target, duration: 0.8, ease: "none",
+        progress: target, duration: 0.35, ease: "power2.out",
         overwrite: true, onUpdate: paintHeader
       });
     }
