@@ -2760,21 +2760,6 @@ html[dir="rtl"]
   .mapnote b {
     font-size: 12px;
   }
-  .mapnote:nth-of-type(2) {
-    left: 24% !important;
-    top: 37% !important;
-  }
-  .mapnote:nth-of-type(4) {
-    left: 79% !important;
-    top: 76% !important;
-  }
-  .mapnote.hq {
-    top: 40% !important;
-    left: 61% !important;
-  }
-  .mapnote:nth-of-type(3) {
-    top: 83% !important;
-  }
   .mapkey {
     margin-top: 0;
     font-size: 12px;
@@ -3827,4 +3812,11 @@ details[open] summary:after {
   height: auto;
   object-fit: contain;
   filter: hue-rotate(175deg);
+}
+
+/* Every card points to its native artwork anchor, including on mobile. */
+#intro .mapnote { transform: translate(-50%, calc(-100% - 7px)); }
+@media (max-width: 600px) {
+  #intro .mapnote { white-space: normal; width: max-content; max-width: 24%; padding: 4px 5px; font-size: 8px; }
+  #intro .mapnote b { font-size: 10px; }
 }
