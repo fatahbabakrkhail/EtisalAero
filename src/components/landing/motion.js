@@ -153,23 +153,52 @@ export function setupMotion(rtl, labels) {
     heroIn = true,
     raf = 0,
     lastHeader = -1;
+  // The outgoing hero navigation is a visual-only layer. The real header
+  // retains all controls, IDs, focus handling and mobile menu state.
+  const heroBar = bar.cloneNode(true);
+  heroBar.classList.remove("solid");
+  heroBar.classList.add("nav-outgoing");
+  heroBar.setAttribute("aria-hidden", "true");
+  heroBar.inert = true;
+  heroBar.removeAttribute("id");
+  heroBar.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  Object.assign(heroBar.style, {
+    position: "fixed", top: "0", left: "0", right: "0",
+    width: "100%", margin: "0", pointerEvents: "none",
+    zIndex: "19", visibility: "hidden", transition: "none"
+  });
+  bar.after(heroBar);
+  const headerState = { progress: 0 };
+  function paintHeader() {
+    const p = headerState.progress;
+    const height = bar.offsetHeight;
+    const moving = p > 0.001 && p < 0.999;
+    heroBar.style.visibility = moving ? "visible" : "hidden";
+    heroBar.style.opacity = String(1 - p);
+    heroBar.style.transform = "translate3d(0," + (-height * p) + "px,0)";
+    bar.classList.toggle("solid", p > 0.001);
+    bar.style.transition = "none";
+    bar.style.opacity = moving ? String(p) : "1";
+    bar.style.transform = moving ? "translate3d(0," + (-height * (1 - p)) + "px,0)" : "";
+  }
   function header() {
-    const y = Math.max(0, scrollY),
-      solid = y >= 96;
+    const y = Math.max(0, scrollY);
     if (lastHeader === y) return;
-    const changed = bar.classList.contains("solid") !== solid,
-      initial = lastHeader < 0;
+    const initial = lastHeader < 0;
     lastHeader = y;
-    bar.classList.toggle("solid", solid);
-    if (changed && !initial && mayMove() && !nav.classList.contains("open")) {
-      bar.getAnimations().forEach((a) => a.cancel());
-      bar.animate(
-        [
-          { transform: "translateY(-100%)", opacity: 0.5 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 440, easing: "cubic-bezier(.22,.68,.25,1)" },
-      );
+    const utilityHeight = q(".topline")?.offsetHeight || 42;
+    const target = clamp((y - utilityHeight) / 96);
+    const immediate = initial || !mayMove() || isNarrow.matches ||
+      nav.classList.contains("open") || bar.contains(document.activeElement);
+    gsap.killTweensOf(headerState);
+    if (immediate) {
+      headerState.progress = target >= 0.5 ? 1 : 0;
+      paintHeader();
+    } else {
+      gsap.to(headerState, {
+        progress: target, duration: 0.8, ease: "none",
+        overwrite: true, onUpdate: paintHeader
+      });
     }
   }
   function renderGallery(progress) {
@@ -612,6 +641,11 @@ export function setupMotion(rtl, labels) {
   sync();
   return () => {
     controller.abort();
+    gsap.killTweensOf(headerState);
+    heroBar.remove();
+    bar.style.removeProperty('opacity');
+    bar.style.removeProperty('transform');
+    bar.style.removeProperty('transition');
     active.disconnect();
     terminateMotion();
     cancelAnimationFrame(raf);
