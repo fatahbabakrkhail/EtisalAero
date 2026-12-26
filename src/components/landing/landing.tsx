@@ -22,6 +22,8 @@ const notes = [
   ["11.9%", "49.6%"],
   ["48%", "61%"],
   ["81%", "55.5%"],
+  ["13%", "18.5%"],
+  ["62.7%", "24%"],
 ];
 
 function Photo({ name, className }: { name: string; className?: string }) {
@@ -118,9 +120,12 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
       </div>
       <div className="map reveal">
         <img className="network-globe" src="/landing/world.webp" alt="" width={1659} height={926} />
-        {t.mapLabels.map(({ label, value }, i) => (
+        {[...t.mapLabels,
+          { label: t.serviceLabel, value: t.serviceList[1].title },
+          { label: t.serviceLabel, value: t.mapLegend[1] },
+        ].map(({ label, value }, i) => (
           <div
-            key={label}
+            key={value}
             className={i === 0 ? "mapnote hq" : "mapnote"}
             style={{ left: notes[i][0], top: notes[i][1] }}
           >
