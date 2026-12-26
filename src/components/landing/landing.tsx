@@ -475,28 +475,27 @@ export async function Landing() {
       </main>
       <footer className="footer">
         <div className="footer-top">
-          <div>
+          <div className="footer-brand-block">
             {logo}
-            <h2>
-              <Words text={t.footerTitle} />
-            </h2>
+            <h2><Words text={t.footerTitle} /></h2>
+            <p>{rtl ? "شهر نو، چهارراهی انصاری، سرک اول، عقب هوتل مرکزی، خانه ۴۲، کابل، افغانستان" : "Shahr-e-Naw, Ansari Square, 1st Street, behind Central Hotel, House No. 42, Kabul, Afghanistan"}</p>
           </div>
+          <div className="footer-contact-block">
+            <div className="footer-label">{rtl ? "تماس با ما" : "Get in touch"}</div>
+            {["+93 786 122 221","+93 777 790 098","+93 781 555 055"].map(phone => <a key={phone} href={"tel:"+phone.replaceAll(" ","")} dir="ltr">{phone}</a>)}
+            {["sales@etisalaero.com","ops@etisalaero.com"].map(email => <a key={email} href={"mailto:"+email}>{email}</a>)}
+          </div>
+        </div>
+        <div className="foot-index footer-middle">
+          <a className="footer-back-top" href="#home"><span className="footer-arrow" aria-hidden="true"><span>↑</span><span>↑</span></span>{t.back}</a>
           <nav className="footer-links" aria-label={Footer.navigation}>
+            <div className="footer-label">{rtl ? "بیشتر بدانید" : "Explore"}</div>
             {navigation}
           </nav>
         </div>
-        <div className="foot-index">
-          {["intro", "process", "clients", "faq"].map(
-            (key, i) => (
-              <a key={key} href={"#" + key}>
-                {t.index[i === 3 ? 4 : i]}
-              </a>
-            ),
-          )}
-        </div>
         <div className="foot-end">
           <span>{t.copyright}</span>
-          <a href="#home">{t.back}</a>
+          <span>{rtl ? "توسعه‌دهنده:" : "Developed by"} <b>Abdul Fatah Babakrkhail</b></span>
         </div>
       </footer>
       <LandingEffects labels={a} rtl={rtl} />
