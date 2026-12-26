@@ -4037,3 +4037,7 @@ details[open] summary:after {
 /* Keep the remaining hero playback control at its original right edge. */
 .hero-end { justify-content: flex-end; }
 .hero-end #pause { margin-left: auto; margin-right: 0; }
+
+/* Preserve brand contrast over every hero video frame. */
+.nav:not(.solid) .logo { opacity: 1; visibility: visible; mix-blend-mode: normal; }
+.nav:not(.solid) .logo img { background: #fff; padding: 5px; border-radius: 4px; opacity: 1; filter: none; mix-blend-mode: normal; }
