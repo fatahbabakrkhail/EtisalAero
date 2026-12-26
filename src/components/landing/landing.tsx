@@ -250,10 +250,7 @@ export async function Landing() {
         <nav className="navlinks" id="navlinks" aria-label={a.navigation}>
           {navigation}
         </nav>
-        <Controls
-          rtl={rtl}
-          menu={a.menu}
-        />
+        <Controls menu={a.menu} />
       </header>
       <main>
         <section className="hero" id="home">
