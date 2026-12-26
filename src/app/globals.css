@@ -3766,7 +3766,7 @@ details[open] summary:after {
   flex: 0 0 auto;
   justify-content: space-around;
   align-items: center;
-  animation: flow-experience 36s linear infinite;
+  animation: flow-experience 20s linear infinite;
 }
 .strip .ticker span {
   font-size: clamp(22px, 2.5vw, 38px);
@@ -3777,7 +3777,6 @@ details[open] summary:after {
 @keyframes flow-experience {
   to { transform: translateX(-100%); }
 }
-.strip .ticker:hover > div { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .strip .ticker { mask-image: none; overflow-x: auto; }
   .strip .ticker > div { animation: none; }
@@ -3786,5 +3785,23 @@ details[open] summary:after {
 
 /* Keep experience logos unboxed while retaining the section surface. */
 .strip .experience-brand { background: transparent; border: 0; box-shadow: none; }
-.strip .experience-brand img { background: transparent; transition: filter 250ms ease; }
-.strip .experience-brand:hover img { filter: grayscale(0) !important; }
+.strip .ticker .experience-brand { opacity: 1; }
+.strip .experience-brand img {
+  background: transparent;
+  filter: grayscale(1) !important;
+  mix-blend-mode: multiply;
+}
+.strip .experience-brand img[alt="flydubai"] {
+  filter: grayscale(1) invert(1) contrast(2.5) !important;
+}
+.strip .experience-brand img[alt="dnata"] {
+  filter: grayscale(1) contrast(1.35) !important;
+}
+.dark .strip .experience-brand img {
+  filter: grayscale(1) invert(1) !important;
+  mix-blend-mode: screen !important;
+}
+.dark .strip .experience-brand img[alt="flydubai"] {
+  filter: grayscale(1) contrast(2.5) !important;
+}
+.strip .ticker:hover > div { animation-play-state: running; }
