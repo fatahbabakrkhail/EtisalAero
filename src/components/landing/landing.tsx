@@ -211,9 +211,23 @@ export async function Landing() {
       {t[key]}
     </a>
   ));
-  const brands = ["Emirates", "Emirates SkyCargo", "flydubai", "dnata"].map(
-    (brand) => <span key={brand}>{brand}</span>,
-  );
+  const brands = [
+    ["Emirates", "Emirates_Logo.svg"],
+    ["Emirates SkyCargo", "Emirates_SkyCargo_Logo.svg"],
+    ["flydubai", "Fly_Dubai_logo_2010_05.svg"],
+    ["dnata", "Dnata_2Colour.jpg"],
+  ].map(([brand, file]) => (
+    <span key={brand} className="experience-brand">
+      <Image
+        unoptimized
+        src={"https://commons.wikimedia.org/wiki/Special:FilePath/" + file}
+        alt={brand}
+        width={180}
+        height={72}
+        style={{ width: "clamp(110px, 13vw, 180px)", height: "64px", objectFit: "contain", filter: "grayscale(1)", mixBlendMode: "multiply" }}
+      />
+    </span>
+  ));
   return (
     <>
       <div className="topline">
