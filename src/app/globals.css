@@ -3865,3 +3865,25 @@ details[open] summary:after {
 @media (max-width: 991px) { #services .card { flex-basis: min(448px, 90%); } #services .card-media { height: 366px; } #services .card-media img, #services .card:hover .card-media img { height: 286px; } }
 @media (max-width: 767px) { #services .card { flex-basis: min(400px, 90%); } #services .card-media { height: 334px; } #services .card-media img, #services .card:hover .card-media img { width: min(288px,100%); height: 254px; } }
 @media (max-width: 479px) { #services .cards { margin-top: 40px; gap: 20px; } #services .card { flex-basis: 100%; padding: 16px; gap: 16px; } #services .card-media { height: 240px; padding: 24px; } #services .card-media img, #services .card:hover .card-media img { width: min(224px,100%); height: 192px; } #services .card h3 { font-size: 28px; } #services .slider-bar { margin-top: 40px; } #services .slider-actions .round { width: 48px; height: 48px; } }
+
+/* Service hover: simultaneous reference-style color, artwork, blur and scale. */
+#services .card { transition: background-color .5s ease, border-color .5s ease; }
+#services .card-media img.color { opacity: 1; z-index: 1; }
+#services .card-media img:not(.color) { z-index: 2; opacity: 1; }
+#services .card-media small { z-index: 5; transition: color .5s ease; }
+#services .card-media small:before { transition: background-color .5s ease; }
+#services .card h3, #services .card p { transition: color .5s ease; }
+.service-hover-blur { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: opacity .5s ease; }
+.service-hover-label { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); display: flex; align-items: stretch; gap: 4px; color: white; white-space: nowrap; pointer-events: none; transition: transform .5s ease; }
+.service-hover-label > span { background: #10151b; padding: 14px 18px; border-radius: 4px; font-size: 15px; }
+.service-hover-label > .service-hover-arrow { padding-inline: 15px; }
+@media (hover: hover) {
+  #services .card:hover { background: var(--blue); border-color: var(--blue); }
+  #services .card:hover :is(h3,p,small) { color: #fff; }
+  #services .card:hover .card-media small:before { background: #fff; }
+  #services .card:hover .card-media img:not(.color) { opacity: 0; }
+  #services .card:hover .service-hover-blur { opacity: 1; }
+  #services .card:hover .service-hover-label { transform: translate(-50%, -50%) scale(1); }
+}
+@media (hover: none) { #services .card-media img:not(.color) { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #services .card, #services .card * { transition: none !important; } }
