@@ -4058,3 +4058,9 @@ details[open] summary:after {
   .nav.solid .navlinks { background: transparent; }
 }
 @media (max-width: 767px) { .topline { min-height: 36px; } .topline a { padding-inline: 12px; font-size: 11px; } }
+
+/* Share the utility strip height with the full-viewport hero. */
+:root { --utility-height: 42px; }
+.topline { min-height: var(--utility-height); }
+@media (min-width: 992px) { .hero { min-height: max(730px, calc(100svh - var(--utility-height))); } }
+@media (max-width: 767px) { :root { --utility-height: 36px; } }
