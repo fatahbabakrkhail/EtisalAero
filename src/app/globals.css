@@ -4113,3 +4113,18 @@ details[open] summary:after {
 .footer .foot-end { padding-top:20px; border-color:#ffffff29; }
 @media(max-width:820px){ .footer .footer-top,.footer .foot-index { flex-direction:column; align-items:flex-start; gap:28px; } .footer .footer-links { grid-template-columns:repeat(2,minmax(0,1fr)); } .footer .foot-index { flex-direction:column-reverse; } }
 @media(prefers-reduced-motion:reduce){.footer-arrow span{transition:none;}}
+
+/* Footer visual target: three upper columns and oversized lower wordmark. */
+.footer { background:linear-gradient(115deg,#194879,#163b64); gap:0; padding-top:79px; }
+.footer .footer-top { display:grid; grid-template-columns:minmax(0,3.4fr) minmax(0,.9fr) minmax(0,1fr); align-items:start; gap:48px; padding-bottom:34px; }
+.footer .footer-links { display:flex; flex-direction:column; width:auto; gap:10px; font-size:14px; }
+.footer .footer-contact-block { min-width:0; font-size:14px; gap:10px; }
+.footer .footer-label { font-weight:700; letter-spacing:0; margin-bottom:8px; }
+.footer .footer-brand-block h2 { font-size:clamp(32px,3.65vw,70px); font-weight:700; line-height:1.06; letter-spacing:-.055em; margin:0 0 26px; }
+.footer-brand-block h2 > span { display:block; color:#c3d2e2; }
+.footer .foot-index { position:relative; min-height:220px; align-items:center; overflow:hidden; }
+.footer-watermark { position:absolute; inset-inline-start:0; top:50%; transform:translateY(-50%); font-size:clamp(64px,9vw,164px); font-weight:700; letter-spacing:-.065em; line-height:1; color:#ffffff19; white-space:nowrap; pointer-events:none; }
+.footer-tagline { position:relative; z-index:1; font-size:12px; font-weight:700; letter-spacing:.12em; line-height:1.5; }
+.footer-tagline span { display:block; color:#c3d2e2; }
+.footer .footer-back-top { position:relative; z-index:1; margin-inline-start:auto; }
+@media(max-width:820px){.footer{padding-top:48px}.footer .footer-top{grid-template-columns:1fr 1fr;gap:28px}.footer-brand-block{grid-column:1/-1}.footer .foot-index{flex-direction:row;align-items:center;min-height:150px}.footer-watermark{font-size:clamp(48px,12vw,100px)}.footer-tagline{font-size:10px}}
