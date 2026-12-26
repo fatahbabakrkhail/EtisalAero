@@ -464,28 +464,6 @@ export async function Landing() {
             </div>
           </div>
         </section>
-        <section className="block newsroom" id="guides">
-          <div className="shell reveal">
-            {badge(10, t.guides)}
-            <Title text={t.guidesTitle} />
-            <div className="three guide" id="reader">
-              {t.articles.map((entry, i) => (
-                <article key={entry.title}>
-                  <Photo name={["air", "warehouse", "operations"][i]} />
-                  <Details entry={entry} />
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="arrows">
-            <button id="backGuide" aria-label={a.backGuide}>
-              ‹
-            </button>
-            <button id="nextGuide" aria-label={a.nextGuide}>
-              ›
-            </button>
-          </div>
-        </section>
         <section className="block soft faq" id="faq">
           <div className="shell reveal">
             <div className="feature">
@@ -493,7 +471,7 @@ export async function Landing() {
                 <Photo name="operations" />
               </div>
               <div>
-                {badge(11, t.faq)}
+                {badge(10, t.faq)}
                 <Title text={t.faqTitle} />
                 {t.questions.map((entry) => (
                   <Details key={entry.title} entry={entry} />
@@ -516,10 +494,10 @@ export async function Landing() {
           </nav>
         </div>
         <div className="foot-index">
-          {["intro", "process", "clients", "guides", "faq"].map(
+          {["intro", "process", "clients", "faq"].map(
             (key, i) => (
               <a key={key} href={"#" + key}>
-                {t.index[i]}
+                {t.index[i === 3 ? 4 : i]}
               </a>
             ),
           )}
