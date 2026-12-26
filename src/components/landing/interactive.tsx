@@ -145,7 +145,7 @@ export function Customers({
             <div className="client-number">
               {number(i + 1)}
             </div>
-            <div className="customer-portrait"><Image unoptimized src={"/landing/" + customerImages[i] + ".webp"} alt="" width={800} height={800} /><h3>{entry.title}</h3></div>
+            <div className="customer-portrait"><Image unoptimized src={"/landing/" + customerImages[i] + ".webp"} alt="" width={800} height={800} /><h3>{entry.title}</h3><p className="customer-portrait-copy">{(rtl ? ["پیوند محصولات افغانستان با بازارهای جهانی.", "پشتیبانی از عملیات باربری شرکت‌های هوایی.", "هماهنگی لوژستیک برای پروژه‌های تجارتی و بشردوستانه."] : ["Connecting Afghan products to international markets.", "Supporting airline cargo operations.", "Coordinating logistics for commercial and humanitarian projects."])[i]}</p></div>
             <div className="customer-description"><p>{entry.description}</p><a href="#services" className="btn">{services}</a></div>
           </div>
         ))}
