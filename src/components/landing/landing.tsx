@@ -1,12 +1,10 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import { cookies } from "next/headers";
 import { getLocale, getMessages } from "next-intl/server";
 import type english from "@/i18n/messages/en.json";
 import {
   Controls,
   Picker,
-  Checklist,
   Customers,
   LandingEffects,
 } from "./interactive";
@@ -18,13 +16,14 @@ const links = ["home", "services", "why", "operations", "about"] as const;
 const quickPaths = [
   "M2 10l20-7-7 19-4-8-9-4z M11 14L22 3",
   "M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5M12 12v10M7 5l10 5",
-  "M2 5h13v12H7M3 17H2V5M15 9h4l3 4v4h-2M15 17h1M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
 ];
 const notes = [
-  ["63.4%", "48.24%"],
-  ["18.8%", "42%"],
-  ["39.44%", "70.24%"],
-  ["86%", "61.88%"],
+  ["39.7%", "31%"],
+  ["11.9%", "49.6%"],
+  ["48%", "61%"],
+  ["81%", "55.5%"],
+  ["13%", "18.5%"],
+  ["62.7%", "24%"],
 ];
 
 function Photo({ name, className }: { name: string; className?: string }) {
@@ -96,13 +95,11 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
     : ["Based in", "Kabul. Connected", "to the", "world."];
   return (
     <section className="intro" id="intro">
-      <div className="shell center reveal">
+      <div className="shell network-head reveal">
         <div className="kicker">
-          <span className="index" aria-hidden="true">
-            {rtl ? "بخش / ۲" : "SEC / 02"}
-          </span>
           <span>{t.network}</span>
         </div>
+        <div className="network-copy">
         <h2 className="heading">
           <span>
             <Words text={words[0]} />{" "}
@@ -115,43 +112,17 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
           </span>
         </h2>
         <p>{t.introCopy}</p>
+        <a className="network-action" href="#services">{t.services}</a>
+        </div>
       </div>
       <div className="map reveal">
-        <svg
-          viewBox="0 0 1440 850"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <mask id="world-dots">
-              <image href="/landing/world.svg" width="1440" height="850" />
-            </mask>
-          </defs>
-          <rect
-            width="1440"
-            height="850"
-            fill="currentColor"
-            mask="url(#world-dots)"
-          />
-          <g className="arcs" fill="none" strokeWidth="1.9" stroke="#125ba1">
-            {[
-              "M913 410 Q670 10 271 357",
-              "M913 410 Q1110 185 1280 526",
-              "M913 410 Q710 254 568 597",
-            ].map((d) => (
-              <path key={d} pathLength="1" d={d} />
-            ))}
-          </g>
-          <g fill="#D0232C">
-            <circle cx="913" cy="410" r="8" />
-            <circle cx="271" cy="357" r="6" />
-            <circle cx="568" cy="597" r="6" />
-            <circle cx="1280" cy="526" r="6" />
-          </g>
-        </svg>
-        {t.mapLabels.map(({ label, value }, i) => (
+        <img className="network-globe" src="/landing/world.webp" alt="" width={1659} height={926} />
+        {[...t.mapLabels,
+          { label: t.serviceLabel, value: t.serviceList[1].title },
+          { label: t.serviceLabel, value: t.mapLegend[1] },
+        ].map(({ label, value }, i) => (
           <div
-            key={label}
+            key={value}
             className={i === 0 ? "mapnote hq" : "mapnote"}
             style={{ left: notes[i][0], top: notes[i][1] }}
           >
@@ -172,15 +143,13 @@ function NetworkMap({ t, rtl }: { t: Copy; rtl: boolean }) {
 }
 
 export async function Landing() {
-  const [locale, messages, jar] = await Promise.all([
+  const [locale, messages] = await Promise.all([
     getLocale(),
     getMessages(),
-    cookies(),
   ]);
   const {
     Landing: t,
     AirlineOperations,
-    Home,
     Footer,
   } = messages as typeof english;
   const ops = [
@@ -192,11 +161,8 @@ export async function Landing() {
     a = t.controls;
   const number = (i: number) =>
     (i + 1).toLocaleString(locale, { minimumIntegerDigits: 2 });
-  const badge = (n: number, label: string) => (
+  const badge = (label: string) => (
     <div className="kicker">
-      <span className="index" aria-hidden="true">
-        {rtl ? "بخش / " + n.toLocaleString(locale) : "SEC / " + number(n - 1)}
-      </span>
       <span>{label}</span>
     </div>
   );
@@ -216,13 +182,32 @@ export async function Landing() {
       {t[key]}
     </a>
   ));
-  const brands = ["Emirates", "Emirates SkyCargo", "flydubai", "dnata"].map(
-    (brand) => <span key={brand}>{brand}</span>,
-  );
+  const brands = [
+    ["Emirates", "Emirates_Logo.svg"],
+    ["Emirates SkyCargo", "Emirates_SkyCargo_Logo.svg"],
+    ["flydubai", "Fly_Dubai_logo_2010_05.svg"],
+    ["dnata", "Dnata_2Colour.jpg"],
+  ].map(([brand, file]) => (
+    <span key={brand} className="experience-brand">
+      <Image unoptimized src={brand === "flydubai" ? "https://logo-index.com/wp-content/uploads/2026/05/flydubai.svg" : "https://commons.wikimedia.org/wiki/Special:FilePath/" + file}
+        alt={brand} width={180} height={72}
+        style={{ width: "clamp(110px, 13vw, 180px)", height: "64px", objectFit: "contain" }}
+      />
+    </span>
+  ));
   return (
     <>
+      <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
+        <defs>
+          <filter id="flydubai-knockout" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  0 0 0 1 0"/></filter>
+          <filter id="dnata-knockout" colorInterpolationFilters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .35  0 0 0 0 .35  -.2126 -.7152 -.0722 1 0"/>
+<feComponentTransfer><feFuncA type="linear" slope="3" intercept="-.12"/></feComponentTransfer>
+</filter>
+        </defs>
+      </svg>
       <div className="topline">
-        {["operations", "services", "prepare"].map((key, i) => (
+        {["operations", "services"].map((key, i) => (
           <a key={key} href={"#" + key}>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d={quickPaths[i]} />
@@ -236,12 +221,7 @@ export async function Landing() {
         <nav className="navlinks" id="navlinks" aria-label={a.navigation}>
           {navigation}
         </nav>
-        <Controls
-          initialDark={jar.get("etisal-aero-theme")?.value === "dark"}
-          rtl={rtl}
-          labels={Home}
-          menu={a.menu}
-        />
+        <Controls menu={a.menu} />
       </header>
       <main>
         <section className="hero" id="home">
@@ -305,7 +285,7 @@ export async function Landing() {
         <NetworkMap t={t} rtl={rtl} />
         <section className="services shell" id="services">
           <div className="center reveal">
-            {badge(3, t.serviceLabel)}
+            {badge(t.serviceLabel)}
             <Title text={t.serviceTitle} />
             <p>{t.serviceCopy}</p>
           </div>
@@ -347,7 +327,7 @@ export async function Landing() {
           <div className="shell">
             <div className="section-head reveal">
               <div>
-                {badge(4, t.why)}
+                {badge(t.why)}
                 <Title text={t.whyTitle} />
               </div>
               <p className="section-copy">{t.whyCopy}</p>
@@ -382,7 +362,7 @@ export async function Landing() {
         </section>
         <section className="block process2" id="process">
           <div className="shell">
-            {badge(5, t.process)}
+            {badge(t.process)}
             <Title text={t.processTitle} />
             <div className="rail" id="sequence">
               <div className="pin three">
@@ -400,26 +380,9 @@ export async function Landing() {
             </div>
           </div>
         </section>
-        <section className="block toolscreen" id="prepare">
-          <div className="shell reveal">
-            <div className="feature">
-              <div>
-                {badge(6, t.planner)}
-                <Title text={t.plannerTitle} />
-                <p>{t.plannerCopy}</p>
-              </div>
-              <Checklist
-                title={t.shipment}
-                items={t.checklist}
-                reset={t.reset}
-                rtl={rtl}
-              />
-            </div>
-          </div>
-        </section>
         <section className="block soft clients" id="clients">
           <div className="center reveal">
-            {badge(7, t.customers)}
+            {badge(t.customers)}
             <Title text={t.customerTitle} />
           </div>
           <div className="shell">
@@ -437,7 +400,7 @@ export async function Landing() {
               <Photo name="operations" />
             </div>
             <div>
-              {badge(8, t.operations)}
+              {badge(t.operations)}
               <Title text={t.opsTitle} />
               <p className="section-copy">{t.opsCopy}</p>
               <div id="opslist" className="why-list">
@@ -456,7 +419,7 @@ export async function Landing() {
         <section className="about" id="about">
           <div className="shell about-grid reveal">
             <div>
-              {badge(9, t.about)}
+              {badge(t.about)}
               <Title text={t.aboutTitle} />
               <p>{t.aboutCopy}</p>
               <div className="about-line">{t.partnerFull}</div>
@@ -495,28 +458,6 @@ export async function Landing() {
             </div>
           </div>
         </section>
-        <section className="block newsroom" id="guides">
-          <div className="shell reveal">
-            {badge(10, t.guides)}
-            <Title text={t.guidesTitle} />
-            <div className="three guide" id="reader">
-              {t.articles.map((entry, i) => (
-                <article key={entry.title}>
-                  <Photo name={["air", "warehouse", "operations"][i]} />
-                  <Details entry={entry} />
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="arrows">
-            <button id="backGuide" aria-label={a.backGuide}>
-              ‹
-            </button>
-            <button id="nextGuide" aria-label={a.nextGuide}>
-              ›
-            </button>
-          </div>
-        </section>
         <section className="block soft faq" id="faq">
           <div className="shell reveal">
             <div className="feature">
@@ -524,25 +465,12 @@ export async function Landing() {
                 <Photo name="operations" />
               </div>
               <div>
-                {badge(11, t.faq)}
+                {badge(t.faq)}
                 <Title text={t.faqTitle} />
                 {t.questions.map((entry) => (
                   <Details key={entry.title} entry={entry} />
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-        <section className="block last">
-          <div className="shell reveal">
-            <div className="center">
-              {badge(12, t.nextStep)}
-              <Title text={t.prepare} />
-              <p>
-                <a className="btn" href="#prepare">
-                  <span>{t.open}</span>
-                </a>
-              </p>
             </div>
           </div>
         </section>
@@ -560,10 +488,10 @@ export async function Landing() {
           </nav>
         </div>
         <div className="foot-index">
-          {["intro", "process", "prepare", "clients", "guides", "faq"].map(
+          {["intro", "process", "clients", "faq"].map(
             (key, i) => (
               <a key={key} href={"#" + key}>
-                {t.index[i]}
+                {t.index[i === 3 ? 4 : i]}
               </a>
             ),
           )}

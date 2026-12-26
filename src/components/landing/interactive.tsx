@@ -18,45 +18,9 @@ export function LandingEffects({
   return null;
 }
 
-export function Controls({
-  initialDark,
-  rtl,
-  labels,
-  menu,
-}: {
-  initialDark: boolean;
-  rtl: boolean;
-  labels: typeof english.Home;
-  menu: string;
-}) {
-  const [dark, setDark] = useState(initialDark);
-  function toggle() {
-    const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    document.cookie =
-      "etisal-aero-theme=" + theme + "; Path=/; SameSite=Lax; Max-Age=31536000";
-    setDark(!dark);
-  }
+export function Controls({ menu }: { menu: string }) {
   return (
     <div className="tools">
-      <a
-        className="control"
-        id="lang"
-        href={rtl ? "/" : "/fa"}
-        lang={rtl ? "en" : "fa-AF"}
-        hrefLang={rtl ? "en" : "fa-AF"}
-        aria-label={rtl ? "English" : "دری"}
-      >
-        {rtl ? "EN" : "دری"}
-      </a>
-      <button
-        className="control theme"
-        id="theme"
-        onClick={toggle}
-        aria-label={dark ? labels.toLight : labels.toDark}
-      >
-        {dark ? "☀" : "☾"}
-      </button>
       <button
         className="control menu"
         id="menu"
@@ -139,77 +103,6 @@ export function Picker({
         </a>
       </div>
     </aside>
-  );
-}
-
-export function Checklist({
-  items,
-  title,
-  reset,
-  rtl,
-}: {
-  items: string[];
-  title: string;
-  reset: string;
-  rtl: boolean;
-}) {
-  const [checked, setChecked] = useState<boolean[]>([]);
-  useLayoutEffect(() => {
-    let saved = "";
-    try {
-      saved = localStorage.getItem("ea-list") ?? "";
-    } catch {
-      return;
-    }
-    if (!saved) return;
-    const frame = requestAnimationFrame(() =>
-      setChecked(items.map((_, i) => saved[i] === "1")),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, [items]);
-  function update(next: boolean[]) {
-    setChecked(next);
-    try {
-      localStorage.setItem("ea-list", next.map(Number).join(""));
-    } catch {
-      /* Private browsing may disallow storage. */
-    }
-  }
-  const n = checked.filter(Boolean).length;
-  return (
-    <div className="terminal">
-      <div className="board">
-        <div className="bar">
-          ● ● ●　<span>{title}</span>
-        </div>
-        <div className="micro" id="count" aria-live="polite">
-          {rtl
-            ? n.toLocaleString("fa") +
-              " از " +
-              items.length.toLocaleString("fa") +
-              " مورد آماده است"
-            : n + " of " + items.length + " items ready"}
-        </div>
-        <progress aria-labelledby="count" max={items.length} value={n} />
-        {items.map((item, i) => (
-          <label key={item}>
-            <input
-              type="checkbox"
-              checked={!!checked[i]}
-              onChange={() =>
-                update(
-                  items.map((_, j) => (i === j ? !checked[i] : !!checked[j])),
-                )
-              }
-            />
-            <span>{item}</span>
-          </label>
-        ))}
-        <button id="reset" onClick={() => update([])}>
-          <span>{reset}</span>
-        </button>
-      </div>
-    </div>
   );
 }
 
