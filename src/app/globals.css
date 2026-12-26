@@ -3981,3 +3981,11 @@ details[open] summary:after {
 #clients .arrows button:hover { background: var(--blue); color: white; }
 @media (max-width: 991px) { #clients .spot { height: 650px; } #clients .customer-portrait { min-height: 384px; } #clients .customer-portrait img { height: 320px; } }
 @media (max-width: 767px) { #clients .spot { height: auto; min-height: 620px; padding: 20px 16px 84px; } #clients .clientBox { grid-template-columns: 1fr; gap: 20px; } #clients .customer-portrait { min-height: 0; } #clients .customer-portrait img { height: 192px; } #clients .customer-description { padding-bottom: 0; } #clients .arrows { bottom: 16px; inset-inline-end: 16px; } #clients .arrows button { width: 48px; height: 48px; } }
+
+/* Customer section: left editorial heading with right supporting copy. */
+#clients .customer-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px); align-items: end; gap: 40px; text-align: start; }
+#clients .customer-head .heading { margin: 24px 0 0; }
+#clients .customer-head > p { margin: 0; font-size: 15px; line-height: 1.6; max-width: 400px; }
+#clients .spot { margin-top: 64px; }
+@media (min-width: 1200px) { #clients > .shell { width: 100%; max-width: none; padding-inline: 60px; } }
+@media (max-width: 767px) { #clients .customer-head { grid-template-columns: 1fr; gap: 16px; } #clients .spot { margin-top: 32px; } }
