@@ -480,15 +480,15 @@ export function setupMotion(rtl, labels) {
       enter(".faq-photo", 0, 0, 0, q(".faq-photo"), 96, 0.95);
       gsap.fromTo(
         ".faq-photo img",
-        { yPercent: -5.6 },
+        { yPercent: -7 },
         {
-          yPercent: 5.6,
+          yPercent: 7,
           ease: "none",
           scrollTrigger: {
             trigger: ".faq-photo",
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.42,
+            scrub: 1.5,
           },
         },
       );
