@@ -12,12 +12,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [locale, seo] = await Promise.all([
-    getLocale(),
-    getTranslations("SEO"),
-  ]);
-  const canonicalPath = locale === "fa-AF" ? "/fa" : "/";
-  const openGraphLocale = locale === "fa-AF" ? "fa_AF" : "en_US";
+  const seo = await getTranslations("SEO");
+  const canonicalPath = "/";
+  const openGraphLocale = "en_US";
   const title = seo("title");
   const description = seo("description");
   const image = {
@@ -37,11 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: seo("keywords"),
     alternates: {
       canonical: canonicalPath,
-      languages: {
-        en: "/",
-        "fa-AF": "/fa",
-        "x-default": "/",
-      },
     },
     robots: {
       index: true,
@@ -61,7 +53,6 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       locale: openGraphLocale,
-      alternateLocale: locale === "fa-AF" ? ["en_US"] : ["fa_AF"],
       images: [image],
     },
     twitter: {
@@ -83,7 +74,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      dir={locale === "fa-AF" ? "rtl" : "ltr"}
+      dir="ltr"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
