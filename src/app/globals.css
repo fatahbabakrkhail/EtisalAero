@@ -4064,3 +4064,9 @@ details[open] summary:after {
 .topline { min-height: var(--utility-height); }
 @media (min-width: 992px) { .hero { min-height: max(730px, calc(100svh - var(--utility-height))); } }
 @media (max-width: 767px) { :root { --utility-height: 36px; } }
+
+.topline .topline-item { display:flex; align-items:center; gap:10px; padding-inline:32px; font:400 12px/1.5 P,monospace; white-space:nowrap; }
+.topline .topline-item + .topline-item { border-inline-start:1px solid #ffffff38; }
+.topline .topline-item span { display:inline; color:inherit; }
+@media(max-width:767px) { .topline .topline-item { padding-inline:8px; gap:5px; font-size:10px; } .topline .topline-item svg { width:14px; flex-shrink:0; } }
+@media(max-width:380px) { .topline .topline-item { padding-inline:5px; font-size:9px; } }
