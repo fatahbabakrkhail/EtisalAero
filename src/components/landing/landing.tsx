@@ -260,10 +260,6 @@ export async function Landing() {
             />
           </div>
           <div className="hero-end">
-            <a href="#intro">
-              <span className="scroll-icon" />
-              <span>{t.explore}</span>
-            </a>
             <button id="pause" aria-label={a.pause}>
               Ⅱ
             </button>
