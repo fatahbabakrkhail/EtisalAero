@@ -218,22 +218,27 @@ export async function Landing() {
     ["dnata", "Dnata_2Colour.jpg"],
   ].map(([brand, file]) => (
     <span key={brand} className="experience-brand">
-      {brand === "flydubai" || brand === "dnata" ? (
-        <svg role="img" aria-label={brand} viewBox={brand === "flydubai" ? "0 0 182 39" : "0 0 104 40"} style={{ width: brand === "flydubai" ? "clamp(110px, 13vw, 180px)" : "clamp(90px, 9vw, 120px)", height: "64px", color: "var(--muted)" }}>
-          <path fill="currentColor" fillRule="evenodd" d={brand === "flydubai" ? "M151,19L152,20L152,24L150,27L146,28L142,26L142,23L145,20L147,19Z M169,15L156,15L155,16L144,17L140,19L136,23L136,26L140,30L143,31L155,30L157,29L157,19L160,17L162,17L163,18L163,30L168,30L168,17Z M119,12L123,12L125,13L127,16L127,24L122,28L118,27L116,25L116,15Z M65,12L69,12L73,16L73,23L70,27L67,28L64,27L61,24L61,16L62,14Z M175,12L174,13L174,17L176,18L179,17L180,14L178,12Z M162,9L162,12L168,12L168,9Z M84,9L84,27L85,29L89,31L97,31L98,30L105,29L105,9L99,9L99,25L95,28L92,28L89,25L89,9Z M30,10L30,27L33,30L36,31L45,30L47,32L47,37L49,37L49,10L47,9L47,25L46,27L43,29L35,29L32,25L32,10Z M157,12L153,9L148,9L147,8L146,9L137,10L137,14L142,12L149,12L150,13L157,13Z M110,2L110,29L112,30L117,30L118,31L125,31L130,29L132,26L132,23L133,22L133,17L131,11L127,9L118,9L117,10L116,9L116,2Z M78,2L73,2L73,9L72,10L70,9L61,9L57,12L55,20L56,21L56,25L60,30L63,31L70,31L71,30L76,30L78,29Z M8,3L7,4L7,8L6,9L3,9L4,11L7,12L7,30L9,30L9,12L10,11L14,11L14,9L10,9L9,8L9,6L12,3L19,3L21,5L22,8L22,30L24,30L24,2L14,1Z" : "M85,25L89,22L96,22L97,23L97,28L94,30L87,30L85,28Z M52,25L56,22L63,22L64,23L64,27L61,30L54,30L52,28Z M11,16L20,16L21,17L21,24L16,30L11,30L7,26L7,20Z M85,14L84,15L85,16L88,15L94,15L97,19L96,20L92,20L91,21L87,21L85,22L82,26L83,29L86,32L94,32L95,31L100,32L100,18L99,16L94,13Z M52,14L51,15L52,16L55,15L61,15L64,19L63,20L59,20L58,21L54,21L52,22L49,26L50,30L53,32L61,32L62,31L66,32L66,16L61,13Z M28,14L28,32L31,32L31,19L32,17L35,15L40,15L43,18L43,32L45,32L45,16L41,13L36,13L33,15Z M71,7L71,29L73,32L79,32L79,30L75,30L73,27L73,17L74,16L79,16L79,14L75,14L73,11L73,7Z M23,7L21,7L21,12L19,14L9,14L5,18L4,25L8,31L10,32L17,32L22,28L23,25L23,18L20,16L23,13Z"} />
-        </svg>
-      ) : <Image
-        unoptimized
-        src={"https://commons.wikimedia.org/wiki/Special:FilePath/" + file}
-        alt={brand}
-        width={180}
-        height={72}
-        style={{ width: "clamp(110px, 13vw, 180px)", height: "64px", objectFit: "contain", filter: "grayscale(1)", mixBlendMode: "multiply" }}
-      />}
+      <Image unoptimized src={"https://commons.wikimedia.org/wiki/Special:FilePath/" + file}
+        alt={brand} width={180} height={72}
+        style={{ width: "clamp(110px, 13vw, 180px)", height: "64px", objectFit: "contain" }}
+      />
     </span>
   ));
   return (
     <>
+      <svg width="0" height="0" aria-hidden="true" style={{position:"absolute"}}>
+        <defs>
+          <filter id="flydubai-knockout" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 .42  0 0 0 0 .43  0 0 0 0 .44  .2126 .7152 .0722 0 0"/>
+            <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-2.65"/></feComponentTransfer>
+            
+          </filter>
+          <filter id="dnata-knockout" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 .42  0 0 0 0 .43  0 0 0 0 .44  -.2126 -.7152 -.0722 0 1"/>
+            <feComponentTransfer><feFuncA type="linear" slope="2.5" intercept="-.08"/></feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       <div className="topline">
         {["operations", "services"].map((key, i) => (
           <a key={key} href={"#" + key}>
