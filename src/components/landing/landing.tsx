@@ -476,6 +476,11 @@ export async function Landing() {
       <footer className="footer">
         <div className="footer-top">
           <div className="footer-brand-block">
+            <div className="footer-socials" aria-label={rtl ? "شبکه‌های اجتماعی" : "Social media"} style={{display:"flex",gap:8,marginBottom:26}}>
+              <span title="Facebook" role="img" aria-label="Facebook" style={{width:44,height:44,borderRadius:"50%",background:"#fff",display:"grid",placeItems:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="white" d="M13.8 24V14h3.3l.5-3.9h-3.8V7.6c0-1.1.3-1.9 1.9-1.9h2V2.2c-.4-.1-1.6-.2-2.9-.2-3 0-5 1.8-5 5.2v2.9H6.5V14h3.3v10z"/></svg></span>
+              <span title="Instagram" role="img" aria-label="Instagram" style={{width:44,height:44,borderRadius:"50%",background:"#fff",display:"grid",placeItems:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E4405F" strokeWidth="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E4405F" stroke="none"/></svg></span>
+              <span title="WhatsApp" role="img" aria-label="WhatsApp" style={{width:44,height:44,borderRadius:"50%",background:"#fff",display:"grid",placeItems:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#25D366" strokeWidth="1.8" aria-hidden="true"><path d="M3 21l1.5-5A10 10 0 1 1 8 21z"/><path fill="#25D366" stroke="none" d="M8 6c-2 0-3 3-1 6 2 4 6 6 9 5 2-1 2-3 1-3l-3-1-1 2c-2-1-4-3-4-5l1-1-1-3z"/></svg></span>
+            </div>
             
             <h2>{rtl ? <Words text={t.footerTitle} /> : <>Your partner in aviation,<span>cargo, and logistics.</span></>}</h2>
             <p>{rtl ? "شهر نو، چهارراهی انصاری، سرک اول، عقب هوتل مرکزی، خانه ۴۲، کابل، افغانستان" : "Shahr-e-Naw, Ansari Square, 1st Street, behind Central Hotel, House No. 42, Kabul, Afghanistan"}</p>
