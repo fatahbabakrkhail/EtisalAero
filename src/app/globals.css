@@ -870,7 +870,7 @@ section {
 }
 .nav:not(.solid) .logo img,
 .footer img {
-  filter: brightness(0) invert(1);
+  filter: grayscale(1);
   background: transparent;
 }
 .navlinks {
@@ -3870,7 +3870,7 @@ details[open] summary:after {
    Use a light aviation-blue accent to preserve the original dark foreground contrast. */
 #services .card { --service-hover-duration: .5s; --service-hover-ease: cubic-bezier(.645,.045,.355,1); background: transparent; transition: background-color var(--service-hover-duration) var(--service-hover-ease); }
 #services .card-media img.color { opacity: 1; z-index: 1; filter: brightness(0) invert(1); }
-#services .card-media img:not(.color) { z-index: 2; opacity: 1; filter: brightness(0); transition: opacity var(--service-hover-duration) var(--service-hover-ease); }
+#services .card-media img:not(.color) { z-index: 2; opacity: 1; filter: grayscale(1); transition: opacity var(--service-hover-duration) var(--service-hover-ease); }
 #services .card-media small { z-index: 5; transition: color var(--service-hover-duration) var(--service-hover-ease); }
 #services .card-media small:before { transition: background-color var(--service-hover-duration) var(--service-hover-ease); }
 #services .card h3, #services .card p { transition: color var(--service-hover-duration) var(--service-hover-ease); }
@@ -3889,3 +3889,9 @@ details[open] summary:after {
 }
 @media (hover: none) { #services .card-media img:not(.color) { opacity: 1; } #services .card-media img.color { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #services .card, #services .card * { transition: none !important; } }
+
+/* Preserve illustration outlines and tonal shading in both states. */
+#services .card-media img:not(.color) { filter: grayscale(1); }
+#services .card-media img.color { filter: grayscale(1); }
+#services .card-media small:before { background: #aab1b7; }
+#services .card:not(:hover) { background-color: var(--surface); }
