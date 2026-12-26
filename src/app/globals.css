@@ -4033,3 +4033,7 @@ details[open] summary:after {
 #clients .customer-description-label { display: block; font-size: 20px; color: #e0e5eb; margin-bottom: 12px; }
 #clients .customer-description p { margin: 0; font-size: clamp(26px,2.55vw,46px); line-height: 1.16; letter-spacing: -.035em; }
 @media (max-width: 767px) { #clients .customer-description { padding: 0; } #clients .customer-portrait img { height: 192px; aspect-ratio: auto; } #clients .customer-description-label { font-size: 16px; } }
+
+/* Keep the remaining hero playback control at its original right edge. */
+.hero-end { justify-content: flex-end; }
+.hero-end #pause { margin-left: auto; margin-right: 0; }
