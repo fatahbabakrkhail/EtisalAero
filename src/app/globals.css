@@ -3846,3 +3846,22 @@ details[open] summary:after {
   .nav .navlinks.open a:is(:hover,:focus-visible,.active) { color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { .navlinks a:after { transition: none; } }
+
+/* Services: reference card geometry, independent artwork and centered controls. */
+#services .cards { gap: 16px; margin-top: 60px; align-items: stretch; }
+#services .card { flex: 0 0 min(489px, 90%); padding: 24px; gap: 24px; border-radius: 4px; background: var(--surface); }
+#services .card-media { aspect-ratio: auto; height: 398px; padding: 40px; overflow: hidden; }
+#services .card-media small { top: 0; inset-inline-start: 0; }
+#services .card-media img, #services .card:hover .card-media img { inset: 50% auto auto 50%; width: min(320px, 100%); height: 318px; transform: translate(-50%, -50%); object-fit: contain; }
+#services .card-media:before { display: none; }
+#services .card-body { padding: 0; min-height: 0; margin-top: auto; }
+#services .card h3 { font-size: 32px; font-weight: 500; line-height: 1.2; margin-bottom: 8px; }
+#services .card p { font-size: 16px; line-height: 1.5; }
+#services .slider-bar { justify-content: center; margin-top: 72px; }
+#services .slider-track { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#services .slider-actions { display: flex; gap: 8px; }
+#services .slider-actions .round { width: 56px; height: 56px; border-radius: 4px; background: var(--soft); color: var(--ink); border: 0; transition: background .4s, color .4s; }
+#services .slider-actions .round:hover { background: var(--blue); color: white; }
+@media (max-width: 991px) { #services .card { flex-basis: min(448px, 90%); } #services .card-media { height: 366px; } #services .card-media img, #services .card:hover .card-media img { height: 286px; } }
+@media (max-width: 767px) { #services .card { flex-basis: min(400px, 90%); } #services .card-media { height: 334px; } #services .card-media img, #services .card:hover .card-media img { width: min(288px,100%); height: 254px; } }
+@media (max-width: 479px) { #services .cards { margin-top: 40px; gap: 20px; } #services .card { flex-basis: 100%; padding: 16px; gap: 16px; } #services .card-media { height: 240px; padding: 24px; } #services .card-media img, #services .card:hover .card-media img { width: min(224px,100%); height: 192px; } #services .card h3 { font-size: 28px; } #services .slider-bar { margin-top: 40px; } #services .slider-actions .round { width: 48px; height: 48px; } }
