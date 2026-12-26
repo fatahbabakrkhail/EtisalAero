@@ -143,7 +143,7 @@ export function Customers({
             aria-hidden={index !== i}
           >
             <div className="client-number">
-              {number(i + 1)} / {number(entries.length)}
+              {number(i + 1)}
             </div>
             <div className="customer-portrait"><Image unoptimized src={"/landing/" + customerImages[i] + ".webp"} alt="" width={800} height={800} /><h3>{entry.title}</h3></div>
             <div className="customer-description"><p>{entry.description}</p><a href="#services" className="btn">{services}</a></div>
