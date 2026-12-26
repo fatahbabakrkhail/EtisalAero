@@ -496,7 +496,7 @@ export async function Landing() {
           </div>
         </div>
         <div className="foot-index footer-middle">
-          <div className="footer-watermark" aria-hidden="true">Etisal Aero</div><div className="footer-tagline">{rtl ? "هوانوردی، کارگو و لوژستیک" : "AVIATION, CARGO, AND LOGISTICS"}<span>{rtl ? "اتصال افغانستان به جهان" : "CONNECTING AFGHANISTAN TO THE WORLD."}</span></div><a className="footer-back-top" href="#home" aria-label={t.back}><span className="footer-arrow" aria-hidden="true"><span>↑</span><span>↑</span></span></a>
+          <div className="footer-watermark" aria-hidden="true">Etisal Aero</div><div className="footer-tagline">{rtl ? "هوانوردی، کارگو و لوژستیک" : "AVIATION, CARGO, AND LOGISTICS"}<span>{rtl ? "اتصال افغانستان به جهان" : "CONNECTING AFGHANISTAN TO THE WORLD."}</span></div><a className="footer-back-top" href="#home" aria-label={t.back}><svg className="footer-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
           
         </div>
         <div className="foot-end">
